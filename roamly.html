@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roamly | Vehicle rental and trips</title>
+<style>
+:root{--bg:#eef3f1;--card:#fff;--ink:#10302b;--mute:#566d68;--road:#0f5c4e;--line:#cbd9d5;--sign:#ffc83d;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1c19;--card:#142a26;--ink:#e6f1ee;--mute:#9bb5af;--road:#2f9c86;--line:#2b4a43;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Trebuchet MS",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--road);color:#fff;padding:20px;border-bottom:6px dashed var(--sign)}
+header h1{margin:0;font-size:2rem}
+header p{margin:4px 0 0}
+main{max-width:880px;margin:auto;padding:16px}
+nav{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+button,input,select{font:inherit;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{cursor:pointer}
+button.main,nav button[aria-pressed=true]{background:var(--sign);border-color:var(--sign);color:#10302b;font-weight:bold}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.item{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--road);border-radius:8px;padding:14px}
+.item h3{margin:0 0 4px}
+.item p{margin:4px 0 10px;color:var(--mute)}
+form{display:grid;gap:10px;max-width:420px}
+label{display:grid;gap:4px}
+dialog{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;width:min(92vw,420px)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>Roamly</h1><p>Rent a vehicle and keep track of your trip.</p></header>
+<main>
+  <nav>
+    <button data-view="vehicles" aria-pressed="true">Vehicles</button>
+    <button data-view="trips" aria-pressed="false">My trips</button>
+    <button data-view="admin" aria-pressed="false">Add vehicle</button>
+  </nav>
+
+  <section id="vehicles">
+    <p><select id="filter" aria-label="Vehicle type">
+      <option value="">All types</option><option>Car</option><option>Bike</option><option>Van</option>
+    </select></p>
+    <div class="grid" id="vehicleList"></div>
+  </section>
+
+  <section id="trips" hidden><div class="grid" id="tripList"></div></section>
+
+  <section id="admin" hidden>
+    <form id="addForm">
+      <label>Vehicle name <input name="name" required></label>
+      <label>Type <select name="type"><option>Car</option><option>Bike</option><option>Van</option></select></label>
+      <label>Price per day (₹) <input name="price" type="number" min="1" required></label>
+      <button class="main">Add vehicle</button>
+    </form>
+  </section>
+</main>
+
+<dialog id="bookDialog">
+  <form id="bookForm">
+    <h2 id="bookTitle"></h2>
+    <label>Pickup place <input name="from" required></label>
+    <label>Destination <input name="to" required></label>
+    <label>Start date <input name="start" type="date" required></label>
+    <label>End date <input name="end" type="date" required></label>
+    <strong id="total" aria-live="polite">Choose dates to see the price.</strong>
+    <button class="main">Book vehicle</button>
+    <button type="button" id="closeBtn">Cancel</button>
+  </form>
+</dialog>
+
+<script>
+// Sample data. Later, the functions below will call the back end instead.
+const vehicles = [
+  {id:1, name:"Maruti Swift", type:"Car", price:1800, free:true},
+  {id:2, name:"Royal Enfield Classic 350", type:"Bike", price:900, free:true},
+  {id:3, name:"Toyota Innova", type:"Van", price:3500, free:true}
+];
+const trips = [];
+let selected = null;
+
+const $ = s => document.querySelector(s);
+const safe = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function render(){
+  const type = $("#filter").value;
+  $("#vehicleList").innerHTML = vehicles.filter(v => !type || v.type === type).map(v => `
+    <article class="item"><h3>${safe(v.name)}</h3><p>${v.type}, ₹${v.price} per day</p>
+    <button class="main" data-book="${v.id}" ${v.free ? "" : "disabled"}>${v.free ? "Book" : "Booked"}</button></article>`).join("")
+    || "<p>No vehicles of this type yet. Add one from Add vehicle.</p>";
+
+  $("#tripList").innerHTML = trips.map((t,i) => `
+    <article class="item"><h3>${safe(t.from)} to ${safe(t.to)}</h3>
+    <p>${safe(t.vehicle.name)}<br>${t.start} to ${t.end}<br>₹${t.total}. Status: ${t.status}</p>
+    ${t.status === "Booked" ? `<button data-done="${i}">Complete trip</button> <button data-cancel="${i}">Cancel trip</button>` : ""}</article>`).join("")
+    || "<p>No trips yet. Book a vehicle to start one.</p>";
+}
+
+function days(){
+  const f = $("#bookForm");
+  if(!f.start.value || !f.end.value) return 0;
+  const d = (new Date(f.end.value) - new Date(f.start.value)) / 864e5;
+  return d < 0 ? 0 : d + 1;
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if(!b) return;
+  const {view, book, done, cancel} = b.dataset;
+  if(view){
+    ["vehicles","trips","admin"].forEach(id => $("#"+id).hidden = id !== view);
+    document.querySelectorAll("nav button").forEach(n => n.setAttribute("aria-pressed", n === b));
+  }
+  if(book){
+    selected = vehicles.find(v => v.id == book);
+    $("#bookForm").reset();
+    $("#bookForm").start.min = new Date().toLocaleDateString("en-CA");
+    $("#bookTitle").textContent = "Book " + selected.name;
+    $("#total").textContent = "Choose dates to see the price.";
+    $("#bookDialog").showModal();
+  }
+  const index = done ?? cancel;
+  if(index !== undefined){
+    trips[index].status = done !== undefined ? "Completed" : "Cancelled";
+    trips[index].vehicle.free = true;
+    render();
+  }
+});
+
+$("#bookForm").addEventListener("input", e => {
+  const f = e.currentTarget;
+  f.end.min = f.start.value;
+  $("#total").textContent = days() ? `Total: ₹${days() * selected.price} for ${days()} day(s)` : "End date must be on or after start date.";
+});
+
+$("#bookForm").addEventListener("submit", e => {
+  e.preventDefault();
+  if(!days()) return;
+  const data = Object.fromEntries(new FormData(e.target));
+  trips.push({...data, vehicle:selected, total:days() * selected.price, status:"Booked"});
+  selected.free = false;
+  $("#bookDialog").close();
+  render();
+});
+
+$("#addForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target;
+  vehicles.push({id:Date.now(), name:f.elements.name.value, type:f.elements.type.value, price:Number(f.price.value), free:true});
+  f.reset();
+  render();
+  $('[data-view="vehicles"]').click();
+});
+
+$("#filter").addEventListener("change", render);
+$("#closeBtn").addEventListener("click", () => $("#bookDialog").close());
+render();
+</script>
+</body>
+</html>

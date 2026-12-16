@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roamly | Vehicle rental and trips</title>
+<style>
+
+:root{--bg:#f4f8ff;--card:#fff;--ink:#1b2a41;--mute:#5b6b82;--line:#dbe4f3;
+--blue:#2563eb;--blue-soft:#e3edff;--green:#15803d;--green-soft:#dcfce7;--red:#dc2626;--red-soft:#fee2e2;--rose:#e11d48;--rose-soft:#ffe4ec;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Trebuchet MS",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(100deg,var(--blue),var(--rose));color:#fff;padding:22px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:2rem}
+header p{margin:4px 0 0}
+#top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.topgrp{display:flex;gap:10px;align-items:center}
+header button{background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.6)}
+header button:hover{border-color:#fff}
+header #signupBtn{background:#fff;color:var(--blue);font-weight:bold;border-color:#fff}
+.prof{display:flex;align-items:center;gap:8px;font-weight:bold}
+.avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#fff;display:block}
+.avatar.big{width:110px;height:110px;border-color:var(--rose);margin:0 auto 12px}
+.gthumb{width:96px;height:96px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 8px;background:var(--blue-soft)}
+.gthumb.big{width:130px;height:130px;margin:0 auto 10px}
+button.sm{padding:4px 10px;font-size:.9rem}
+button.danger{background:var(--red-soft);border-color:var(--red-soft);color:var(--red);font-weight:bold}
+.note{color:var(--mute);font-size:.9rem}
+#vBody .item{margin-bottom:10px}
+main{max-width:1000px;margin:auto;padding:18px 16px}
+nav{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+button,input,select,textarea{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:3px solid var(--blue-soft)}
+button{cursor:pointer;transition:background .15s,border-color .15s}
+button:hover{border-color:var(--blue)}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+nav button{background:var(--blue-soft);border-color:var(--blue-soft);color:var(--blue);font-weight:bold}
+nav button[aria-pressed=true],button.main{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:bold}
+button.main:hover{background:#1d4ed8}
+button.link{border:0;background:none;padding:0;color:var(--rose);text-decoration:underline;font-weight:bold}
+button[data-done]{background:var(--green-soft);border-color:var(--green-soft);color:var(--green);font-weight:bold}
+button[data-cancel]{background:var(--red-soft);border-color:var(--red-soft);color:var(--red);font-weight:bold}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.item{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:14px;padding:14px;box-shadow:0 2px 8px rgba(37,99,235,.07)}
+.item:nth-child(4n+2){border-top-color:var(--rose)}
+.item:nth-child(4n+3){border-top-color:var(--green)}
+.item:nth-child(4n){border-top-color:var(--red)}
+.item h3{margin:0 0 4px}
+.item p{margin:4px 0 10px;color:var(--mute)}
+.item a{color:var(--blue);font-weight:bold}
+button.card{text-align:left;display:block;width:100%;color:var(--ink)}
+button.card:hover{box-shadow:0 6px 16px rgba(37,99,235,.15)}
+.thumb{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;margin-bottom:8px;background:var(--blue-soft);display:block}
+.tag{display:inline-block;font-size:.85rem;font-weight:bold;padding:3px 10px;border-radius:99px}
+.tag.ok{color:var(--green);background:var(--green-soft)}
+.tag.no{color:var(--red);background:var(--red-soft)}
+form{display:grid;gap:10px;max-width:420px}
+#auth form{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--rose);border-radius:14px;padding:18px;box-shadow:0 2px 8px rgba(225,29,72,.07)}
+#auth h2{margin:0}
+label{display:grid;gap:4px;font-weight:bold;color:var(--mute)}
+label input,label select,label textarea{font-weight:normal;color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.row input{flex:1;min-width:160px}
+.msg{margin:0;font-weight:bold}.msg.err{color:var(--red)}.msg.good{color:var(--green)}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:14px;padding:12px;color:var(--mute)}
+.stat b{display:block;font-size:1.8rem;color:var(--ink)}
+.stat:nth-child(2){border-top-color:var(--red)}.stat:nth-child(3){border-top-color:var(--green)}.stat:nth-child(4),.stat:nth-child(6){border-top-color:var(--rose)}
+h2{color:var(--blue)}
+.scroll{overflow-x:auto;margin-bottom:18px;border-radius:12px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;background:var(--card)}
+th,td{border-bottom:1px solid var(--line);padding:9px;text-align:left;white-space:nowrap}
+th{background:var(--blue-soft);color:var(--blue)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}dt{color:var(--mute)}dd{margin:0}
+dialog{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--rose);border-radius:16px;width:min(92vw,540px);max-height:90vh}
+dialog::backdrop{background:rgba(27,42,65,.45)}
+dialog form{max-width:none}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Roamly</h1><p>Rent a vehicle and keep track of your trip.</p></div>
+  <div id="top">
+    <div id="guestBtns" class="topgrp"><button data-auth="login">Sign in</button><button id="signupBtn" data-auth="signup">Sign up</button></div>
+    <div id="userBtns" class="topgrp" hidden><button class="prof" data-act="profile" aria-label="Open my profile"><img class="avatar" id="topAv" alt=""><span id="whoText"></span></button><button id="logoutBtn">Log out</button></div>
+  </div>
+</header>
+<main>
+  <section id="auth" hidden>
+    <form id="loginForm">
+      <h2>Sign in</h2>
+      <p class="msg" id="loginMsg" role="status"></p>
+      <label>Username <input name="username" autocomplete="username" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="main">Sign in</button>
+      <p>New to Roamly? <button type="button" class="link" data-auth="signup">Sign up</button></p>
+      <p><button type="button" class="link" data-back="1">Back to vehicles</button></p>
+    </form>
+    <form id="codeForm" hidden>
+      <h2>Admin secret code</h2>
+      <p class="msg err" id="codeMsg" role="alert"></p>
+      <label>Secret code <input name="code" type="password" inputmode="numeric" autocomplete="off" required></label>
+      <button class="main">Open admin page</button>
+      <p><button type="button" class="link" data-auth="login">Cancel</button></p>
+    </form>
+    <form id="signupForm" hidden>
+      <h2>Sign up</h2>
+      <p class="msg err" id="signupMsg" role="alert"></p>
+      <label>Username <input name="username" autocomplete="username" required></label>
+      <label>Gmail <input name="email" type="email" autocomplete="email" required></label>
+      <label>Password <input name="password" type="password" minlength="6" autocomplete="new-password" required></label>
+      <label>Confirm password <input name="confirm" type="password" minlength="6" autocomplete="new-password" required></label>
+      <label>I am a
+        <select name="role" required>
+          <option value="" disabled selected>Choose user type</option>
+          <option value="renter">Renter (I want to rent a vehicle)</option>
+          <option value="provider">Rental Provider (I give vehicles for rent)</option>
+        </select>
+      </label>
+      <button class="main">Create account</button>
+      <p>Already have an account? <button type="button" class="link" data-auth="login">Sign in</button></p>
+      <p><button type="button" class="link" data-back="1">Back to vehicles</button></p>
+    </form>
+  </section>
+
+  <section id="app">
+    <nav id="nav" aria-label="Main"></nav>
+    <div id="view"></div>
+  </section>
+</main>
+
+<dialog id="vDialog"><div id="vBody"></div></dialog>
+
+<script>
+// Data is kept in this browser (localStorage) for now. Later, replace load/store with back-end API calls.
+// Passwords and the admin secret code are in plain text here only for the demo. A real back end must hash passwords and check the code on the server.
+const $ = s => document.querySelector(s);
+const safe = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } };
+const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { alert("Storage is full. Try a smaller image."); } };
+
+const ADMIN_USER = "admin", ADMIN_PASS = "admin123", ADMIN_CODE = "5327";
+const ADMIN = {username:ADMIN_USER, email:"-", role:"admin", photo:load("rm_admin_photo", "")};
+const ROLE = {renter:"Renter", provider:"Rental Provider", admin:"Admin"};
+const fmt = (d, alt = "-") => d ? new Date(d).toLocaleString("en-IN", {dateStyle:"medium", timeStyle:"short"}) : alt;
+
+const seed = [
+  {id:1, name:"Maruti Swift", type:"Car", price:1800, seats:5, fuel:"Petrol", place:"Chennai", desc:"Compact hatchback, easy on fuel and good for city and highway.", owner:"roamly", free:true},
+  {id:2, name:"Royal Enfield Classic 350", type:"Bike", price:900, seats:2, fuel:"Petrol", place:"Pondicherry", desc:"Comfortable cruiser for coastal rides.", owner:"roamly", free:true},
+  {id:3, name:"Toyota Innova", type:"Van", price:3500, seats:7, fuel:"Diesel", place:"Madurai", desc:"Spacious family vehicle with strong air conditioning.", owner:"roamly", free:true}
+];
+// Tourist spots. Guide phone numbers and package prices are sample data: replace with real ones.
+// To use real photos, add img:"photo-url" to a spot (place photo) or gimg:"photo-url" (guide photo).
+const spots = [
+  {n:"Marina Beach", s:"Chennai, Tamil Nadu", d:"One of the longest urban beaches in India, best for evening walks.", best:"Nov to Feb", g:["Arun Kumar","+91 90000 10001","Tamil, English"], p:["Chennai city day tour",1,4500,"Beach, Kapaleeshwarar Temple, Fort St George"]},
+  {n:"Mahabalipuram", s:"Tamil Nadu", d:"UNESCO shore temples and rock-cut sculptures by the sea.", best:"Nov to Feb", g:["Meena Devi","+91 90000 10002","Tamil, English, Hindi"], p:["Shore temple weekend",2,7800,"Stay, temple entry, guide"]},
+  {n:"Pondicherry", s:"Puducherry", d:"French quarter, quiet promenade and cafes.", best:"Oct to Mar", g:["Louis Joseph","+91 90000 10003","Tamil, French, English"], p:["French quarter escape",2,8500,"Stay, heritage walk, Auroville visit"]},
+  {n:"Ooty", s:"Nilgiris, Tamil Nadu", d:"Hill station with tea gardens, lake and toy train.", best:"Mar to Jun", g:["Bala Murugan","+91 90000 10004","Tamil, English, Kannada"], p:["Nilgiri hills holiday",3,14500,"Stay, toy train, tea estate, Doddabetta"]},
+  {n:"Munnar", s:"Kerala", d:"Rolling tea plantations and misty viewpoints.", best:"Sep to May", g:["Thomas Mathew","+91 90000 10005","Malayalam, English, Tamil"], p:["Munnar tea trails",3,15800,"Stay, tea museum, Eravikulam Park"]},
+  {n:"Madurai", s:"Tamil Nadu", d:"Meenakshi Amman Temple and a lively old city.", best:"Oct to Mar", g:["Selvi Priya","+91 90000 10006","Tamil, English"], p:["Temple city tour",2,7200,"Stay, temple visit, Thirumalai Nayakkar Mahal"]},
+  {n:"Jaipur", s:"Rajasthan", d:"Pink City palaces, forts and bazaars.", best:"Oct to Mar", g:["Rohit Singh","+91 90000 10007","Hindi, English"], p:["Royal Jaipur",3,18500,"Stay, Amber Fort, City Palace, Hawa Mahal"]},
+  {n:"Goa", s:"Goa", d:"Beaches, Portuguese churches and food.", best:"Nov to Feb", g:["Savio D'Souza","+91 90000 10008","Konkani, English, Hindi"], p:["Goa beach break",4,21000,"Stay, North and South Goa tour, water sports"]}
+];
+const SA = [["🏖️","#bfdbfe","#fecdd3"],["🛕","#fde68a","#fecdd3"],["⛪","#c7d2fe","#fbcfe8"],["🌲","#bbf7d0","#bfdbfe"],["🍃","#bbf7d0","#fde68a"],["🛕","#fecaca","#fde68a"],["🏰","#fecdd3","#fed7aa"],["🌴","#a7f3d0","#bae6fd"]];
+const GC = ["#2563eb","#e11d48","#15803d","#dc2626"];
+const svg = x => "data:image/svg+xml," + encodeURIComponent(x);
+const spotImg = (s, i) => s.img || svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${SA[i % 8][1]}"/><stop offset="1" stop-color="${SA[i % 8][2]}"/></linearGradient></defs><rect width="320" height="200" fill="url(#g)"/><text x="160" y="125" font-size="80" text-anchor="middle">${SA[i % 8][0]}</text></svg>`);
+const guideImg = (s, i) => s.gimg || svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="${GC[i % 4]}"/><text x="50" y="64" font-size="38" font-family="Arial,sans-serif" font-weight="bold" fill="#fff" text-anchor="middle">${safe(s.g[0].split(" ").map(w => w[0]).join("").slice(0, 2))}</text></svg>`);
+const avatar = u => (u && u.photo) || svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#e11d48"/><text x="50" y="68" font-size="52" font-family="Arial,sans-serif" font-weight="bold" fill="#fff" text-anchor="middle">${safe(((u && u.username) || "?").charAt(0).toUpperCase())}</text></svg>`);
+
+const PH = {Car:"🚗", Bike:"🏍️", Van:"🚐"};
+const ph = t => svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><rect width="320" height="200" fill="#e3edff"/><text x="160" y="125" font-size="80" text-anchor="middle">${PH[t] || "🚗"}</text></svg>`);
+const imgOf = v => (v.img && String(v.img).startsWith("data:image/")) ? v.img : ph(v.type);
+
+// Resize a chosen photo so it fits in browser storage.
+const shrink = (file, max) => new Promise(res => {
+  const r = new FileReader();
+  r.onerror = () => res("");
+  r.onload = () => {
+    const im = new Image();
+    im.onerror = () => res("");
+    im.onload = () => {
+      const k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement("canvas");
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+      res(c.toDataURL("image/jpeg", .8));
+    };
+    im.src = r.result;
+  };
+  r.readAsDataURL(file);
+});
+
+let users = load("rm_users", []), vehicles = load("rm_vehicles", seed), trips = load("rm_trips", []);
+let me = null, cur = "home", selected = null, pendingImg = "", pendingAv = "", notice = "";
+const saveAll = () => { store("rm_users", users); store("rm_vehicles", vehicles); store("rm_trips", trips); };
+const ownerName = v => v.owner === "roamly" ? "Roamly" : v.owner;
+const isAdmin = () => me && me.role === "admin";
+
+const TABS = {
+  guest: [],
+  renter: [["home","Vehicles"],["place","Place"],["guide","Guide"],["pack","Trip packages"],["trips","My trips"]],
+  provider: [["home","Vehicles"],["place","Place"],["guide","Guide"],["pack","Trip packages"],["trips","My trips"],["add","Add vehicle"],["mine","My vehicles"]],
+  admin: [["admin","Admin dashboard"],["home","Vehicles"],["place","Place"],["guide","Guide"],["pack","Trip packages"],["trips","My trips"],["add","Add vehicle"],["mine","My vehicles"]]
+};
+
+/* ---------- views ---------- */
+const card = v => `<button class="item card" data-open="${v.id}"><img class="thumb" src="${imgOf(v)}" alt=""><h3>${safe(v.name)}</h3><p>${safe(v.type)}, ₹${v.price} per day</p><span class="tag ${v.free ? "ok" : "no"}">${v.free ? "Available" : "Rented"}</span></button>`;
+const cell = c => (c && typeof c === "object") ? c.h : safe(c);
+const tbl = (h, rows) => `<div class="scroll"><table><thead><tr>${h.map(x => `<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${cell(c)}</td>`).join("")}</tr>`).join("") || `<tr><td colspan="${h.length}">Nothing yet.</td></tr>`}</tbody></table></div>`;
+const btn = (t, a, cls = "") => ({h:`<button type="button" class="sm ${cls}" data-act="${safe(a)}">${t}</button>`});
+const btns = (...b) => ({h:b.map(x => x.h).join(" ")});
+
+const lockedView = () => `<div class="item"><h3>Sign in to see this</h3><p>Guests can rent a vehicle. Places, guides, trip packages and trip tracking are for account holders.</p><button class="main" data-auth="login">Sign in</button> <button data-auth="signup">Sign up</button></div>`;
+
+const views = {
+  home: () => `<p class="row"><input id="vq" type="search" placeholder="Search by vehicle or location" aria-label="Search vehicles"><select id="filter" aria-label="Vehicle type"><option value="">All types</option><option>Car</option><option>Bike</option><option>Van</option></select></p><div class="grid" id="vehicleList"></div>`,
+  place: () => `<p class="row"><input id="pq" type="search" placeholder="Search a place, for example Ooty" aria-label="Search places"></p><div class="grid" id="placeList"></div>`,
+  guide: () => `<div class="grid">${spots.map((s, i) => `<button class="item card" data-act="guide|${i}"><img class="gthumb" src="${guideImg(s, i)}" alt=""><h3>${safe(s.g[0])}</h3><p>Guide for ${safe(s.n)}</p></button>`).join("")}</div>`,
+  pack: () => `<div class="grid">${spots.map(s => `<article class="item"><h3>${safe(s.p[0])}</h3><p>${safe(s.n)}, ${s.p[1]} day(s)<br>${safe(s.p[3])}</p><strong>₹${s.p[2]} per person</strong></article>`).join("")}</div>`,
+  trips: () => {
+    const mine = trips.filter(t => t.user === me.username);
+    return `<div class="grid">${mine.map(t => `<article class="item"><h3>${safe(t.from)} to ${safe(t.to)}</h3><p>${safe(t.vname)}<br>${t.start} to ${t.end}<br>₹${t.total}. Status: ${t.status}</p>${t.status === "Booked" ? `<button data-done="${t.id}">Complete trip</button> <button data-cancel="${t.id}">Cancel trip</button>` : ""}</article>`).join("") || "<p>No trips yet. Book a vehicle to start one.</p>"}</div>`;
+  },
+  add: () => `<form id="addForm">
+    <label>Vehicle name <input name="name" required></label>
+    <label>Type <select name="type"><option>Car</option><option>Bike</option><option>Van</option></select></label>
+    <label>Price per day (₹) <input name="price" type="number" min="1" required></label>
+    <label>Seats <input name="seats" type="number" min="1" max="60" value="4" required></label>
+    <label>Fuel <select name="fuel"><option>Petrol</option><option>Diesel</option><option>Electric</option><option>CNG</option></select></label>
+    <label>Pickup location <input name="place" required></label>
+    <label>Description <textarea name="desc" rows="3"></textarea></label>
+    <label>Vehicle photo <input id="imgIn" type="file" accept="image/*"></label>
+    <button class="main">Add vehicle</button></form>`,
+  mine: () => {
+    const mine = vehicles.filter(v => v.owner === me.username);
+    return `<div class="grid">${mine.map(v => `<article class="item"><img class="thumb" src="${imgOf(v)}" alt=""><h3>${safe(v.name)}</h3><p>₹${v.price} per day, ${safe(v.place)}<br>Added: ${fmt(v.added)}</p><span class="tag ${v.free ? "ok" : "no"}">${v.free ? "Not on rent" : "On rent"}</span>${v.free ? "" : `<p>Rented by ${safe(v.renter)}</p>`}</article>`).join("") || "<p>You have not added any vehicles yet. Use Add vehicle to list one.</p>"}</div>`;
+  },
+  admin: () => {
+    const rented = vehicles.filter(v => !v.free).length;
+    const prov = users.filter(u => u.role === "provider"), rent = users.filter(u => u.role === "renter");
+    const took = u => trips.filter(t => t.user === u.username).length;
+    const tookL = rent.filter(took), notL = rent.filter(u => !took(u));
+    const st = [["Vehicles",vehicles.length],["On rent",rented],["Not on rent",vehicles.length - rented],["Rental providers",prov.length],["Renters",rent.length],["Renters who took a vehicle",tookL.length],["Renters who have not",notL.length],["Bookings",trips.length]];
+    const since = u => fmt(u.joined, "Before this update");
+    const given = u => vehicles.filter(v => v.owner === u.username);
+    return `<div class="stats">${st.map(([l, n]) => `<div class="stat"><b>${n}</b>${l}</div>`).join("")}</div>
+      <h2>Rental providers (members who give vehicles)</h2>
+      ${tbl(["Provider","Gmail","Member since","Vehicles given","Last given","Details"], prov.map(u => [u.username, u.email, since(u), given(u).length, fmt(given(u).map(v => v.added).filter(Boolean).sort().pop()), btn("View vehicles", "provider|" + u.username)]))}
+      <h2>Renters who took a vehicle</h2>
+      ${tbl(["Renter","Gmail","Member since","Vehicles taken","Details"], tookL.map(u => [u.username, u.email, since(u), took(u), btn("View rentals", "renter|" + u.username)]))}
+      <h2>Renters who have not taken a vehicle</h2>
+      ${tbl(["Renter","Gmail","Member since","Details"], notL.map(u => [u.username, u.email, since(u), btn("View", "renter|" + u.username)]))}
+      <h2>All accounts</h2>
+      ${tbl(["Username","Gmail","Type","Member since","Actions"], users.map(u => [u.username, u.email, ROLE[u.role], since(u), btns(btn("Edit", "editu|" + u.username), btn("Remove", "delu|" + u.username, "danger"))]))}
+      <h2>Vehicles</h2>
+      ${tbl(["Vehicle","Type","Provider","Price/day","Given on","Status","Rented by","Actions"], vehicles.map(v => [v.name, v.type, ownerName(v), "₹" + v.price, fmt(v.added), v.free ? "Not on rent" : "On rent", v.renter || "-", btns(btn("Edit", "editv|" + v.id), btn("Remove", "delv|" + v.id, "danger"))]))}
+      <h2>Bookings</h2>
+      ${tbl(["Renter","Vehicle","From","To","Dates","Total","Status"], trips.map(t => [t.user + (t.phone ? " (" + t.phone + ")" : ""), t.vname, t.from, t.to, t.start + " to " + t.end, "₹" + t.total, {h:safe(t.status) + (t.status === "Booked" ? ` <button class="sm" data-done="${t.id}">Complete</button> <button class="sm danger" data-cancel="${t.id}">Cancel</button>` : "")}]))}`;
+  }
+};
+
+function drawVehicles(){
+  const type = $("#filter").value, q = $("#vq").value.trim().toLowerCase();
+  $("#vehicleList").innerHTML = vehicles.filter(v => (!type || v.type === type) && (!q || (v.name + " " + v.place).toLowerCase().includes(q))).map(card).join("") || "<p>No vehicles match your search.</p>";
+}
+function drawPlaces(){
+  const q = $("#pq").value.trim().toLowerCase();
+  $("#placeList").innerHTML = spots.map((s, i) => [s, i]).filter(([s]) => !q || (s.n + " " + s.s).toLowerCase().includes(q)).map(([s, i]) => `<button class="item card" data-act="place|${i}"><img class="thumb" src="${spotImg(s, i)}" alt=""><h3>${safe(s.n)}</h3><p>${safe(s.s)}</p></button>`).join("") || "<p>No place found. Try another name.</p>";
+}
+
+function show(v){
+  cur = v;
+  $("#nav").hidden = !me;
+  $("#nav").innerHTML = (me ? TABS[me.role] : TABS.guest).map(([id, l]) => `<button data-view="${id}" aria-pressed="${id === v}">${l}</button>`).join("");
+  const locked = !me && v !== "home";
+  $("#view").innerHTML = (notice ? `<p class="msg good" role="status">${safe(notice)}</p>` : "") + (locked ? lockedView() : views[v]());
+  notice = "";
+  if(!locked){ if(v === "home") drawVehicles(); if(v === "place") drawPlaces(); }
+}
+function showDlg(html){
+  $("#vBody").innerHTML = html;
+  if(!$("#vDialog").open) $("#vDialog").showModal();
+}
+
+/* ---------- session and pages ---------- */
+function renderTop(){
+  $("#guestBtns").hidden = !!me; $("#userBtns").hidden = !me;
+  if(me){ $("#topAv").src = avatar(me); $("#whoText").textContent = me.username + " (" + ROLE[me.role] + ")"; }
+}
+function showAuthPage(w){
+  $("#vDialog").open && $("#vDialog").close();
+  $("#auth").hidden = false; $("#app").hidden = true;
+  $("#loginForm").hidden = w !== "login"; $("#signupForm").hidden = w !== "signup"; $("#codeForm").hidden = w !== "code";
+}
+function goPublic(){ $("#auth").hidden = true; $("#app").hidden = false; show(cur); }
+function enter(user){
+  me = user;
+  sessionStorage.setItem("rm_me", user.username);
+  renderTop(); goPublic(); show(user.role === "admin" ? "admin" : "home");
+}
+function leave(){
+  me = null; sessionStorage.removeItem("rm_me");
+  $("#vDialog").open && $("#vDialog").close();
+  renderTop(); cur = "home"; goPublic();
+}
+
+/* ---------- vehicle details and booking ---------- */
+function days(){
+  const f = $("#bookForm");
+  if(!f || !f.start.value || !f.end.value) return 0;
+  const d = (new Date(f.end.value) - new Date(f.start.value)) / 864e5;
+  return d < 0 ? 0 : d + 1;
+}
+function openVehicle(id){
+  selected = vehicles.find(v => v.id == id);
+  if(!selected) return;
+  const v = selected;
+  let action = "";
+  if(me && v.owner === me.username) action = `<p>This is your own vehicle.</p>`;
+  else if(!v.free) action = `<p>This vehicle is on rent right now. Check back later.</p>`;
+  else action = `<form id="bookForm"><h3>Rent this vehicle</h3>
+    ${me ? "" : `<label>Your name <input name="gname" required></label><label>Phone number <input name="phone" type="tel" pattern="[0-9+ ]{7,15}" title="7 to 15 digits" required></label>`}
+    <label>Pickup place <input name="from" required></label>
+    <label>Destination <input name="to" required></label>
+    <label>Start date <input name="start" type="date" min="${new Date().toLocaleDateString("en-CA")}" required></label>
+    <label>End date <input name="end" type="date" required></label>
+    <strong id="total" aria-live="polite">Choose dates to see the price.</strong>
+    <button class="main">Rent vehicle</button></form>`;
+  const adm = isAdmin() ? `<p><button type="button" data-act="editv|${v.id}">Edit vehicle</button> <button type="button" class="danger" data-act="delv|${v.id}">Remove vehicle</button></p>` : "";
+  showDlg(`<img class="thumb" src="${imgOf(v)}" alt="${safe(v.name)}"><h2>${safe(v.name)}</h2>
+    <dl><dt>Type</dt><dd>${safe(v.type)}</dd><dt>Price</dt><dd>₹${v.price} per day</dd><dt>Seats</dt><dd>${safe(v.seats)}</dd><dt>Fuel</dt><dd>${safe(v.fuel)}</dd><dt>Location</dt><dd>${safe(v.place)}</dd><dt>Provider</dt><dd>${safe(ownerName(v))}</dd><dt>Status</dt><dd>${v.free ? "Available" : "Rented"}</dd></dl>
+    ${v.desc ? `<p>${safe(v.desc)}</p>` : ""}${action}${adm}<p><button type="button" data-close="1">Close</button></p>`);
+}
+
+/* ---------- place and guide details ---------- */
+function openPlace(i){
+  const s = spots[i]; if(!s) return;
+  showDlg(`<img class="thumb" src="${spotImg(s, i)}" alt="${safe(s.n)}"><h2>${safe(s.n)}</h2><p>${safe(s.d)}</p>
+    <dl><dt>Location</dt><dd>${safe(s.s)}</dd><dt>Best time</dt><dd>${safe(s.best)}</dd><dt>Guide</dt><dd>${safe(s.g[0])}</dd><dt>Package</dt><dd>${safe(s.p[0])}, ${s.p[1]} day(s), ₹${s.p[2]} per person</dd><dt>Includes</dt><dd>${safe(s.p[3])}</dd></dl>
+    <p><button type="button" data-act="guide|${i}">View guide</button> <button type="button" data-close="1">Close</button></p>`);
+}
+function openGuide(i){
+  const s = spots[i]; if(!s) return;
+  showDlg(`<img class="gthumb big" src="${guideImg(s, i)}" alt="${safe(s.g[0])}"><h2>${safe(s.g[0])}</h2>
+    <dl><dt>Phone</dt><dd><a href="tel:${s.g[1].replace(/\s/g, "")}">${safe(s.g[1])}</a></dd><dt>Languages</dt><dd>${safe(s.g[2])}</dd><dt>Guide for</dt><dd>${safe(s.n)}, ${safe(s.s)}</dd><dt>Best time</dt><dd>${safe(s.best)}</dd><dt>Package</dt><dd>${safe(s.p[0])}, ₹${s.p[2]} per person</dd></dl>
+    <p><button type="button" data-act="place|${i}">View place</button> <button type="button" data-close="1">Close</button></p>`);
+}
+
+/* ---------- profile ---------- */
+function openProfile(){
+  pendingAv = "";
+  showDlg(`<h2>My profile</h2><img class="avatar big" id="avPrev" src="${avatar(me)}" alt="Profile photo">
+    <dl><dt>Username</dt><dd>${safe(me.username)}</dd><dt>Gmail</dt><dd>${safe(me.email)}</dd><dt>Account type</dt><dd>${ROLE[me.role]}</dd><dt>Member since</dt><dd>${me.role === "admin" ? "Permanent account" : fmt(me.joined, "Before this update")}</dd></dl>
+    <form id="photoForm"><p class="msg" id="photoMsg" role="status"></p><label>Change profile photo <input id="avIn" type="file" accept="image/*"></label><button class="main">Save photo</button></form>
+    <p class="note">Your name and other details can only be changed by the admin.</p><p><button type="button" data-close="1">Close</button></p>`);
+}
+
+/* ---------- admin tools ---------- */
+function openProvider(u){
+  const p = users.find(x => x.username === u); if(!p) return;
+  const list = vehicles.filter(v => v.owner === u);
+  showDlg(`<h2>${safe(u)}</h2><dl><dt>Gmail</dt><dd>${safe(p.email)}</dd><dt>Member since</dt><dd>${fmt(p.joined, "Before this update")}</dd><dt>Vehicles given</dt><dd>${list.length}</dd></dl>
+    <h3>Vehicles given for rent</h3>
+    ${list.map(v => `<div class="item"><h3>${safe(v.name)}</h3><p>${safe(v.type)}, ₹${v.price} per day, ${safe(v.seats)} seats, ${safe(v.fuel)}<br>Pickup: ${safe(v.place)}<br>Given on: ${fmt(v.added)}<br>Status: ${v.free ? "Not on rent" : "On rent to " + safe(v.renter)}</p></div>`).join("") || "<p>This provider has not given any vehicle yet.</p>"}
+    <p><button type="button" data-close="1">Close</button></p>`);
+}
+function openRenter(u){
+  const p = users.find(x => x.username === u); if(!p) return;
+  const list = trips.filter(t => t.user === u);
+  showDlg(`<h2>${safe(u)}</h2><dl><dt>Gmail</dt><dd>${safe(p.email)}</dd><dt>Account type</dt><dd>${ROLE[p.role]}</dd><dt>Member since</dt><dd>${fmt(p.joined, "Before this update")}</dd><dt>Vehicles taken</dt><dd>${list.length}</dd></dl>
+    <h3>Rentals</h3>
+    ${list.map(t => `<div class="item"><h3>${safe(t.vname)}</h3><p>${safe(t.from)} to ${safe(t.to)}<br>${t.start} to ${t.end}<br>₹${t.total}. Status: ${safe(t.status)}</p></div>`).join("") || "<p>This member has not taken a vehicle yet.</p>"}
+    <p><button type="button" data-close="1">Close</button></p>`);
+}
+function openEditUser(u){
+  const x = users.find(a => a.username === u); if(!x) return;
+  showDlg(`<h2>Edit account</h2><form id="editUserForm" data-orig="${safe(u)}"><p class="msg err" id="euMsg" role="alert"></p>
+    <label>Username <input name="username" value="${safe(x.username)}" required></label>
+    <label>Gmail <input name="email" type="email" value="${safe(x.email)}" required></label>
+    <label>Account type <select name="role"><option value="renter"${x.role === "renter" ? " selected" : ""}>Renter</option><option value="provider"${x.role === "provider" ? " selected" : ""}>Rental Provider</option></select></label>
+    <label>New password (leave empty to keep the old one) <input name="password" minlength="6"></label>
+    <button class="main">Save changes</button> <button type="button" data-close="1">Cancel</button></form>`);
+}
+function openEditVehicle(id){
+  const v = vehicles.find(a => a.id == id); if(!v) return;
+  const opt = (list, cur) => list.map(o => `<option${o === cur ? " selected" : ""}>${o}</option>`).join("");
+  showDlg(`<h2>Edit vehicle</h2><form id="editVehForm" data-vid="${v.id}">
+    <label>Vehicle name <input name="name" value="${safe(v.name)}" required></label>
+    <label>Type <select name="type">${opt(["Car","Bike","Van"], v.type)}</select></label>
+    <label>Price per day (₹) <input name="price" type="number" min="1" value="${safe(v.price)}" required></label>
+    <label>Seats <input name="seats" type="number" min="1" max="60" value="${safe(v.seats)}" required></label>
+    <label>Fuel <select name="fuel">${opt(["Petrol","Diesel","Electric","CNG"], v.fuel)}</select></label>
+    <label>Pickup location <input name="place" value="${safe(v.place)}" required></label>
+    <label>Description <textarea name="desc" rows="3">${safe(v.desc)}</textarea></label>
+    <button class="main">Save changes</button> <button type="button" data-close="1">Cancel</button></form>`);
+}
+function refresh(){ $("#vDialog").open && $("#vDialog").close(); show(cur); }
+
+const acts = {
+  profile: () => openProfile(),
+  place: a => openPlace(+a), guide: a => openGuide(+a),
+  provider: openProvider, renter: openRenter,
+  editu: openEditUser, editv: openEditVehicle,
+  delu: u => {
+    if(!isAdmin() || !confirm(`Remove the account "${u}"? Their vehicles and trip records are removed too.`)) return;
+    const gone = vehicles.filter(v => v.owner === u).map(v => v.id);
+    vehicles = vehicles.filter(v => v.owner !== u);
+    trips = trips.filter(t => t.user !== u && !gone.includes(t.vid));
+    vehicles.forEach(v => { if(v.renter === u){ v.free = true; v.renter = ""; } });
+    users = users.filter(x => x.username !== u);
+    saveAll(); refresh();
+  },
+  delv: id => {
+    if(!isAdmin() || !confirm("Remove this vehicle? Active bookings on it will be cancelled.")) return;
+    trips.forEach(t => { if(t.vid == id && t.status === "Booked") t.status = "Cancelled"; });
+    vehicles = vehicles.filter(v => v.id != id);
+    saveAll(); refresh();
+  }
+};
+
+/* ---------- events ---------- */
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if(!b) return;
+  const {view, open, auth, done, cancel, close, act, back} = b.dataset;
+  if(auth) showAuthPage(auth);
+  if(back) goPublic();
+  if(view) show(view);
+  if(open) openVehicle(open);
+  if(close) $("#vDialog").close();
+  if(act){ const i = act.indexOf("|"); const fn = acts[i < 0 ? act : act.slice(0, i)]; if(fn) fn(i < 0 ? "" : act.slice(i + 1)); }
+  const id = done ?? cancel;
+  if(id !== undefined){
+    const t = trips.find(x => x.id == id);
+    if(!t) return;
+    t.status = done !== undefined ? "Completed" : "Cancelled";
+    const v = vehicles.find(x => x.id === t.vid);
+    if(v){ v.free = true; v.renter = ""; }
+    saveAll(); show(cur);
+  }
+});
+$("#logoutBtn").addEventListener("click", leave);
+
+document.addEventListener("input", e => {
+  if(e.target.id === "vq") drawVehicles();
+  if(e.target.id === "pq") drawPlaces();
+  const f = e.target.form;
+  if(f && f.id === "bookForm"){
+    f.end.min = f.start.value;
+    $("#total").textContent = days() ? `Total: ₹${days() * selected.price} for ${days()} day(s)` : "End date must be on or after start date.";
+  }
+});
+document.addEventListener("change", async e => {
+  if(e.target.id === "filter") drawVehicles();
+  if(e.target.id === "imgIn"){
+    pendingImg = "";
+    const file = e.target.files[0];
+    if(file) pendingImg = await shrink(file, 480);
+  }
+  if(e.target.id === "avIn"){
+    pendingAv = "";
+    const file = e.target.files[0];
+    if(file){ pendingAv = await shrink(file, 240); if(pendingAv) $("#avPrev").src = pendingAv; }
+  }
+});
+
+document.addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, el = f.elements;
+  if(f.id === "loginForm"){
+    const u = el.username.value.trim(), p = el.password.value, msg = $("#loginMsg");
+    if(u.toLowerCase() === ADMIN_USER){
+      if(p !== ADMIN_PASS){ msg.className = "msg err"; msg.textContent = "Wrong username or password."; return; }
+      f.reset(); msg.textContent = ""; $("#codeMsg").textContent = ""; return showAuthPage("code");
+    }
+    const found = users.find(x => x.username.toLowerCase() === u.toLowerCase() && x.password === p);
+    if(!found){ msg.className = "msg err"; msg.textContent = "Wrong username or password."; return; }
+    f.reset(); msg.textContent = ""; enter(found);
+  }
+  if(f.id === "codeForm"){
+    if(el.code.value.trim() !== ADMIN_CODE){ $("#codeMsg").textContent = "Wrong secret code."; return; }
+    f.reset(); $("#codeMsg").textContent = ""; enter(ADMIN);
+  }
+  if(f.id === "signupForm"){
+    const u = el.username.value.trim(), msg = $("#signupMsg"), low = u.toLowerCase();
+    const bad = (users.some(x => x.username.toLowerCase() === low) || [ADMIN_USER, "admin123", "roamly"].includes(low)) ? "That username is taken. Choose another."
+      : el.password.value !== el.confirm.value ? "Passwords do not match."
+      : !el.role.value ? "Choose Renter or Rental Provider." : "";
+    if(bad){ msg.textContent = bad; return; }
+    users.push({username:u, email:el.email.value.trim(), password:el.password.value, role:el.role.value, joined:new Date().toISOString(), photo:""});
+    saveAll(); f.reset(); msg.textContent = "";
+    showAuthPage("login");
+    $("#loginMsg").className = "msg good"; $("#loginMsg").textContent = "Account created. Sign in to continue.";
+  }
+  if(f.id === "bookForm"){
+    if(!days() || !selected.free) return;
+    const d = Object.fromEntries(new FormData(f));
+    const who = me ? me.username : d.gname.trim() + " (guest)";
+    trips.push({id:Date.now(), user:who, guest:!me, phone:me ? "" : d.phone.trim(), vid:selected.id, vname:selected.name, from:d.from, to:d.to, start:d.start, end:d.end, total:days() * selected.price, status:"Booked"});
+    selected.free = false; selected.renter = who;
+    saveAll(); $("#vDialog").close();
+    if(me) show("trips");
+    else { notice = "Your vehicle is booked. Sign up to track your trips and see places, guides and packages."; show("home"); }
+  }
+  if(f.id === "addForm"){
+    vehicles.push({id:Date.now(), name:el.name.value.trim(), type:el.type.value, price:Number(el.price.value), seats:Number(el.seats.value), fuel:el.fuel.value, place:el.place.value.trim(), desc:el.desc.value.trim(), img:pendingImg, owner:me.username, free:true, added:new Date().toISOString()});
+    pendingImg = ""; saveAll(); show("mine");
+  }
+  if(f.id === "photoForm"){
+    const msg = $("#photoMsg");
+    if(!pendingAv){ msg.className = "msg err"; msg.textContent = "Choose a photo first."; return; }
+    if(me.role === "admin") store("rm_admin_photo", pendingAv);
+    me.photo = pendingAv; saveAll();
+    pendingAv = ""; renderTop(); msg.className = "msg good"; msg.textContent = "Photo updated.";
+  }
+  if(f.id === "editUserForm"){
+    if(!isAdmin()) return;
+    const old = f.dataset.orig, nu = el.username.value.trim(), low = nu.toLowerCase();
+    const x = users.find(a => a.username === old);
+    if(users.some(a => a !== x && a.username.toLowerCase() === low) || [ADMIN_USER, "admin123", "roamly"].includes(low)){ $("#euMsg").textContent = "That username is taken."; return; }
+    x.username = nu; x.email = el.email.value.trim(); x.role = el.role.value;
+    if(el.password.value) x.password = el.password.value;
+    if(nu !== old){
+      trips.forEach(t => { if(t.user === old) t.user = nu; });
+      vehicles.forEach(v => { if(v.owner === old) v.owner = nu; if(v.renter === old) v.renter = nu; });
+    }
+    saveAll(); refresh();
+  }
+  if(f.id === "editVehForm"){
+    if(!isAdmin()) return;
+    const v = vehicles.find(a => a.id == f.dataset.vid); if(!v) return;
+    v.name = el.name.value.trim(); v.type = el.type.value; v.price = Number(el.price.value); v.seats = Number(el.seats.value);
+    v.fuel = el.fuel.value; v.place = el.place.value.trim(); v.desc = el.desc.value.trim();
+    trips.forEach(t => { if(t.vid === v.id) t.vname = v.name; });
+    saveAll(); refresh();
+  }
+});
+
+// Restore the session after a refresh, then show the common page.
+const s = sessionStorage.getItem("rm_me");
+const back = s === ADMIN_USER ? ADMIN : users.find(u => u.username === s);
+renderTop();
+if(back) enter(back); else show("home");
+</script>
+</body>
+</html>

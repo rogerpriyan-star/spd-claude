@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Roamly | Vehicle rental and trips</title>
+<style>
+:root{--bg:#f6f9ff;--card:#fff;--ink:#0f1f3d;--mute:#5d6b85;--line:#e3e9f5;
+--blue:#2563eb;--blue-d:#1d4ed8;--blue-soft:#e8f0ff;--green:#15803d;--green-soft:#dcfce7;--red:#dc2626;--red-soft:#fee2e2;--rose:#e11d48;--rose-soft:#ffe4ec;
+--sh-1:0 1px 2px rgba(15,31,61,.06),0 4px 14px rgba(37,99,235,.06);--sh-2:0 10px 30px rgba(15,31,61,.14);color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.2;letter-spacing:-.01em}
+h2{color:var(--ink);font-size:1.5rem;margin:6px 0 14px}
+h3{font-size:1.05rem}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hwrap{max-width:1120px;margin:auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;font-size:1.45rem;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.brand:hover{border:0}
+.brand svg{display:block}
+#top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.topgrp{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.prof{display:flex;align-items:center;gap:8px;font-weight:700;padding:4px 14px 4px 4px;border-radius:99px;background:var(--blue-soft);border-color:var(--blue-soft)}
+.avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#fff;display:block}
+.avatar.big{width:110px;height:110px;border:4px solid var(--rose-soft);margin:0 auto 12px;box-shadow:var(--sh-1)}
+.gthumb{width:96px;height:96px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 8px;background:var(--blue-soft)}
+.gthumb.big{width:130px;height:130px;margin:0 auto 10px}
+
+/* controls */
+button,input,select,textarea{font:inherit;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:3px solid var(--blue-soft)}
+button{cursor:pointer;font-weight:600;transition:background .15s,border-color .15s,box-shadow .15s,transform .15s}
+button:hover{border-color:var(--blue)}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+button.main,nav button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+button.main{box-shadow:0 4px 12px rgba(37,99,235,.28)}
+button.main:hover{background:var(--blue-d);border-color:var(--blue-d)}
+button.sm{padding:5px 12px;font-size:.88rem}
+button.danger,button[data-cancel]{background:var(--red-soft);border-color:var(--red-soft);color:var(--red);font-weight:700}
+button.good,button[data-done]{background:var(--green-soft);border-color:var(--green-soft);color:var(--green);font-weight:700}
+button.link{border:0;background:none;padding:0;color:var(--blue);text-decoration:underline;font-weight:700}
+.note{color:var(--mute);font-size:.9rem}
+.x{position:sticky;top:10px;display:block;width:36px;height:36px;padding:0;margin:-8px -8px -36px auto;border-radius:50%;background:#fff;border:1px solid var(--line);color:var(--ink);font-size:1rem;line-height:1;box-shadow:0 2px 8px rgba(15,31,61,.18);z-index:6}
+.x:hover{background:var(--rose-soft);border-color:var(--rose);color:var(--rose)}
+
+/* layout */
+main{max-width:1120px;margin:auto;padding:20px 20px 40px}
+footer{text-align:center;color:var(--mute);font-size:.88rem;padding:22px 16px 30px;border-top:1px solid var(--line);background:#fff}
+nav{display:flex;gap:6px;margin-bottom:20px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh-1);overflow-x:auto;scrollbar-width:thin}
+nav button{background:transparent;border-color:transparent;color:var(--mute);white-space:nowrap;padding:9px 16px}
+nav button:hover{color:var(--blue);background:var(--blue-soft);border-color:transparent}
+nav button[aria-pressed=true],nav button[aria-pressed=true]:hover{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.28)}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+
+/* hero and filters */
+.hero{background:linear-gradient(120deg,#e3edff 0%,#f3eeff 55%,#ffe9f0 100%);border:1px solid var(--line);border-radius:22px;padding:30px;margin-bottom:18px}
+.hero h1{margin:0 0 6px;font-size:clamp(1.6rem,3.4vw,2.35rem);font-weight:800}
+.hero>p{margin:0 0 20px;color:var(--mute);max-width:56ch}
+.locbox{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.locfield{flex:1;min-width:230px;max-width:360px;gap:6px;color:var(--mute);font-size:.85rem}
+.locfield select{background:#fff;font-size:1rem;padding:12px 14px}
+.hero .note{margin:10px 0 0}
+.filters{display:flex;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:20px;box-shadow:var(--sh-1)}
+.filters input{flex:1;min-width:200px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.row input{flex:1;min-width:200px}
+
+/* cards */
+.item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--sh-1)}
+.item h3{margin:0 0 4px}
+.item p{margin:4px 0 10px;color:var(--mute)}
+.item a{color:var(--blue);font-weight:700}
+.between{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+#vBody .item{margin-bottom:12px}
+button.card{text-align:left;display:block;width:100%;color:var(--ink);font-weight:inherit}
+button.card:hover,.vcard:hover{box-shadow:var(--sh-2);border-color:#cddafa}
+.thumb{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;margin-bottom:10px;background:var(--blue-soft);display:block}
+.vcard{position:relative;padding:0;overflow:hidden;transition:box-shadow .2s,border-color .2s}
+.vcard .vopen{display:block;width:100%;text-align:left;border:0;background:none;padding:0;border-radius:0;font-weight:inherit;color:inherit}
+.imgwrap{position:relative;overflow:hidden}
+.imgwrap .thumb{margin:0;border-radius:0;aspect-ratio:16/11;transition:transform .35s}
+.vcard:hover .thumb{transform:scale(1.04)}
+.imgwrap .tag{position:absolute;left:12px;bottom:12px;box-shadow:0 2px 8px rgba(15,31,61,.18)}
+.cbody{padding:14px 16px 16px}
+.ctop{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ctop h3{margin:0;font-size:1.1rem}
+.price{font-weight:800;color:var(--blue);white-space:nowrap}.price small,.vprice small{font-weight:600;color:var(--mute);font-size:.8rem}
+.sub{margin:2px 0 8px!important;font-size:.9rem}
+.item p.meta{margin:4px 0;font-size:.9rem;color:var(--mute)}
+.rate{color:#b45309;font-weight:700}.dist{color:var(--green);font-weight:700}
+.fav{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;padding:0;font-size:1.15rem;line-height:1;background:rgba(255,255,255,.95);color:var(--mute);box-shadow:0 2px 8px rgba(15,31,61,.2);z-index:2}
+.fav[aria-pressed=true]{color:var(--rose);border-color:var(--rose);background:var(--rose-soft)}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;padding:4px 12px;border-radius:99px;background:var(--blue-soft);color:var(--blue)}
+.tag.ok,.tag.st-Completed{color:var(--green);background:var(--green-soft)}
+.tag.no,.tag.st-Cancelled{color:var(--red);background:var(--red-soft)}
+
+/* forms */
+form{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-width:440px}
+input,select,textarea{min-width:0;max-width:100%}
+label{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;font-weight:600;font-size:.9rem;color:var(--mute)}
+label input,label select,label textarea{font-weight:400;font-size:1rem;color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.msg{margin:0;font-weight:600}.msg.err{color:var(--red)}.msg.good{color:var(--green)}.msg.info{color:var(--blue)}
+#auth{display:flex;justify-content:center;padding:18px 0}
+#auth form{position:relative;width:100%;max-width:440px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px 26px 26px;box-shadow:var(--sh-2)}
+#auth h2{margin:0;font-size:1.6rem}
+#auth .x{position:absolute;top:14px;right:14px;margin:0}
+.bookbox{background:var(--blue-soft);border-radius:16px;padding:16px;margin:14px 0}
+.bookbox h3{margin:0}
+.bookbox label{color:var(--ink)}
+.bookbox #total{color:var(--blue)}
+
+/* stats and tables */
+.stats{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-bottom:22px}
+.stat{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:14px;padding:14px;color:var(--mute);font-size:.9rem;box-shadow:var(--sh-1)}
+.stat b{display:block;font-size:1.8rem;color:var(--ink);line-height:1.2}
+.stat:nth-child(2){border-left-color:var(--red)}.stat:nth-child(3){border-left-color:var(--green)}.stat:nth-child(4),.stat:nth-child(6){border-left-color:var(--rose)}
+.scroll{overflow-x:auto;margin-bottom:24px;border-radius:14px;border:1px solid var(--line);background:#fff;box-shadow:var(--sh-1)}
+table{border-collapse:collapse;width:100%;background:var(--card)}
+th,td{border-bottom:1px solid var(--line);padding:11px 14px;text-align:left;white-space:nowrap}
+th{background:var(--blue-soft);color:var(--blue);font-size:.85rem}
+tbody tr:hover{background:#f8faff}
+tbody tr:last-child td{border-bottom:0}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0}dt{color:var(--mute)}dd{margin:0;font-weight:500}
+
+/* dialog */
+dialog{padding:0;background:var(--bg);color:var(--ink);border:0;border-radius:22px;width:min(94vw,560px);max-height:90vh;box-shadow:0 24px 70px rgba(15,31,61,.35)}
+dialog::backdrop{background:rgba(15,31,61,.5);backdrop-filter:blur(3px)}
+dialog form{max-width:none}
+#vBody{padding:22px}
+#vBody h2{margin-top:0;padding-right:44px}
+.vtitle{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.vtitle h2{margin:0}
+.vprice{font-size:1.5rem;font-weight:800;color:var(--blue);margin:2px 0 8px}
+.lock{background:var(--blue-soft);border-radius:12px;padding:12px 14px}
+.rev{border-top:1px solid var(--line);padding:10px 0}.rev p{margin:4px 0}
+#bellN{background:var(--rose);color:#fff;border-radius:99px;padding:0 7px;margin-left:4px;font-size:.8rem}
+[hidden]{display:none!important}
+
+/* packages and checkout */
+.pkgcard{padding:12px}.pkgcard .thumb{margin-bottom:12px}.pkgcard h3{margin:2px 4px 4px}.pkgcard:hover .thumb{filter:brightness(1.03)}
+.paypage{position:relative;max-width:960px;margin:0 auto}
+.paypage>h2{padding-right:52px}
+.paypage>.x{position:absolute;top:0;right:0;margin:0}
+.paygrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+#payForm{max-width:none;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--sh-1)}
+#payForm h3{margin:0}
+.pms{display:grid;gap:10px}
+.pm{position:relative;display:flex;align-items:center;gap:14px;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;color:var(--ink);font-size:1rem;transition:border-color .15s,background .15s,box-shadow .15s}
+.pm:hover{border-color:#b9ccf7}
+.pm input{position:absolute;opacity:0;pointer-events:none}
+.pm:has(input:checked){border-color:var(--blue);background:var(--blue-soft);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.pm:has(input:focus-visible){outline:3px solid var(--rose);outline-offset:2px}
+.pm b{display:block;font-weight:700}.pm small{display:block;color:var(--mute);font-weight:500;font-size:.85rem}
+.pmi{font-size:1.5rem;width:46px;height:46px;display:grid;place-items:center;background:#fff;border-radius:12px;border:1px solid var(--line);flex:none}
+.paypanel{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:16px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.paypanel p{margin:0}
+.sumbox{position:sticky;top:90px}
+.sumbox p{color:var(--ink)}
+.sumrow{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px;margin-top:6px;font-size:1.2rem}
+.paid{text-align:center;max-width:520px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:38px 26px 30px;box-shadow:var(--sh-2)}
+.paypage.paid>h2{padding-right:0;margin-top:0}
+.paid dl{text-align:left;max-width:360px;margin:18px auto}
+.okmark{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;background:var(--green-soft);color:var(--green);font-size:2.8rem;font-weight:800;display:grid;place-items:center;animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+@media(max-width:760px){.paygrid{grid-template-columns:1fr}.sumbox{position:static;order:-1}}
+
+/* agreement and member trips */
+#auth #termsForm{max-width:720px}
+.terms{max-height:min(62vh,540px);overflow:auto;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--bg);font-size:.92rem}
+.terms h3{font-size:1rem;margin:18px 0 6px;color:var(--blue)}
+.terms h4{font-size:.92rem;margin:12px 0 4px}
+.terms ul,.terms ol{margin:4px 0;padding-left:22px}.terms li{margin:3px 0}.terms p{margin:6px 0}
+.checks{border:0;padding:0;margin:0;display:grid;gap:8px;min-width:0}
+.checks legend{font-weight:700;margin-bottom:8px;padding:0}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;color:var(--ink);font-weight:500;font-size:.9rem;background:#fff;transition:background .15s,border-color .15s}
+.chk input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--blue);padding:0}
+.chk:has(input:checked){background:var(--green-soft);border-color:#bbf7d0}
+.planform{max-width:720px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--sh-1)}
+.sect{margin-top:30px}
+.row select{flex:0 1 auto;max-width:100%}
+.item .rate{margin:2px 0 0;font-weight:700}
+button.card{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
+.about{background:var(--blue-soft);border-radius:12px;padding:12px 14px;margin:12px 0}.about h3{margin:0 0 4px;font-size:.95rem}.about p{margin:0;color:var(--ink);font-size:.92rem}
+.credit{font-size:.8rem;color:var(--mute);margin-top:6px}
+.idbox{border:1.5px dashed #b9ccf7;background:var(--blue-soft);border-radius:14px;padding:14px 16px}
+.idbox h3{margin:0 0 4px}.idbox p{margin:0 0 8px}
+.idbox input[type=file]{background:#fff}
+.aprev{display:flex;align-items:center;gap:12px;margin-top:10px}.aprev img{width:120px;height:78px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#fff}
+a.btnlink{display:inline-block;text-decoration:none;padding:11px 18px;border-radius:12px;background:var(--blue);color:#fff!important;font-weight:700;box-shadow:0 4px 12px rgba(37,99,235,.28)}
+a.btnlink:hover{background:var(--blue-d)}
+button.stat{display:block;width:100%;text-align:left;cursor:pointer;font-weight:500;font-size:.9rem;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--blue);transition:box-shadow .15s,transform .15s}
+button.stat:hover{box-shadow:var(--sh-2);transform:translateY(-2px);border-color:var(--blue)}
+.stats button.stat:nth-child(2){border-left-color:var(--red)}.stats button.stat:nth-child(3){border-left-color:var(--green)}.stats button.stat:nth-child(4),.stats button.stat:nth-child(6){border-left-color:var(--rose)}
+button.stat small{display:block;color:var(--blue);font-weight:700;margin-top:4px;font-size:.78rem}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+.seg button{border-color:transparent;background:transparent;color:var(--mute);padding:8px 16px}
+.seg button[aria-pressed=true],.seg button[aria-pressed=true]:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.tline{list-style:none;margin:0 0 24px;padding:0 0 0 18px;border-left:3px solid var(--blue-soft)}
+.tline li{position:relative;padding:0 0 14px 12px}
+.tline li::before{content:"";position:absolute;left:-28px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--blue);border:2px solid #fff;box-shadow:0 0 0 2px var(--blue-soft)}
+.tline time{display:block;font-size:.8rem;color:var(--mute)}
+.back{margin:0 0 12px}.acts{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+@media(max-width:600px){main{padding:14px 12px 30px}.hero{padding:20px 16px}.two{grid-template-columns:1fr}.hwrap{padding:10px 12px}.prof span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <button class="brand" data-back="1" aria-label="Roamly home"><svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#e11d48"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M7 23C11 10 21 10 25 23" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="12" r="2.8" fill="#fff"/></svg>Roamly</button>
+    <div id="top">
+      <button type="button" data-act="reviews">★ See reviews</button>
+      <div id="guestBtns" class="topgrp"><button data-auth="login">Sign in</button><button id="signupBtn" class="main" data-auth="signup">Sign up</button></div>
+      <div id="userBtns" class="topgrp" hidden><button id="bellBtn" data-act="notes" aria-label="Notifications" hidden>🔔<span id="bellN" hidden></span></button><button class="prof" data-act="profile" aria-label="Open my profile"><img class="avatar" id="topAv" alt=""><span id="whoText"></span></button><button id="logoutBtn">Log out</button></div>
+    </div>
+  </div>
+</header>
+<main>
+  <section id="auth" hidden>
+    <form id="loginForm">
+      <button type="button" class="x" data-back="1" aria-label="Close">✕</button>
+      <h2>Sign in</h2>
+      <p class="msg" id="loginMsg" role="status"></p>
+      <label>Username <input name="username" autocomplete="username" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="main">Sign in</button>
+      <p>New to Roamly? <button type="button" class="link" data-auth="signup">Sign up</button></p>
+    </form>
+    <form id="codeForm" hidden>
+      <button type="button" class="x" data-back="1" aria-label="Close">✕</button>
+      <h2>Admin secret code</h2>
+      <p class="msg err" id="codeMsg" role="alert"></p>
+      <label>Secret code <input name="code" type="password" inputmode="numeric" autocomplete="off" required></label>
+      <button class="main">Open admin page</button>
+      <p><button type="button" class="link" data-auth="login">Cancel</button></p>
+    </form>
+    <form id="signupForm" hidden>
+      <button type="button" class="x" data-back="1" aria-label="Close">✕</button>
+      <h2>Sign up</h2>
+      <p class="msg err" id="signupMsg" role="alert"></p>
+      <label>Username <input name="username" autocomplete="username" required></label>
+      <label>Gmail <input name="email" type="email" autocomplete="email" required></label>
+      <label>Password <input name="password" type="password" minlength="6" autocomplete="new-password" required></label>
+      <label>Confirm password <input name="confirm" type="password" minlength="6" autocomplete="new-password" required></label>
+      <label>I am a
+        <select name="role" required>
+          <option value="" disabled selected>Choose user type</option>
+          <option value="renter">Renter (I want to rent a vehicle)</option>
+          <option value="provider">Rental Provider (I give vehicles for rent)</option>
+        </select>
+      </label>
+      <button class="main">Next: terms and conditions</button>
+      <p>Already have an account? <button type="button" class="link" data-auth="login">Sign in</button></p>
+    </form>
+    <form id="termsForm" hidden>
+      <button type="button" class="x" data-back="1" aria-label="Close">✕</button>
+      <h2>Terms and conditions</h2>
+      <p class="note" id="termsLead"></p>
+      <div class="terms" id="termsBox" tabindex="0" role="region" aria-label="Full terms and conditions"></div>
+      <div class="idbox">
+        <h3>Identity verification: Aadhaar card</h3>
+        <p class="note">Upload a clear photo or scan of the front of your Aadhaar card. You cannot create an account without it. It is used only to verify your identity and can be viewed by the Roamly admin team.</p>
+        <label>Aadhaar card (image file) <input id="aadhaarIn" type="file" accept="image/*"></label>
+        <div class="aprev" id="aadhaarPrev" hidden><img alt="Preview of the uploaded Aadhaar card"><div><strong>Uploaded</strong><br><button type="button" class="link" data-act="aadhaarclear">Remove and choose another</button></div></div>
+      </div>
+      <p class="msg err" id="termsMsg" role="alert"></p>
+      <button class="main" id="termsBtn" disabled>I Agree</button>
+    </form>
+  </section>
+
+  <section id="app">
+    <nav id="nav" aria-label="Main"></nav>
+    <div id="view"></div>
+  </section>
+</main>
+<footer>Roamly · Rent a vehicle and keep track of your trip.</footer>
+
+<dialog id="vDialog"><div id="vBody"></div></dialog>
+
+<script>
+// Data is kept in this browser (localStorage) for now. Later, replace load/store with back-end API calls.
+// Passwords and the admin secret code are in plain text here only for the demo. A real back end must hash passwords and check the code on the server.
+const $ = s => document.querySelector(s);
+const safe = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } };
+const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { alert("Storage is full. Try a smaller image."); } };
+
+const ADMIN_USER = "admin", ADMIN_PASS = "admin123", ADMIN_CODE = "5327";
+const ADMIN = {username:ADMIN_USER, email:"-", role:"admin", photo:load("rm_admin_photo", "")};
+const ROLE = {renter:"Renter", provider:"Rental Provider", admin:"Admin"};
+const fmt = (d, alt = "-") => d ? new Date(d).toLocaleString("en-IN", {dateStyle:"medium", timeStyle:"short"}) : alt;
+
+const SEED_VER = 2;
+const seed = [
+  {id:1, name:"Maruti Swift", type:"Car", price:1800, seats:5, fuel:"Petrol", place:"Chennai", desc:"A compact hatchback that is easy to drive in Chennai traffic and comfortable on the East Coast Road and highways. It gives good mileage, has a small turning circle for tight parking and fits two large bags in the boot. Air conditioning, power windows and a music system are included. Best for couples, small families and city trips.", owner:"roamly", free:true},
+  {id:2, name:"Royal Enfield Classic 350", type:"Bike", price:900, seats:2, fuel:"Petrol", place:"Pondicherry", desc:"A comfortable cruiser with the classic thump, ideal for relaxed coastal rides between Pondicherry, Auroville and Mahabalipuram. The upright riding position and good suspension make long distances easy. Helmets are provided and riders need a valid two-wheeler licence. Luggage space is limited, so travel light or ask the provider about a saddle bag.", owner:"roamly", free:true},
+  {id:3, name:"Toyota Innova", type:"Van", price:3500, seats:7, fuel:"Diesel", place:"Madurai", desc:"A spacious seven-seater that is a favourite for family and temple tours around Madurai, Rameswaram and Kanyakumari. It has strong air conditioning on all rows, comfortable seats and generous luggage space. The diesel engine gives a steady, relaxed highway drive. Suits families, small groups and pilgrimage routes.", owner:"roamly", free:true},
+  {id:4, name:"Hyundai Creta", type:"SUV", price:3200, seats:5, fuel:"Diesel", place:"Coimbatore", desc:"A modern compact SUV with higher ground clearance, a smooth diesel engine and a roomy cabin. It handles the ghat roads to Ooty, Valparai and Kodaikanal with confidence. Features include air conditioning, a touchscreen audio system, a rear camera and ample boot space. Great for hill trips with family.", owner:"roamly", free:true},
+  {id:5, name:"Mahindra Thar", type:"SUV", price:3800, seats:4, fuel:"Diesel", place:"Kodaikanal", desc:"A rugged four-seat SUV built for rough roads and open-air fun. It copes with steep hill roads, forest tracks and rain-soaked surfaces around Kodaikanal and Meghamalai. The ride is firm and the cabin basic, with limited luggage space. Best for adventurous travellers who enjoy driving.", owner:"roamly", free:true},
+  {id:6, name:"Honda Activa 6G", type:"Scooter", price:450, seats:2, fuel:"Petrol", place:"Madurai", desc:"An easy automatic scooter that is perfect for exploring Madurai's temples, markets and old streets at your own pace. It is light to handle, economical on fuel and has under-seat storage for a small bag. Two helmets are provided. Ideal for short sightseeing days and first-time riders.", owner:"roamly", free:true},
+  {id:7, name:"Ola S1 Pro", type:"Scooter", price:650, seats:2, fuel:"Electric", place:"Chennai", desc:"A smooth electric scooter with quiet operation and strong pick-up, good for city sightseeing in Chennai. A full charge covers a typical day of city riding, so plan a charging stop on longer days. It has a touchscreen display, under-seat storage and no gear changes. A charger is handed over at pickup.", owner:"roamly", free:true},
+  {id:8, name:"Bajaj Pulsar NS200", type:"Bike", price:1000, seats:2, fuel:"Petrol", place:"Tiruchirappalli", desc:"A sporty, lightweight 200 cc motorcycle with sharp handling and a strong engine. It is comfortable for highway runs from Tiruchirappalli to Thanjavur, Srirangam and Kodaikanal. It has disc brakes at the front and rear and a clear digital meter. Helmets are provided and riders must hold a valid licence.", owner:"roamly", free:true},
+  {id:9, name:"Tempo Traveller 12 Seater", type:"Mini bus", price:7500, seats:12, fuel:"Diesel", place:"Chennai", desc:"A 12-seater air-conditioned traveller with push-back seats, a music system and overhead luggage racks. Popular for family functions, temple circuits and office outings across Tamil Nadu. A driver is usually provided, so confirm driver allowance, night halt charges and kilometre limits with the provider before you book.", owner:"roamly", free:true},
+  {id:10, name:"Mini Coach 26 Seater", type:"Mini bus", price:14000, seats:26, fuel:"Diesel", place:"Coimbatore", desc:"A 26-seater coach for large groups such as school tours, wedding parties and pilgrimages. It has reclining seats, air conditioning, a public-address system and a large luggage bay. Driver included. Please share your route in advance so the provider can confirm the permit and the daily kilometre limit.", owner:"roamly", free:true},
+  {id:11, name:"Bajaj RE Auto Rickshaw (CNG)", type:"Auto rickshaw", price:1200, seats:3, fuel:"CNG", place:"Thanjavur", desc:"A classic three-wheeler that is a fun way to explore Thanjavur's temples, palace and narrow streets. It is compact and easy to park, and seats three passengers. CNG keeps running costs low. Ideal for short local trips; confirm licence and permit rules with the provider.", owner:"roamly", free:true},
+  {id:12, name:"Mahindra Treo Electric Auto", type:"Auto rickshaw", price:1100, seats:3, fuel:"Electric", place:"Mahabalipuram", desc:"A quiet, smooth electric auto rickshaw suited to the flat roads of Mahabalipuram, with no fumes and low running cost. It covers a day of local sightseeing between the Shore Temple, Pancha Rathas and the beach. Charging is arranged by the provider.", owner:"roamly", free:true},
+  {id:13, name:"Tata Nexon EV", type:"Car", price:3000, seats:5, fuel:"Electric", place:"Chennai", desc:"A quiet, quick electric compact SUV that suits city drives and short highway trips. It offers smooth acceleration, a touchscreen, air conditioning and good boot space. Plan charging stops on longer journeys; the provider will share charger locations and the battery level at pickup.", owner:"roamly", free:true},
+  {id:14, name:"Maruti Ertiga", type:"Van", price:2800, seats:7, fuel:"CNG", place:"Salem", desc:"A practical seven-seat family vehicle that runs on CNG for low fuel cost. It has comfortable third-row seats, roof-mounted AC vents and enough boot space for weekend bags. Good for Yercaud, Hogenakkal and Kolli Hills trips. Check CNG station availability on remote routes.", owner:"roamly", free:true},
+  {id:15, name:"Toyota Fortuner", type:"SUV", price:5500, seats:7, fuel:"Diesel", place:"Madurai", desc:"A premium seven-seat SUV with a powerful diesel engine, leather seats and strong air conditioning. Built for long highway runs and uneven roads, it gives a commanding view of the road. Suited to family tours, VIP travel and long routes such as Madurai to Kanyakumari.", owner:"roamly", free:true},
+  {id:16, name:"Hyundai i20", type:"Car", price:1900, seats:5, fuel:"Petrol", place:"Tiruppur", desc:"A stylish premium hatchback with a smooth petrol engine, a roomy cabin and good safety features. It is easy to drive in town and stable at highway speeds. Includes a touchscreen with Bluetooth, rear parking sensors and a decent boot. Great for business trips and small families.", owner:"roamly", free:true},
+  {id:17, name:"Royal Enfield Himalayan", type:"Bike", price:1500, seats:2, fuel:"Petrol", place:"Nilgiris", desc:"A dependable adventure motorcycle with long-travel suspension and high ground clearance, ideal for Nilgiri ghat roads and rough tracks. It has a comfortable seat, luggage mounting points and protective guards. Helmet and basic riding gear are available on request. Riders need experience on hill roads.", owner:"roamly", free:true},
+  {id:18, name:"Mahindra Bolero", type:"SUV", price:2600, seats:7, fuel:"Diesel", place:"Tirunelveli", desc:"A tough, no-nonsense utility vehicle that handles village roads, forest approaches and long distances. It has plenty of room for seven, simple controls and easy servicing everywhere. Good for Courtallam, Kalakkad and Tiruchendur trips with family and luggage.", owner:"roamly", free:true}
+];
+// Tourist spots across Tamil Nadu. Guide phone numbers, starting guide ratings and package prices are sample data: replace with real ones.
+// Place photos load from Wikipedia (field w) when online; add img:"photo-url" to a spot to use your own photo, or gimg:"photo-url" for a guide photo.
+const S = (n, dt, c, w, best, time, hl, d, gn, gl, p) => ({n, dt, c, w, best, time, hl, d, s:dt + ", Tamil Nadu", g:[gn, "", gl], p:p || null});
+const X = (n, dt, st, ...a) => ({...S(n, dt, ...a), s:st});
+const spots = [
+  S("Marina Beach","Chennai","beach","Marina Beach","Nov to Feb","1 to 2 hours","Sunrise walks, evening breeze, beach snacks, lighthouse view","Marina Beach runs for roughly 13 km along the Bay of Bengal and is the city's favourite open-air meeting place. Families come at sunrise and after sunset for long walks, pony rides, kite flying and hot snacks from the stalls. Swimming is unsafe because of strong currents, so stay on the sand and enjoy the breeze.","Arun Kumar","Tamil, English",["Chennai city day tour",1,4500,"Beach, Kapaleeshwarar Temple, Fort St George"]),
+  S("Kapaleeshwarar Temple, Mylapore","Chennai","temple","Kapaleeshwarar Temple","Oct to Mar","1 hour","Colourful gopuram, Dravidian carvings, temple tank, festival processions","Dedicated to Lord Shiva, this Mylapore temple is a fine example of Dravidian architecture, with a tall gateway tower covered in colourful sculpted figures. Inside are a large temple tank, shaded corridors and daily rituals. The streets around it are full of flower sellers, filter coffee shops and old-Chennai charm.","Lakshmi Narayanan","Tamil, English"),
+  S("Fort St. George","Chennai","fort","Fort St. George, India","Oct to Feb","1 to 2 hours","Fort museum, St Mary's Church, old cannons, colonial walls","Built by the English East India Company in the 1640s, Fort St. George is often described as the first English fortress in India. Its museum holds coins, paintings and colonial-era relics, and St Mary's Church inside the walls is among the oldest surviving Anglican churches in the country. Parts of the fort house government offices and are closed to visitors.","Senthil Nathan","Tamil, English"),
+  S("Government Museum, Egmore","Chennai","heritage","Government Museum, Chennai","Year round","2 to 3 hours","Bronze gallery, Chola sculptures, natural history, children's museum","Founded in 1851, this is one of the oldest museums in India. Its Bronze Gallery is the main attraction, with Chola-era sculptures of exceptional craftsmanship. Other galleries cover archaeology, geology, natural history and art. Plan a relaxed half day, and check opening days before you go because museums usually close one day a week.","Kavitha Sundar","Tamil, English"),
+  S("San Thome Cathedral Basilica","Chennai","faith","San Thome Basilica","Oct to Mar","45 minutes","Neo-Gothic spires, tomb of St Thomas, small museum, quiet gardens","This white neo-Gothic church in Mylapore stands over what is traditionally believed to be the tomb of St Thomas the Apostle. A small museum next door explains its history, and the peaceful grounds are a calm break from the city. Dress modestly and keep your voice low during services.","Joseph Anthony","Tamil, English"),
+  S("Valluvar Kottam","Chennai","heritage","Valluvar Kottam","Year round","1 hour","Stone chariot, Tirukkural chapters in granite, large auditorium","A monument to the poet-saint Thiruvalluvar, shaped like a temple chariot. The 133 chapters of his Tirukkural are carved on granite panels around the hall, which makes it a quiet place for anyone who loves Tamil literature. The auditorium nearby hosts cultural events.","Revathi Kumar","Tamil, English"),
+  S("Guindy National Park","Chennai","wild","Guindy National Park","Nov to Feb","2 hours","Blackbuck, spotted deer, birds, snake park next door","One of the smallest national parks in India, Guindy sits inside the city yet shelters blackbuck, spotted deer, jackals and many birds. A short trail passes through dry evergreen forest, and the Children's Park and Snake Park are next to the gate. Go early in the morning for the best chance of seeing animals.","Naveen Prasad","Tamil, English"),
+  S("Mahabalipuram","Chengalpattu","temple","Mahabalipuram","Nov to Feb","Half to full day","Shore Temple, Arjuna's Penance, Krishna's Butter Ball, sculpture workshops","Mahabalipuram was a major port of the Pallava dynasty, and its 7th and 8th century monuments are a UNESCO World Heritage Site. Highlights include the Shore Temple facing the sea, the giant rock relief called Arjuna's Penance and carved caves. Local workshops still sculpt stone, so you can watch artisans at work.","Meena Devi","Tamil, English, Hindi",["Shore temple weekend",2,7800,"Stay, temple entry, guide"]),
+  S("Pancha Rathas","Chengalpattu","temple","Pancha Rathas","Nov to Feb","1 hour","Five monolithic chariots, stone elephant, Pallava carvings","Five temple-shaped monuments, each carved from a single piece of rock, stand in a sandy compound at Mahabalipuram. They are named after the Pandavas and Draupadi, though they were never used as temples. A life-size stone elephant and lion add to the setting. Mornings give soft light and fewer crowds.","Prakash Mohan","Tamil, English, Hindi"),
+  S("DakshinaChitra","Chengalpattu","heritage","DakshinaChitra","Oct to Mar","2 to 3 hours","Heritage houses, folk art, craft demonstrations, puppet shows","A living-history museum on the East Coast Road that celebrates the art, crafts and architecture of South India. Traditional houses from four states have been rebuilt here, and artisans demonstrate pottery, weaving and puppetry. It is a good stop for families and for anyone who wants to understand the region's culture in one place.","Saranya Devi","Tamil, English"),
+  S("Arignar Anna Zoological Park, Vandalur","Chengalpattu","wild","Arignar Anna Zoological Park","Nov to Feb","Half day","Lion safari, white tigers, reptile house, bus safari","Spread over a large forested area, this is one of the biggest zoological parks in India. Enclosures are spacious, and a safari bus takes you through areas for lions, tigers and herbivores. Bring water and a cap, wear comfortable shoes and expect to walk a lot.","Dinesh Kumar","Tamil, English"),
+  S("Vedanthangal Bird Sanctuary","Chengalpattu","wild","Vedanthangal Bird Sanctuary","Nov to Feb","2 hours","Painted storks, spoonbills, egrets, watchtower","Among the oldest protected bird sanctuaries in India, Vedanthangal is a village lake where migratory and resident birds nest every year. Painted storks, spoonbills, herons and egrets can be watched from a tower and a walking path. The season runs roughly from November to February, so check that the lake has water before you travel.","Gopal Krishnan","Tamil, English"),
+  S("Kailasanathar Temple, Kanchipuram","Kancheepuram","temple","Kailasanathar Temple, Kanchipuram","Oct to Mar","1 hour","Early Pallava sculpture, ring of small shrines, quiet courtyard","One of the oldest temples in Kanchipuram, built by the Pallava king Rajasimha in the 8th century. The sandstone walls carry delicate carvings of Shiva and Shakti in many forms, and small shrines run around the inner wall. It is far calmer than the big temples in town, which makes it good for photography.","Vijay Anand","Tamil, English"),
+  S("Ekambareswarar Temple","Kancheepuram","temple","Ekambareswarar Temple","Oct to Mar","1 hour","Tall gateway tower, ancient mango tree, hall of pillars","A large Shiva temple that represents the element earth among the five great Shiva temples of the south. A towering gateway leads to long pillared halls and a sacred mango tree said to be thousands of years old. Visit in the early morning or evening when the rituals take place.","Anitha Rajan","Tamil, English",["Silk and temple trail",1,3900,"Temple visits, silk weaver stop, lunch"]),
+  S("Kamakshi Amman Temple","Kancheepuram","temple","Kamakshi Amman Temple","Oct to Mar","1 hour","Golden roof, shrine of the goddess, festival chariots","An important Shakti shrine dedicated to goddess Kamakshi, the guardian deity of Kanchipuram. The sanctum has a golden roof, and a quiet tank and mandapams surround it. Fridays and festival days draw large crowds, so go on a weekday if you prefer a calm visit.","Thenmozhi A","Tamil, English"),
+  S("Varadharaja Perumal Temple","Kancheepuram","temple","Varadharaja Perumal Temple, Kanchipuram","Oct to Mar","1 to 2 hours","Hall of 100 pillars, carved stone chain, temple tank","A grand Vishnu temple known for its 100-pillared hall with fine carvings and a stone chain cut from a single piece of rock. The complex is large and rewards slow walking. Kanchipuram is also famous for silk, so many visitors pair the temple with a stop at a weaver's shop.","Ilango V","Tamil, English"),
+  S("Pulicat Lake","Thiruvallur","lake","Pulicat Lake","Nov to Mar","Half day","Flamingos, pelicans, boat ride, old Dutch cemetery","Pulicat is a large brackish lagoon on the coast, shared with Andhra Pradesh, and one of the biggest in India. Between about November and March flamingos, pelicans and other water birds gather here in large numbers. You can take a boat trip, walk through the fishing village and see the old Dutch cemetery in Pulicat town.","Harish Chandran","Tamil, English, Telugu"),
+  S("Vellore Fort","Vellore","fort","Vellore Fort","Oct to Mar","1 to 2 hours","Wide moat, Jalakandeswarar temple, museum, church","A 16th century fort of the Vijayanagara period surrounded by a broad moat and thick granite walls. Inside the compound are the Jalakandeswarar temple, a mosque, a church and a government museum, which shows how different faiths shared one space. Carry water, because there is little shade on the lawns.","Sangeetha K","Tamil, English, Telugu",["Vellore fort and Golden Temple",1,3700,"Fort guide, Sripuram visit, lunch"]),
+  S("Sripuram Golden Temple","Vellore","temple","Sripuram Golden Temple","Oct to Mar","1 to 2 hours","Gold-covered sanctum, star-shaped pathway, landscaped gardens","A modern temple to Goddess Mahalakshmi near Vellore, with a sanctum covered in gold. A long star-shaped pathway guides visitors through gardens before they reach the sanctum, which glows especially well in the evening lights. Security checks are strict and phones or bags may need to be left outside, so allow extra time.","Pavithra Selvam","Tamil, English, Telugu"),
+  S("Yelagiri Hills","Tirupathur","hill","Yelagiri","Oct to Feb","1 to 2 days","Punganoor Lake boating, paragliding, trekking, orchards","A calm hill station made up of a cluster of villages, orchards and rose gardens, a few hours from Chennai and Bengaluru. Visitors come for boating on Punganoor Lake, short treks to Swamimalai hills and, in season, paragliding. It makes a good weekend break without long ghat roads.","Jegan Raj","Tamil, English, Telugu",["Yelagiri weekend",2,6200,"Stay, lake boating, hill trek"]),
+  S("Arunachaleswarar Temple, Tiruvannamalai","Tiruvannamalai","temple","Annamalaiyar Temple","Nov to Feb","2 to 3 hours","Four tall gateways, Girivalam walk, Karthigai Deepam fire festival","One of the largest temple complexes in South India, set at the foot of the sacred Arunachala hill. The temple is linked with the element fire, and its Karthigai Deepam festival lights a huge flame on the hilltop. Devotees walk around the hill on a path of about 14 km called Girivalam, best done in the cool of evening or early morning.","Murugesan K","Tamil, English",["Girivalam and temple visit",1,3300,"Temple darshan, hill walk guide, local meals"]),
+  S("Gingee Fort","Viluppuram","fort","Gingee Fort","Nov to Feb","3 to 4 hours","Three hill citadels, granary, Kalyana Mahal, sunrise views","Often called the Troy of the East, Gingee stands across three rocky hills joined by walls. The Kalyana Mahal, granary, temples and a ruined mosque sit along the climb. Rajagiri is the highest citadel and the steps are steep, so carry water, wear good shoes and start early before the sun is strong.","Manikandan S","Tamil, English",["Gingee fort trek",1,3000,"Fort guide, breakfast, transport support"]),
+  S("Auroville and Matrimandir","Viluppuram","heritage","Auroville","Oct to Mar","Half to full day","Golden Matrimandir dome, forests, craft shops, quiet cafes","An experimental township founded in 1968 where people from many countries live and work. Its centre is the Matrimandir, a golden sphere used for silent meditation; visitors usually view it from a gallery and may need to book an inner chamber slot in advance. Nearby are craft shops, organic cafes and shaded roads that suit cycling.","Anne Marie","Tamil, French, English",["Auroville day escape",1,3600,"Matrimandir viewing, craft village, lunch"]),
+  S("Pichavaram Mangrove Forest","Cuddalore","wild","Pichavaram","Nov to Feb","2 to 3 hours","Boat rides through mangrove canals, birdlife, sunrise","A maze of channels and islets covered with mangrove trees where river waters meet the sea. Boats and small rowing canoes glide through narrow green tunnels that open into wide water, and many water birds are seen along the way. Morning trips are cooler and quieter.","Abirami S","Tamil, English"),
+  S("Nataraja Temple, Chidambaram","Cuddalore","temple","Thillai Nataraja Temple","Oct to Mar","2 hours","Cosmic dancer Nataraja, golden roof, four gateway towers","One of the most important Shiva temples in Tamil Nadu, dedicated to Nataraja, the lord of dance. The sanctum has a golden roof and represents the element space. Four tall gateway towers carved with dance poses stand at the four directions. Go in the evening for the rituals.","Kalaivani T","Tamil, English",["Chidambaram and Pichavaram trail",2,7400,"Stay, temple visit, mangrove boat ride"]),
+  S("Kalvarayan Hills","Kallakurichi","hill","Kalrayan Hills","Sep to Feb","1 to 2 days","Waterfalls, tribal villages, forest viewpoints, cool climate","A quiet range in the Eastern Ghats, much less crowded than the famous hill stations. Waterfalls, viewpoints and forest tracks surround small hill villages and coffee estates. Facilities are basic, so book your stay ahead and carry cash and snacks.","Yamuna Devi","Tamil, English"),
+  S("Yercaud","Salem","hill","Yercaud","Oct to Jun","1 to 2 days","Yercaud Lake boating, Lady's Seat view, coffee estates, Killiyur Falls","Known as the Jewel of the South, Yercaud is a cool hill station on the Shevaroy range with coffee plantations, spice gardens and orchards. Popular spots include the lake, Lady's Seat viewpoint, Pagoda Point and Killiyur Falls after rains. Roads have hairpin bends, so drive slowly.","Poongodi M","Tamil, English",["Shevaroy hills weekend",2,6900,"Stay, viewpoints, coffee estate walk"]),
+  S("Mettur Dam","Salem","lake","Mettur Dam","Jul to Feb","1 to 2 hours","Stanley Reservoir, park, viewpoint, Kaveri river","A large dam built across the Kaveri river and completed in 1934, forming the Stanley Reservoir. A park and viewpoint give wide views of the water, and the surrounding hills are green after the monsoon. Photography may be restricted at certain points near the dam.","Ganesh Moorthy","Tamil, English"),
+  S("Kolli Hills","Namakkal","hill","Kolli Hills","Aug to Feb","1 to 2 days","About 70 hairpin bends, Agaya Gangai Falls, Arapaleeswarar temple, herbs","A scenic mountain range reached by a winding road with about seventy hairpin bends. At the top you will find Agaya Gangai Falls, the Arapaleeswarar temple, boating on a small lake and farms growing pepper, jackfruit and herbs. The road is steep, so drivers should be confident and avoid night travel in rain.","Thirumal Kannan","Tamil, English",["Kolli hills hairpin escape",2,5900,"Stay, Agaya Gangai Falls trek, temple visit"]),
+  S("Hogenakkal Falls","Dharmapuri","falls","Hogenakkal Falls","Aug to Jan","3 to 4 hours","Coracle rides, Kaveri rapids, rocky gorge, oil massage","Here the Kaveri river breaks into many streams and tumbles over rocks and through a gorge, which has earned it the nickname of the Niagara of India. The main activity is a coracle ride close to the falls with a local boatman. Water levels are best after the monsoon, and boating can be stopped during floods for safety.","Vignesh Waran","Tamil, English, Kannada",["Hogenakkal coracle day trip",1,3200,"Coracle ride, local lunch, transport support"]),
+  S("Bhavanisagar Dam","Erode","lake","Bhavanisagar Dam","Aug to Feb","1 to 2 hours","Earthen dam, garden, fish stalls, evening views","One of the largest earthen dams in India, built across the Bhavani river. A garden and viewpoint on the dam wall are popular with families, and the fried fish stalls nearby are a local treat. The hills of the Western Ghats in the distance give a fine backdrop at sunset.","Sathya Priya","Tamil, English"),
+  S("Amaravathi Dam and Crocodile Park","Tiruppur","lake","Amaravathi Dam","Aug to Feb","2 hours","Reservoir, garden, crocodile farm, boating","A reservoir on the Amaravathi river with a garden and a crocodile farm run for breeding and conservation. It is a pleasant half-day stop on the way to Munnar or the Anamalai hills. Entry timings change, so check before you go.","Anbu Selvan","Tamil, English"),
+  S("Adiyogi Shiva Statue, Isha Yoga Center","Coimbatore","faith","Adiyogi Shiva statue","Oct to Mar","2 to 3 hours","Huge steel face of Shiva, Dhyanalinga, forest setting, evening lighting","A huge steel bust of Shiva stands against the Velliangiri mountains at the Isha Yoga Center near Coimbatore. The grounds also hold the Dhyanalinga meditation hall, a quiet space where silence is requested. Visit in the evening to see the lighting. Dress modestly and check the entry rules for the day.","Mythili R","Tamil, English",["Coimbatore Isha and Marudhamalai",1,3600,"Adiyogi visit, Marudhamalai temple, lunch"]),
+  S("Marudhamalai Murugan Temple","Coimbatore","temple","Marudhamalai","Oct to Mar","1 to 2 hours","Hilltop temple, steps or ghat road, forest views, city panorama","A hill temple of Lord Murugan on the edge of the Western Ghats, looking over Coimbatore. You can drive up the ghat road or climb the steps, and the cool air and forest around make it a refreshing stop. Weekends and festival days are busy.","Santhosh Kumar","Tamil, English"),
+  S("Perur Pateeswarar Temple","Coimbatore","temple","Perur Pateeswarar Temple","Oct to Mar","1 hour","Chola-era carvings, Kanaka Sabha hall, Noyyal river bank","An old Shiva temple on the banks of the Noyyal river, noted for its fine stone carvings and the Kanaka Sabha hall with sculpted pillars. The temple has been supported by several dynasties over the centuries. Photography may be limited inside the sanctum.","Ramesh Babu","Tamil, English"),
+  S("Aliyar Dam and Park","Coimbatore","lake","Aliyar Dam","Aug to Feb","2 hours","Dam view, garden, fish house, Anamalai hills backdrop","Near Pollachi, the Aliyar dam sits in the foothills of the Anamalai range with a garden, fountains and a fish house. It is the start of the famous road up to Valparai, so it often features on hill-drive itineraries. Evenings are cool and photogenic.","Karthik Raja","Tamil, English"),
+  S("Valparai","Coimbatore","hill","Valparai","Sep to Feb","1 to 2 days","40 hairpin bends, tea estates, Sholayar dam, wildlife along the road","A quiet plateau town surrounded by tea and coffee estates in the Anamalai hills. The road up has forty hairpin bends with views of forest and valleys, and elephants are sometimes seen near the road, so drive carefully and never step out of the vehicle. Mist and rain make the landscape lush from June to September.","Poorani S","Tamil, English, Malayalam",["Valparai tea country escape",2,8700,"Stay, tea estate visit, viewpoints, dam visit"]),
+  S("Anamalai Tiger Reserve and Topslip","Coimbatore","wild","Indira Gandhi Wildlife Sanctuary and National Park","Dec to May","Half to full day","Elephants, gaur, safari vehicle, forest rest houses","A large forest reserve in the Anamalai hills, home to elephants, gaur, deer, tigers and many birds. Topslip is the main tourist base, where forest department vehicles run safaris. Entry, safari and stays need advance booking through the forest department, and rules protect the animals strictly.","Gopinath R","Tamil, English, Malayalam"),
+  S("Ooty (Udhagamandalam)","Nilgiris","hill","Ooty","Mar to Jun and Sep to Nov","2 to 3 days","Botanical Garden, boating, Doddabetta, tea factory, toy train","Ooty, officially Udhagamandalam, is the Queen of Hill Stations and the main town of the Nilgiris. Tea gardens, eucalyptus trees, a lake, rose gardens and colonial buildings fill the town, and the cool climate is a relief from the plains. Weekends and school holidays are crowded, so book early.","Bala Murugan","Tamil, English, Kannada",["Nilgiri hills holiday",3,14500,"Stay, toy train, tea estate, Doddabetta"]),
+  S("Doddabetta Peak","Nilgiris","hill","Doddabetta","Oct to Feb","1 hour","Highest point in the Nilgiris, viewing deck, sunrise views","At about 2,600 m, Doddabetta is the highest point in the Nilgiri hills, and a short walk from the parking area leads to a viewing deck. On a clear day you can see the plains and the surrounding peaks. Clouds often cover the view by noon, so go early.","Yogesh Kumar","Tamil, English, Kannada"),
+  S("Ooty Lake","Nilgiris","lake","Ooty Lake","Mar to Jun","1 to 2 hours","Pedal boats, children's park, mini train, eucalyptus shore","An artificial lake created in the early 19th century, where you can take pedal boats and row boats under the shade of tall trees. A children's park, a mini train and pony rides add to the fun for families. Boating can be limited in the rainy season.","Lavanya D","Tamil, English"),
+  S("Government Botanical Garden, Ooty","Nilgiris","garden","Government Botanical Garden, Ooty","Apr to Jun","2 hours","Terraced lawns, fossil tree trunk, rare trees, May flower show","A terraced garden of about 55 acres created in the 1840s, with lawns, ferns, rare trees and colourful flowerbeds. A fossilised tree trunk is displayed inside. The famous flower show is held every May during the summer season, when the whole garden is in bloom.","Dhivya Prabha","Tamil, English"),
+  S("Nilgiri Mountain Railway","Nilgiris","heritage","Nilgiri Mountain Railway","Year round","3 to 5 hours","Rack railway, tunnels, viaducts, forest and tea views","A narrow-gauge rack railway that winds up from Mettupalayam through forests and tunnels to Coonoor and Ooty, and part of a UNESCO World Heritage listing. Steam engines are used on some services, so check the schedule. Seats sell out, so book tickets well ahead.","Rajeshwaran","Tamil, English"),
+  S("Coonoor and Sim's Park","Nilgiris","garden","Coonoor","Mar to Jun and Sep to Nov","Half day","Sim's Park, Dolphin's Nose, Lamb's Rock, tea estates","Coonoor is a quieter and slightly warmer alternative to Ooty, surrounded by tea estates. Sim's Park, laid out in 1874, has tree ferns and many flowering plants, while Dolphin's Nose and Lamb's Rock give dramatic views of the valleys. Tea tasting at an estate is a good way to end the day.","Mohan Raj","Tamil, English"),
+  S("Kotagiri","Nilgiris","hill","Kotagiri","Mar to Nov","Half day","Catherine Falls viewpoint, Kodanad viewpoint, tea estates","The oldest and least crowded of the three Nilgiri hill stations, Kotagiri has a gentle climate and rolling tea estates. Catherine Falls and Kodanad viewpoint are the best-known sights, with long views over the plains. It makes a calm base for walking.","Sumathi K","Tamil, English"),
+  S("Pykara Lake and Falls","Nilgiris","lake","Pykara","Mar to Jun","2 hours","Boating, small falls, shola forest, pine groves","A lake and a series of small falls about 20 km from Ooty, surrounded by shola forest and pine trees. Boating is available on the reservoir, and the grassy areas around are good for a picnic. Weather can change quickly, so carry a light jacket.","Ashok Kumar","Tamil, English, Kannada"),
+  S("Mudumalai National Park","Nilgiris","wild","Mudumalai National Park","Dec to May","Half day to 2 days","Elephants, gaur, deer, tigers, Moyar river, jeep safari","A well-known tiger reserve in the Nilgiri Biosphere Reserve, linked with forests in Karnataka and Kerala. Safari vehicles run through deciduous forest where elephants, gaur, deer and sometimes tigers can be seen. Entry is controlled by the forest department, and rules apply to timings and vehicles.","Selvaraj P","Tamil, English, Kannada",["Mudumalai jungle safari stay",2,9800,"Stay, forest safari, guide, meals"]),
+  S("Kodaikanal","Dindigul","hill","Kodaikanal","Mar to Jun and Sep to Dec","2 to 3 days","Star-shaped lake, Coaker's Walk, Pillar Rocks, Guna Caves, pine forests","Known as the Princess of Hill Stations, Kodaikanal sits on the Palani hills with mist-covered viewpoints, pine forests and a star-shaped lake. A walk along Coaker's Walk gives views of the plains, and cycling around the lake is popular. Mornings can be foggy and cold, so carry warm clothes.","Divya Bharathi","Tamil, English",["Princess of hills getaway",3,13500,"Stay, lake, viewpoints, forest trail"]),
+  S("Kodaikanal Lake","Dindigul","lake","Kodaikanal Lake","Mar to Jun","1 to 2 hours","Boating, cycling around the shore, horse rides, home-made chocolates","A star-shaped man-made lake created in 1863 in the heart of the town. A walking and cycling path of about 5 km runs around it, with boat houses where you can rent pedal and row boats. Local stalls sell home-made chocolates and spices.","Hari Prasad","Tamil, English"),
+  S("Pillar Rocks, Kodaikanal","Dindigul","hill","Pillar Rocks","Mar to Jun","1 hour","Three giant granite cliffs, drifting mist, garden, viewing deck","A group of three granite cliffs rising about 120 m, close to the town of Kodaikanal. A viewing area and small garden let you watch the clouds drift between the rocks. Mist often hides the view in the afternoon, so plan an early visit.","Surya Prakash","Tamil, English"),
+  S("Palani Murugan Temple","Dindigul","temple","Palani Murugan Temple","Oct to Mar","3 to 4 hours","Hilltop shrine, winch car, steps, Thaipusam festival","One of the six major abodes of Lord Murugan, set on Sivagiri hill. You can climb about 700 steps, ride a winch train or use the rope car to reach the temple. The panchamirtham offering is famous. Thaipusam brings huge crowds, so check festival dates before you travel.","Muthu Kumar","Tamil, English",["Palani hill temple trip",1,3100,"Winch ride, darshan support, lunch"]),
+  S("Dindigul Rock Fort","Dindigul","fort","Dindigul Fort","Oct to Mar","1 to 2 hours","Hill fort, Abhirami temple, hilltop view, old cannons","A fort built on a huge rock in the early 17th century by the Madurai Nayaks, later held by Hyder Ali, Tipu Sultan and then the British. The climb passes old gateways and a temple, and a good view of the town awaits at the top. Wear shoes with a good grip.","Rani Priya","Tamil, English"),
+  S("Meghamalai","Theni","hill","Meghamalai","Sep to Feb","1 to 2 days","Tea estates, mist, reservoirs, wildlife along forest tracks","Meghamalai means cloud hills. This quiet range in the Western Ghats has tea and cardamom estates, small lakes and forest tracks where elephants and bison are sometimes seen. Facilities are limited, so book stays ahead and bring cash. It suits travellers who prefer silence over crowds.","Arul Murugan","Tamil, English",["Meghamalai cloud hills retreat",2,7100,"Stay, estate walk, viewpoints, meals"]),
+  S("Suruli Falls","Theni","falls","Suruli Falls","Jun to Jan","2 hours","Two-stage falls, caves, small shrine, forest trail","A waterfall in the Cumbum valley that drops in two stages through the forest. Caves and a small shrine are near the base, and a short path leads to the pool. Visits depend on the water flow and the forest department's rules, so check access in the monsoon season.","Priya Dharshini","Tamil, English"),
+  S("Meenakshi Amman Temple","Madurai","temple","Meenakshi Temple","Oct to Mar","2 to 3 hours","14 colourful gopurams, Hall of Thousand Pillars, golden lotus tank, evening ceremony","The heart of Madurai, with fourteen towering gateways painted in bright colours and covered in thousands of sculpted figures. The temple honours goddess Meenakshi and Lord Sundareswarar. Inside are a golden lotus tank, musical pillars and the Hall of Thousand Pillars. The evening ceremony is a moving sight.","Selvi Priya","Tamil, English",["Temple city tour",2,7200,"Stay, temple visit, Thirumalai Nayakkar Mahal"]),
+  S("Thirumalai Nayakkar Mahal","Madurai","fort","Thirumalai Nayakkar Mahal","Oct to Mar","1 to 2 hours","Giant pillars, domed courtyard, sound and light show","A 17th century palace built by King Thirumalai Nayak, blending Dravidian and Islamic styles. The courtyard has tall carved pillars and a high dome, though only a part of the original palace survives. An evening sound and light show tells the story of the Nayak rulers.","Kumaresan P","Tamil, English"),
+  S("Gandhi Memorial Museum","Madurai","heritage","Gandhi Memorial Museum","Year round","1 to 2 hours","Gandhi's personal items, freedom struggle history, old palace building","Housed in the old palace of Rani Mangammal, this museum tells the story of India's freedom struggle with photographs, documents and personal belongings of Mahatma Gandhi. A section on South Indian crafts adds depth. It is quiet and shaded, a good break from the busy temple streets.","Banu Mathi","Tamil, English"),
+  S("Thiruparankundram Murugan Temple","Madurai","temple","Thiruparankundram","Oct to Mar","1 hour","Rock-cut cave temple, first abode of Murugan, festival lights","The first of the six abodes of Lord Murugan, carved into a rocky hill south of Madurai. The cave sanctum holds some of the oldest stone sculptures in the region, and the hall is lit by lamps. Festivals fill the street with music and lights.","Veerapandi R","Tamil, English"),
+  S("Alagar Kovil","Madurai","temple","Alagar Koyil","Oct to Mar","2 hours","Vishnu temple at forest foothills, Chithirai festival, hill walks","A Vishnu temple set at the foot of the green Alagar hills, about 20 km from Madurai. In April and May the Chithirai festival brings Lord Kallazhagar in procession to Madurai. A short walk uphill leads to a spring and the Murugan temple of Pazhamudircholai.","Nagalakshmi V","Tamil, English"),
+  S("Srivilliputhur Andal Temple","Virudhunagar","temple","Srivilliputhur Andal Temple","Oct to Mar","1 to 2 hours","Tall gopuram on the state emblem, Andal shrine, palgova milk sweet","A temple dedicated to Andal, the woman poet-saint, whose tall gateway tower is used as the emblem of Tamil Nadu. The temple has fine murals, and the town is the home of the famous palgova milk sweet. Forested hills nearby make a pleasant side trip.","Sudha Ramani","Tamil, English"),
+  S("Chettinad Mansions, Karaikudi","Sivaganga","heritage","Chettinad","Oct to Mar","Half to full day","Grand mansions, Athangudi tiles, antique markets, spicy cuisine","Chettinad is the home region of the Nattukottai Chettiar merchants, who built enormous mansions with teak doors, marble floors and hand-made Athangudi tiles. Karaikudi has antique shops, and the region is famous for its fiery cuisine. Many mansions are now heritage stays or open for tours.","Meyyappan A","Tamil, English",["Chettinad heritage and food trail",2,8200,"Stay in heritage house, mansion visit, Chettinad meals"]),
+  S("Pillayarpatti Karpaga Vinayagar Temple","Sivaganga","temple","Pillayarpatti","Oct to Mar","1 hour","Rock-cut Ganesha, ancient cave temple, Vinayaka Chaturthi festival","A rock-cut cave temple of Ganesha with a seated Karpaga Vinayagar carved into the hillside, which is very old. The temple is looked after by the Nagarathar community, and Vinayaka Chaturthi brings huge crowds. It sits close to Karaikudi, so it fits well into a Chettinad trip.","Kannan Nagarajan","Tamil, English"),
+  S("Ramanathaswamy Temple, Rameswaram","Ramanathapuram","temple","Ramanathaswamy Temple","Oct to Apr","2 to 3 hours","Longest temple corridors, 22 holy wells, sea bathing, grand gopurams","One of the Char Dham pilgrimage sites, this Shiva temple is famous for its long pillared corridors, among the longest in India, and its twenty-two sacred wells where pilgrims take ritual baths. The temple sits near the sea on Pamban island and gets very busy on festival days. Remove footwear and follow the dress rules.","Ramesh Kannan","Tamil, English, Hindi",["Rameswaram and Dhanushkodi",2,9400,"Stay, temple visit, Dhanushkodi drive, Pamban bridge"]),
+  S("Pamban Bridge","Ramanathapuram","bridge","Pamban Bridge","Oct to Mar","30 minutes","Sea bridge, train views, sunset, lift span","The Pamban Bridge links the mainland with Rameswaram island across the Palk Strait and is regarded as India's first sea bridge. A new vertical-lift railway bridge now stands beside the old one. The road bridge alongside is a great place to watch the sea, trains and fishing boats at sunrise or sunset. Keep to the pavement and do not stop on the roadway.","Joshua Daniel","Tamil, English"),
+  S("Dhanushkodi","Ramanathapuram","bridge","Dhanushkodi","Oct to Mar","Half day","Ghost town ruins, two seas meeting, sunrise, white sands","A narrow sandbar at the tip of Pamban island, where the ruins of a town destroyed by the 1964 cyclone lie beside a calm blue sea. Beyond is Arichal Munai, where the Bay of Bengal meets the Indian Ocean. The land strip is exposed, so take water, a hat and plan to return before dark.","Rafiq Ahmed","Tamil, English, Hindi"),
+  S("A. P. J. Abdul Kalam National Memorial","Ramanathapuram","heritage","A. P. J. Abdul Kalam National Memorial","Year round","1 hour","Memorial hall, rocket and missile models, photographs, life story","A memorial to the former President and scientist Dr A. P. J. Abdul Kalam at Pei Karumbu near Rameswaram. A museum displays photographs, models of rockets and missiles and exhibits about his life. It is an inspiring stop for students and families.","Mohamed Ismail","Tamil, English"),
+  S("Tiruchendur Murugan Temple","Thoothukudi","temple","Tiruchendur Murugan Temple","Oct to Mar","2 hours","Seashore sanctum, nine-tier gopuram, Skanda Sashti festival, sea bath","One of the six abodes of Lord Murugan, uniquely built right beside the sea. A tall nine-tier gateway marks the entrance, and many pilgrims bathe in the sea before darshan. The Skanda Sashti festival in October or November draws huge crowds, so plan accommodation early.","Subramanian K","Tamil, English",["Tiruchendur temple coast trip",1,3400,"Darshan support, Manapad visit, lunch"]),
+  S("Manapad","Thoothukudi","faith","Manapad","Oct to Mar","2 hours","Holy Cross Church, lighthouse view, quiet beach, fishing boats","A small coastal village with a historic church said to hold a relic of the Holy Cross, and a long sandy beach lined with fishing boats. The village is peaceful, and the sea breeze makes it ideal for an evening stop on the way from Tiruchendur. Local seafood is excellent.","Anthony Raj","Tamil, English"),
+  S("Nellaiappar Temple","Tirunelveli","temple","Nellaiappar Temple","Oct to Mar","1 to 2 hours","Musical pillars, twin shrines, Pandya-era sculpture","A grand Shiva temple in Tirunelveli with twin shrines to Lord Nellaiappar and Goddess Gandhimathi Amman. It is known for its musical pillars, which give out different notes when tapped lightly, and its long corridors of carved pillars. Taste the famous Tirunelveli halwa on your way out.","Ponnusamy R","Tamil, English"),
+  S("Kalakkad Mundanthurai Tiger Reserve","Tirunelveli","wild","Kalakkad Mundanthurai Tiger Reserve","Dec to May","Full day","Tigers, lion-tailed macaque, Thamirabarani river, Karaiyar Dam","A large reserve in the Agasthyamalai hills, home to tigers, elephants, lion-tailed macaques and many endemic birds. The Thamirabarani river rises here, and Karaiyar Dam is a popular point. Access needs forest department permission, and visitors are not allowed to roam freely.","Chelladurai M","Tamil, English"),
+  S("Agasthiyar Falls, Papanasam","Tirunelveli","falls","Agasthiyar Falls","Jun to Jan","2 hours","Waterfall near a temple, bathing pool, Thamirabarani river","A waterfall on the Thamirabarani river near Papanasam, below a temple dedicated to Sage Agastya. Bathing is allowed in permitted areas during the season, and the surrounding forest is full of birds. Because the falls are close to the Mundanthurai reserve, forest rules apply.","Karthikeyan N","Tamil, English"),
+  S("Courtallam Falls","Tenkasi","falls","Courtallam","Jun to Sep","Half to full day","Main Falls, Five Falls, Tiger Falls, herbal-water baths","Known as the Spa of South India, Courtallam has several waterfalls that flow through herbs and are believed to have healing qualities. The Main Falls, Five Falls and Old Courtallam Falls attract crowds in the June to September season, when the south-west monsoon feeds the streams. Follow the safety signs and avoid bathing when the water is rising.","Kalyani Devi","Tamil, Malayalam, English",["Courtallam spa falls trip",2,6400,"Stay, falls visits, local meals"]),
+  S("Kasi Viswanathar Temple, Tenkasi","Tenkasi","temple","Kasi Viswanathar Temple, Tenkasi","Oct to Mar","1 hour","Nine-tier gopuram, Pandya-era temple, festival chariot","A Pandya-era Shiva temple in Tenkasi, the Kasi of the south, topped with a tall nine-tier gateway tower. The sanctum is simple yet powerful, and the temple tank and pillared halls are calm. It combines well with a Courtallam trip.","Esakki Muthu","Tamil, English"),
+  S("Kanyakumari","Kanyakumari","beach","Kanyakumari","Oct to Mar","Half to full day","Sunrise and sunset, three seas meet, Kumari Amman temple, beach market","India's southern tip, where the Bay of Bengal, the Arabian Sea and the Indian Ocean meet. Crowds gather at dawn and dusk for sunrise and sunset views, and the Kumari Amman temple stands near the shore. Shops sell shells, shell jewellery and local snacks.","Anish Kumar","Tamil, Malayalam, English",["Land's End sunrise tour",2,8800,"Stay, sunrise point, ferry, temple visit"]),
+  S("Vivekananda Rock Memorial","Kanyakumari","heritage","Vivekananda Rock Memorial","Oct to Mar","2 hours including ferry","Ferry ride, meditation hall, sea views, view of the Valluvar statue","A memorial built in 1970 on a rocky islet to honour Swami Vivekananda, who meditated here in 1892. A short ferry ride takes you across, and the meditation hall is a quiet space. The sea can be rough in the monsoon, and ferries may be suspended.","Ganapathy S","Tamil, Malayalam, English"),
+  S("Thiruvalluvar Statue","Kanyakumari","heritage","Thiruvalluvar Statue","Oct to Mar","45 minutes","133-foot stone statue, Tirukkural, sea views","A stone statue honouring the poet Thiruvalluvar, standing 95 feet tall on a 38-foot pedestal, 133 feet in all, one foot for each chapter of the Tirukkural. It rises from an islet close to the Vivekananda Rock, and ferry rides often cover both monuments.","Pandian R","Tamil, English"),
+  S("Padmanabhapuram Palace","Kanyakumari","fort","Padmanabhapuram Palace","Oct to Mar","1 to 2 hours","Carved teak rooms, murals, Travancore history, Navaratri hall","A beautiful wooden palace of the Travancore rulers in Kanyakumari district, near Thuckalay. Teak rooms, carved ceilings and murals are well kept. It is run by the Kerala government though it lies in Tamil Nadu, so check the opening days before you go.","Jerald Raj","Tamil, Malayalam, English"),
+  S("Mathur Hanging Trough","Kanyakumari","bridge","Mathur Hanging Trough","Oct to Mar","1 hour","Aqueduct above the valley, canal walk, paddy fields","One of the tallest and longest aqueducts in Asia, built in the 1960s to carry irrigation water across the Parali valley. You can walk along the canal in the trough. The valley below is green with coconut and rice. Take care at the edges and keep children close.","Sheeba Rani","Tamil, Malayalam, English"),
+  S("Thirparappu Falls","Kanyakumari","falls","Thirparappu Falls","Jul to Jan","2 hours","Bathing pool, Shiva temple, park, waterfall bridges","A waterfall near Kulasekaram that fills a large pool, with a small Shiva temple and a stone mandapam nearby. A bathing area is built for families, and the park around is green. The place is busy on weekends.","Shalini Joseph","Tamil, Malayalam, English"),
+  S("Brihadisvara Temple, Thanjavur","Thanjavur","temple","Brihadisvara Temple, Thanjavur","Oct to Mar","2 to 3 hours","Great Living Chola Temple, 66 m tower, giant Nandi, Chola frescoes","Built by Rajaraja Chola I and completed around 1010 CE, this temple is a UNESCO World Heritage Site and a masterpiece of Chola architecture. The tower over the sanctum rises about 66 m, topped by a single massive stone, and a huge monolithic Nandi faces the shrine. Inside are rare Chola paintings. Go early for good light and fewer people.","Thanigaivel K","Tamil, English",["Chola temples circuit",2,9200,"Stay, Brihadisvara visit, Maratha Palace, Airavatesvara"]),
+  S("Thanjavur Maratha Palace","Thanjavur","fort","Thanjavur Maratha Palace","Oct to Mar","2 hours","Durbar hall, Saraswathi Mahal Library, Chola bronzes, bell tower","A palace complex built mainly by the Nayaks and the Marathas, with the grand Durbar Hall and a tall tower. The Saraswathi Mahal Library has rare manuscripts, and the Art Gallery displays remarkable Chola bronze sculptures. Different parts have separate tickets and timings.","Valli Ammal","Tamil, English"),
+  S("Airavatesvara Temple, Darasuram","Thanjavur","temple","Airavatesvara Temple","Oct to Mar","1 to 2 hours","Chariot-shaped hall, tiny carved panels, musical steps","A 12th century Shiva temple built by Rajaraja Chola II and part of the UNESCO Great Living Chola Temples. The porch is shaped like a stone chariot, and tiny carved panels illustrate stories of saints and dancers. Some steps produce musical notes when tapped. It is located near Kumbakonam.","Ravichandran N","Tamil, English"),
+  S("Swamimalai Murugan Temple","Thanjavur","temple","Swamimalai Murugan Temple","Oct to Mar","1 to 2 hours","One of six abodes, sixty steps, bronze icon workshops","One of the six abodes of Lord Murugan, near Kumbakonam, reached by a flight of sixty steps. The town is also known for its bronze icon casters, who use the lost-wax method handed down through generations. Visit a workshop to see how a bronze image is made.","Palaniappan T","Tamil, English"),
+  S("Rockfort Temple, Tiruchirappalli","Tiruchirappalli","fort","Rockfort, Tiruchirappalli","Oct to Mar","1 to 2 hours","Rock-cut steps, Ucchi Pillayar temple, panoramic view of the Kaveri","A huge ancient rock rising in the middle of Tiruchirappalli, topped by the Ucchi Pillayar temple. A climb of several hundred steps leads through rock-cut cave temples to a wide view of the Kaveri river and Srirangam. Climb in the morning or late afternoon to avoid the heat.","Elavarasi P","Tamil, English"),
+  S("Srirangam Ranganathaswamy Temple","Tiruchirappalli","temple","Ranganathaswamy Temple, Srirangam","Oct to Mar","2 to 3 hours","21 gopurams, island temple city, Vaikunta Ekadashi, Rajagopuram","One of the largest functioning Hindu temples in the world, spread across an island between the Kaveri and Kollidam rivers. Its seven concentric walls and many gateways form a temple city, with the towering Rajagopuram at the south. The Vaikunta Ekadashi festival in December or January draws massive crowds.","Raghavan S","Tamil, English",["Trichy temple and rock fort tour",2,6800,"Stay, Srirangam, Rockfort, Jambukeswarar"]),
+  S("Jambukeswarar Temple, Thiruvanaikaval","Tiruchirappalli","temple","Jambukeswarar Temple","Oct to Mar","1 to 2 hours","Water element linga, shaded courtyards, Akilandeswari shrine","A major Shiva temple near Srirangam, representing the element water. A natural spring flows beneath the sanctum, and a sacred jambu tree is part of the legend. Large courtyards and carved pillars invite a slow walk.","Shanthi Rajan","Tamil, English"),
+  S("Kallanai Dam (Grand Anicut)","Tiruchirappalli","lake","Kallanai Dam","Jul to Feb","1 to 2 hours","Ancient Chola dam, Kaveri river, garden, bridge walk","Built by the Chola king Karikalan in about the 2nd century CE and still in use, Kallanai is regarded as one of the oldest functioning water-regulation structures in the world. Water is diverted from the Kaveri into delta fields. A garden and a bridge give fine river views. After the monsoon the flow is strongest.","Kathir Vel","Tamil, English"),
+  S("Gangaikonda Cholapuram","Ariyalur","temple","Gangaikonda Cholapuram","Oct to Mar","1 to 2 hours","UNESCO Chola temple, stepped tower, lawns, museum","A temple built by Rajendra Chola I to celebrate his victories and mark his new capital. Its stepped tower is a graceful companion to the one at Thanjavur, and the whole site is a UNESCO World Heritage Site. Lawns and a museum make it pleasant and uncrowded.","Madhan Raj","Tamil, English"),
+  S("Sittanavasal Cave","Pudukkottai","heritage","Sittanavasal Cave","Oct to Mar","1 to 2 hours","Ancient Jain cave paintings, rock-cut beds, lotus pond fresco","A Jain monastery carved into a rocky hillside, noted for fine frescoes of a lotus pond and dancers that are over a thousand years old. Natural stone beds, called Samanar beds, are found on the hilltop. The climb is short, and the paintings are best seen in the morning light.","Ayyanar M","Tamil, English"),
+  S("Thyagaraja Temple, Tiruvarur","Thiruvarur","temple","Thyagaraja Temple, Tiruvarur","Oct to Mar","1 to 2 hours","Huge temple tank, large temple chariot, Navagraha shrines","A large Shiva temple known for its huge temple tank and one of the biggest temple chariots in Tamil Nadu, taken out in March or April. Tiruvarur is also the birthplace of the Carnatic composers Tyagaraja, Muthuswami Dikshitar and Syama Sastri. Music lovers should visit the composers' houses.","Mahalingam P","Tamil, English"),
+  S("Velankanni Basilica","Nagapattinam","faith","Basilica of Our Lady of Good Health","Aug to Sep (feast) and Oct to Mar","2 hours","White basilica, beach, annual feast, museum of offerings","A white church often called the Lourdes of the East, visited by pilgrims of all faiths. The annual feast in late August and early September draws huge crowds. A beach next to the basilica and a small museum of offerings complete the visit. Book accommodation well ahead during the feast.","Jeyaraj S","Tamil, English",["Velankanni and Nagore pilgrimage",2,5800,"Stay, basilica, Nagore dargah, beach"]),
+  S("Nagore Dargah","Nagapattinam","faith","Nagore Dargah","Oct to Mar","1 hour","Five minarets, seaside shrine, pilgrims of all faiths, sacred tank","A well-known Sufi shrine of Saint Shahul Hameed, welcoming pilgrims of every faith. Five minarets rise above a large complex beside a sacred tank. Dress modestly, cover your head if asked and follow the instructions of the staff.","Abdul Rahman","Tamil, English"),
+  S("Point Calimere Wildlife and Bird Sanctuary","Nagapattinam","wild","Point Calimere Wildlife and Bird Sanctuary","Nov to Feb","Half day","Flamingos, blackbuck, wild ponies, lighthouse, wetlands","A coastal sanctuary at Kodikkarai where the Bay of Bengal meets the Palk Strait. From November to February thousands of flamingos and other migratory birds arrive, while blackbuck roam the dry evergreen forest. Take binoculars and check entry rules with the forest office.","Kamalakannan P","Tamil, English"),
+  S("Tharangambadi (Tranquebar)","Mayiladuthurai","fort","Tharangambadi","Oct to Mar","2 to 3 hours","Dansborg Fort, Danish houses, sea promenade, old church","A quiet seaside town that was a Danish trading colony for two centuries. Dansborg Fort, built in 1620, holds a small museum, and the town has colonial houses and a Danish gateway. The beach promenade is perfect at sunset, and restored guest houses offer a calm stay.","Nesamani T","Tamil, English"),
+  S("Poompuhar","Mayiladuthurai","heritage","Poompuhar","Oct to Mar","2 hours","Silappathikaram Art Gallery, beach, ancient Chola port","Once the busy Chola port Kaveripoompattinam, mentioned in the Tamil epic Silappathikaram. A seven-storey art gallery narrates the epic in sculptures, and the beach is long and quiet. Local fishing boats unload their catch in the morning.","Illakkiya S","Tamil, English"),
+  X("Pondicherry","Puducherry","Puducherry","city","Pondicherry","Oct to Mar","Half to full day","French Quarter, Promenade Beach, Aurobindo Ashram, cafes, bakeries","A former French colony with yellow-walled villas, tree-lined streets and a long sea-front promenade. Walk the French Quarter, visit the Aurobindo Ashram, and enjoy croissants and coffee in quiet cafes. Bicycles are a lovely way to explore. Note that Puducherry is a separate union territory next to Tamil Nadu.","Louis Joseph","Tamil, French, English",["French quarter escape",2,8500,"Stay, heritage walk, Auroville visit"]),
+  X("Munnar","Munnar","Kerala (Idukki)","hill","Munnar","Sep to May","2 to 3 days","Tea plantations, Eravikulam National Park, Mattupetty Dam, viewpoints","Rolling tea plantations, mist and cool air across the high hills of Kerala, a popular side trip from southern Tamil Nadu. Visit a tea museum, spot Nilgiri tahr at Eravikulam and enjoy viewpoints along winding roads. Book stays ahead in the holiday season.","Thomas Mathew","Malayalam, English, Tamil",["Munnar tea trails",3,15800,"Stay, tea museum, Eravikulam Park"]),
+  X("Jaipur","Jaipur","Rajasthan","fort","Jaipur","Oct to Mar","3 days","Amber Fort, City Palace, Hawa Mahal, Jantar Mantar, bazaars","The Pink City is known for its hill forts, palaces and busy bazaars. Amber Fort, City Palace, Hawa Mahal and the Jantar Mantar observatory are the main sights, and the markets sell textiles, jewellery and blue pottery. Winter is the best season, as summers are very hot.","Rohit Singh","Hindi, English",["Royal Jaipur",3,18500,"Stay, Amber Fort, City Palace, Hawa Mahal"]),
+  X("Goa","Goa","Goa","beach","Goa","Nov to Feb","4 days","Beaches, Portuguese churches, seafood, water sports, markets","A coastal state of long beaches, old Portuguese churches and laid-back villages. North Goa has lively beaches and markets, while South Goa is quieter. Try fish curry, visit Old Goa's churches and book water sports with licensed operators. Monsoon months are wet and many beach shacks close.","Savio D'Souza","Konkani, English, Hindi",["Goa beach break",4,21000,"Stay, North and South Goa tour, water sports"])
+];
+const hash = t => [...t].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7);
+spots.forEach((sp, i) => {
+  sp.id = sp.n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const h = hash(sp.g[0] + sp.n);
+  sp.gr = {avg:4.2 + (h % 8) / 10, n:40 + (h >>> 3) % 260, yrs:3 + (h >>> 9) % 16};
+  sp.g[1] = "+91 90000 " + String(10001 + i);
+});
+const CAT = {beach:["🏖️","#bae6fd","#fde68a"], temple:["🛕","#fde68a","#fecdd3"], hill:["⛰️","#bbf7d0","#bfdbfe"], falls:["💦","#bae6fd","#bbf7d0"], fort:["🏰","#fecdd3","#fed7aa"], wild:["🐘","#bbf7d0","#fde68a"], lake:["🚣","#bfdbfe","#bbf7d0"], heritage:["🏛️","#e9d5ff","#fecdd3"], faith:["⛪","#c7d2fe","#fbcfe8"], bridge:["🌉","#bae6fd","#fecdd3"], garden:["🌺","#fbcfe8","#bbf7d0"], city:["🌆","#c7d2fe","#fed7aa"]};
+const CATL = {beach:"Beach", temple:"Temple", hill:"Hill station", falls:"Waterfall", fort:"Fort and palace", wild:"Wildlife and nature", lake:"Lake and dam", heritage:"Museum and heritage", faith:"Church and dargah", bridge:"Island and bridge", garden:"Garden and park", city:"City and culture"};
+const GC = ["#2563eb","#e11d48","#15803d","#dc2626"];
+const svg = x => "data:image/svg+xml," + encodeURIComponent(x);
+const illus = sp => { const c = CAT[sp.c] || CAT.city, nm = sp.n.length > 26 ? sp.n.slice(0, 25) + "…" : sp.n;
+  return svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient></defs><rect width="320" height="200" fill="url(#g)"/><text x="160" y="112" font-size="72" text-anchor="middle">${c[0]}</text><rect y="148" width="320" height="52" fill="#0f1f3d" opacity=".55"/><text x="160" y="181" font-size="${nm.length > 18 ? 17 : 21}" font-family="Arial,sans-serif" font-weight="bold" fill="#fff" text-anchor="middle">${safe(nm)}</text></svg>`); };
+const pimg = load("rm_pimg", {});
+const spotImg = (sp, i) => sp.img || (sp.w && pimg[sp.w]) || illus(sp);
+const spotTag = (sp, i, alt = "") => `<img class="thumb" src="${spotImg(sp, i)}" alt="${safe(alt || sp.n)}" loading="lazy"${sp.w && !sp.img ? ` data-w="${safe(sp.w)}"` : ""}>`;
+const wikiTried = new Set(), wikiQ = []; let wikiBusy = 0;
+function hydrateImgs(){
+  [...document.querySelectorAll("img[data-w]")].map(im => im.dataset.w).forEach(w => { if(pimg[w] === undefined && !wikiTried.has(w) && !wikiQ.includes(w)) wikiQ.push(w); });
+  pumpWiki();
+}
+function pumpWiki(){
+  while(wikiBusy < 4 && wikiQ.length){
+    const w = wikiQ.shift(); wikiBusy++; wikiTried.add(w);
+    getJSON("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(w.replace(/ /g, "_")))
+      .then(j => { pimg[w] = (j && j.thumbnail && j.thumbnail.source) || ""; store("rm_pimg", pimg); document.querySelectorAll("img[data-w]").forEach(im => { if(im.dataset.w === w && pimg[w]) im.src = pimg[w]; }); })
+      .catch(() => {})
+      .finally(() => { wikiBusy--; pumpWiki(); });
+  }
+}
+const guideRate = sp => { const r = rateOf("guide", sp.id), n = sp.gr.n + r.n; return {n, avg:(sp.gr.avg * sp.gr.n + r.avg * r.n) / n}; };
+const gtxt = r => `★ ${r.avg.toFixed(1)} (${r.n} ratings)`;
+const distOpts = () => { const tn = [...new Set(spots.filter(x => x.s.endsWith("Tamil Nadu")).map(x => x.dt))].sort(), ot = [...new Set(spots.filter(x => !x.s.endsWith("Tamil Nadu")).map(x => x.dt))].sort();
+  return `<optgroup label="Tamil Nadu districts">${tn.map(d => `<option>${safe(d)}</option>`).join("")}</optgroup><optgroup label="Other places">${ot.map(d => `<option>${safe(d)}</option>`).join("")}</optgroup>`; };
+const guideImg = (s, i) => s.gimg || svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="${GC[i % 4]}"/><text x="50" y="64" font-size="38" font-family="Arial,sans-serif" font-weight="bold" fill="#fff" text-anchor="middle">${safe(s.g[0].split(" ").map(w => w[0]).join("").slice(0, 2))}</text></svg>`);
+const avatar = u => (u && u.photo) || svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#e11d48"/><text x="50" y="68" font-size="52" font-family="Arial,sans-serif" font-weight="bold" fill="#fff" text-anchor="middle">${safe(((u && u.username) || "?").charAt(0).toUpperCase())}</text></svg>`);
+
+const PH = {Car:"🚗", SUV:"🚙", Bike:"🏍️", Scooter:"🛵", Van:"🚐", "Mini bus":"🚌", "Auto rickshaw":"🛺"};
+const VTYPES = Object.keys(PH);
+const TYPE_INFO = {
+  Car:"A comfortable choice for city drives and highway trips with family or friends. Cars usually seat four to five people and carry luggage in the boot. Easy to park and efficient on fuel. Good for city travel, airport transfers and weekend getaways.",
+  SUV:"Higher ground clearance and stronger suspension make SUVs steadier on rough roads, ghat sections and hill stations. They offer more space for people and luggage. Good for hill trips, rural roads and family holidays.",
+  Bike:"Light and quick for solo or two-person rides, great on coastal roads and open highways. Carry a helmet and riding gear; luggage space is limited. Good for scenic rides, short distances and narrow lanes.",
+  Scooter:"Easy to ride, light and economical, ideal for exploring a city or town at your own pace. Automatic gears, under-seat storage and simple parking. Good for local sightseeing, short errands and narrow streets.",
+  Van:"Spacious seating for larger families and groups, with room for bags. Many vans have strong air conditioning for long journeys. Good for family tours, group trips and pilgrimage routes.",
+  "Mini bus":"Seats a large group in one vehicle, for weddings, school or office trips and pilgrimages. It usually comes with a professional driver and needs a suitable permit, so confirm details with the provider. Good for big groups, events and long tours.",
+  "Auto rickshaw":"A compact three-wheeler for short local hops and narrow town streets, with an open and breezy ride. It seats up to three passengers. Confirm licence and permit rules with the provider before you book. Good for short town trips and old-city lanes."
+};
+const ph = t => svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><rect width="320" height="200" fill="#e3edff"/><text x="160" y="125" font-size="80" text-anchor="middle">${PH[t] || "🚗"}</text></svg>`);
+const imgOf = v => (v.img && String(v.img).startsWith("data:image/")) ? v.img : ph(v.type);
+
+// Resize a chosen photo so it fits in browser storage.
+const shrink = (file, max) => new Promise(res => {
+  const r = new FileReader();
+  r.onerror = () => res("");
+  r.onload = () => {
+    const im = new Image();
+    im.onerror = () => res("");
+    im.onload = () => {
+      const k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement("canvas");
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+      res(c.toDataURL("image/jpeg", .8));
+    };
+    im.src = r.result;
+  };
+  r.readAsDataURL(file);
+});
+
+// Sample reviews for the three starter vehicles. Set seedReviews = [] to start with none.
+const seedReviews = [
+  {id:1, kind:"vehicle", target:1, by:"Karthik", rating:5, text:"Clean car and great mileage on the ECR drive.", date:"2026-10-02T10:00:00Z"},
+  {id:2, kind:"vehicle", target:1, by:"Divya", rating:4, text:"Smooth pickup. The AC could be cooler.", date:"2026-10-20T10:00:00Z"},
+  {id:3, kind:"vehicle", target:2, by:"Imran", rating:5, text:"Perfect for the coastal road.", date:"2026-11-05T10:00:00Z"},
+  {id:4, kind:"vehicle", target:3, by:"Anitha", rating:3, text:"Roomy, but the pickup was a little late.", date:"2026-11-12T10:00:00Z"}
+];
+let users = load("rm_users", []), vehicles = load("rm_vehicles", seed), trips = load("rm_trips", []);
+let reviews = load("rm_reviews", seedReviews), notes = load("rm_notes", []), favs = load("rm_favs", {}), myLoc = load("rm_loc", null), pendingOpen = null, pendingLoc = null;
+const seedSets = [
+  {id:"d1", vid:3, owner:"roamly", driver:{name:"Murugan K", yrs:12, langs:"Tamil, English"}, fee:1200, note:"Experienced temple-circuit driver. Driver food and stay allowance included for day trips. Night halt charges are extra. Confirm the daily kilometre limit with the provider."},
+  {id:"d2", vid:4, owner:"roamly", driver:{name:"Selvam R", yrs:8, langs:"Tamil, English, Malayalam"}, fee:1000, note:"Confident on ghat roads to Ooty, Valparai and Kodaikanal. Driver allowance included for day trips. Fuel is paid by the renter."},
+  {id:"d3", vid:9, owner:"roamly", driver:{name:"Karuppasamy P", yrs:15, langs:"Tamil, English, Hindi"}, fee:1500, note:"Suitable for family functions, temple tours and office outings. Driver allowance included. Toll and parking are paid by the renter."},
+  {id:"d4", vid:10, owner:"roamly", driver:{name:"Anwar Basha", yrs:18, langs:"Tamil, English, Hindi, Urdu"}, fee:2000, note:"For large groups and pilgrimages. Please share your route in advance so the permit and kilometre limit can be confirmed."},
+  {id:"d5", vid:14, owner:"roamly", driver:{name:"Palanivel S", yrs:7, langs:"Tamil, English"}, fee:900, note:"A calm family driver for Yercaud, Hogenakkal and Kolli Hills trips. CNG refuelling stops are planned on the way."},
+  {id:"d6", vid:15, owner:"roamly", driver:{name:"Rajasekar M", yrs:14, langs:"Tamil, English, Hindi"}, fee:1500, note:"Chauffeur-style service for family and VIP tours on long routes. Driver allowance included for day trips."},
+  {id:"d7", vid:18, owner:"roamly", driver:{name:"Esakki Raj", yrs:10, langs:"Tamil, English, Malayalam"}, fee:800, note:"Knows the roads around Courtallam, Kalakkad and Tiruchendur well. Driver allowance included for day trips."},
+  {id:"d8", vid:13, owner:"roamly", driver:{name:"Vinoth Kumar", yrs:6, langs:"Tamil, English"}, fee:900, note:"Familiar with charging points on main routes. The renter pays for charging."},
+  {id:"d9", vid:1, owner:"roamly", driver:{name:"Gokul Raj", yrs:5, langs:"Tamil, English, Telugu"}, fee:700, note:"City and airport transfers around Chennai, and day trips to Mahabalipuram and Pondicherry."}
+];
+const seedLinks = [
+  {id:"l1", title:"Tamil Nadu Tourism (TTDC) tour packages", url:"https://tamilnadutourism.tn.gov.in", desc:"The official Tamil Nadu tourism website with tour packages, government hotels and information on tourist places across the state.", by:"roamly"},
+  {id:"l2", title:"IRCTC Tourism packages", url:"https://www.irctctourism.com", desc:"Rail and air tour packages from IRCTC Tourism, including circuits that cover South India.", by:"roamly"},
+  {id:"l3", title:"TNSTC bus booking", url:"https://www.tnstc.in", desc:"Book Tamil Nadu State Transport Corporation bus tickets to reach hill stations, temple towns and beaches.", by:"roamly"},
+  {id:"l4", title:"IRCTC train tickets", url:"https://www.irctc.co.in", desc:"Book train tickets for your trip from the official IRCTC website.", by:"roamly"},
+  {id:"l5", title:"Incredible India", url:"https://www.incredibleindia.gov.in", desc:"The Government of India tourism website with travel ideas, destinations and experiences across the country.", by:"roamly"},
+  {id:"l6", title:"Kerala Tourism", url:"https://www.keralatourism.org", desc:"Plan Munnar, Thekkady and other Kerala trips that pair well with southern Tamil Nadu.", by:"roamly"}
+];
+let vStatus = "avail", acctSel = "", acctBack = "admin";
+let sets = load("rm_sets", seedSets), linkPkgs = load("rm_links", seedLinks);
+let checkout = null, paidInfo = null, pendingAcct = null, pendingPlanImg = "", plans = load("rm_plans", []);
+const METHOD = {card:"Credit card", net:"Net banking", upi:"UPI"};
+let me = null, cur = "home", selected = null, pendingImg = "", pendingAv = "", notice = "";
+const saveAll = () => { store("rm_users", users); store("rm_vehicles", vehicles); store("rm_trips", trips); store("rm_reviews", reviews); store("rm_notes", notes); store("rm_favs", favs); store("rm_plans", plans); store("rm_sets", sets); store("rm_links", linkPkgs); };
+const ownerName = v => v.owner === "roamly" ? "Roamly" : v.owner;
+const isAdmin = () => me && me.role === "admin";
+
+/* ---------- distance, ratings, kms, favourites, notifications ---------- */
+// City coordinates (latitude, longitude). Add more cities here.
+const TN_DISTRICTS = {Ariyalur:[11.1401,79.0786], Chengalpattu:[12.6819,79.9888], Chennai:[13.0827,80.2707], Coimbatore:[11.0168,76.9558], Cuddalore:[11.748,79.7714], Dharmapuri:[12.1211,78.1582], Dindigul:[10.3673,77.9803], Erode:[11.341,77.7172], Kallakurichi:[11.7384,78.9639], Kancheepuram:[12.8342,79.7036], Kanyakumari:[8.0883,77.5385], Karur:[10.9601,78.0766], Krishnagiri:[12.5186,78.2137], Madurai:[9.9252,78.1198], Mayiladuthurai:[11.1018,79.6522], Nagapattinam:[10.7672,79.8449], Namakkal:[11.2189,78.1677], Nilgiris:[11.4102,76.695], Perambalur:[11.2342,78.8808], Pudukkottai:[10.3797,78.8208], Ramanathapuram:[9.3716,78.8308], Ranipet:[12.9224,79.3326], Salem:[11.6643,78.146], Sivaganga:[9.8433,78.4809], Tenkasi:[8.9594,77.3152], Thanjavur:[10.787,79.1378], Theni:[10.0104,77.4768], Thiruvallur:[13.1431,79.9086], Thiruvarur:[10.7661,79.6344], Thoothukudi:[8.7642,78.1348], Tiruchirappalli:[10.7905,78.7047], Tirunelveli:[8.7139,77.7567], Tirupathur:[12.4963,78.573], Tiruppur:[11.1085,77.3411], Tiruvannamalai:[12.2253,79.0747], Vellore:[12.9165,79.1325], Viluppuram:[11.9401,79.4861], Virudhunagar:[9.585,77.9624]};
+const TN_TOWNS = {Mahabalipuram:[12.6208,80.1932], Ooty:[11.4102,76.695], Kodaikanal:[10.2381,77.4892], Rameswaram:[9.2876,79.3129], Yercaud:[11.7753,78.2096], Courtallam:[8.9334,77.2744]};
+const OTHER_CITIES = {Pondicherry:[11.9416,79.8083], Bengaluru:[12.9716,77.5946], Kochi:[9.9312,76.2673], Munnar:[10.0889,77.0595], Hyderabad:[17.385,78.4867], Goa:[15.2993,74.124], Mumbai:[19.076,72.8777], Delhi:[28.6139,77.209], Jaipur:[26.9124,75.7873]};
+const CITIES = {...TN_DISTRICTS, ...TN_TOWNS, ...OTHER_CITIES};
+const cityOpts = sel => { const grp = (label, o) => `<optgroup label="${label}">${Object.keys(o).sort().map(c => `<option${c === sel ? " selected" : ""}>${c}</option>`).join("")}</optgroup>`;
+  return grp("Tamil Nadu districts (all 38)", TN_DISTRICTS) + grp("Popular Tamil Nadu tourist towns", TN_TOWNS) + grp("Other cities", OTHER_CITIES); };
+const cityOf = v => v.city || Object.keys(CITIES).find(n => String(v.place || "").toLowerCase().includes(n.toLowerCase())) || "";
+const coordOf = v => Number.isFinite(v.lat) && Number.isFinite(v.lng) ? [v.lat, v.lng] : (CITIES[cityOf(v)] || null);
+const composePlace = (lm, c) => lm && !lm.toLowerCase().includes(c.toLowerCase()) ? lm + ", " + c : (lm || c);
+const rad = x => x * Math.PI / 180;
+const haversine = (a, b) => { const h = Math.sin(rad(b[0] - a[0]) / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(rad(b[1] - a[1]) / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); };
+const distTo = v => { const c = coordOf(v); return myLoc && c ? haversine([myLoc.lat, myLoc.lng], c) : null; };
+const distText = v => { const d = distTo(v); if(d === null) return myLoc ? "Location not set" : "Set your location to see distance"; return (d < 1 ? "Under 1 km" : Math.round(d) + " km") + " away · " + (d <= 25 ? "Near you" : d <= 150 ? "Fairly close" : "Far"); };
+const rateOf = (k, t) => { const l = reviews.filter(r => r.kind === k && r.target == t); return {n:l.length, avg:l.length ? l.reduce((a, r) => a + r.rating, 0) / l.length : 0}; };
+const rtxt = r => r.n ? `★ ${r.avg.toFixed(1)} (${r.n} review${r.n > 1 ? "s" : ""})` : "★ No reviews yet";
+const kmsOf = f => Math.round(trips.filter(t => t.status === "Completed" && f(t)).reduce((a, t) => a + (+t.kms || 0), 0));
+const tripOwner = t => t.owner || (vehicles.find(v => v.id === t.vid) || {}).owner;
+const userKms = u => { const own = kmsOf(t => tripOwner(t) === u.username), tr = kmsOf(t => t.user === u.username); return u.role === "provider" ? `${own} km driven on their vehicles` + (tr ? ` · ${tr} km travelled` : "") : `${tr} km travelled`; };
+const isFav = id => !!(me && (favs[me.username] || []).includes(id));
+const notify = (to, text, kind) => { if(!to || to === "roamly") return; notes.unshift({id:Date.now() + "-" + Math.random().toString(36).slice(2, 6), to, text, kind, date:new Date().toISOString(), read:false}); };
+const release = (t, how) => { if(t.planId){ const pl = plans.find(x => x.id === t.planId); if(pl) pl.joined = pl.joined.filter(j => j.tid !== t.id); return; }
+  const v = vehicles.find(x => x.id === t.vid); if(v){ v.free = true; v.renter = ""; notify(v.owner, `${v.name} is free again: the trip was ${how}.`, "free"); } };
+const unread = () => me ? notes.filter(n => n.to === me.username && !n.read).length : 0;
+const tripPlace = t => t.to ? `${safe(t.from)} to ${safe(t.to)}` : safe(t.from);
+const gate = msg => { showAuthPage("login"); const m = $("#loginMsg"); m.className = "msg info"; m.textContent = msg; };
+const revList = (k, t) => reviews.filter(r => r.kind === k && r.target == t).map(r => `<div class="rev"><strong>${safe(r.by)}</strong> <span class="rate">${"★".repeat(r.rating)}</span> <span class="note">${fmt(r.date)}</span>${r.text ? `<p>${safe(r.text)}</p>` : ""}</div>`).join("") || `<p class="note">No reviews yet.</p>`;
+const canRate = (k, t) => {
+  if(!me || me.role === "admin") return false;
+  const done = trips.filter(x => x.status === "Completed");
+  if(k === "vehicle") return (vehicles.find(v => v.id == t) || {}).owner !== me.username && done.some(x => x.user === me.username && x.vid == t);
+  if(k === "guide"){ const sp = spots.find(x => x.id === t); return !!(sp && sp.p && trips.some(x => x.user === me.username && x.kind === "package" && !x.planId && x.from === sp.n && x.status !== "Cancelled")); }
+  return t !== me.username && done.some(x => (x.user === me.username && tripOwner(x) === t) || (x.user === t && tripOwner(x) === me.username));
+};
+const revForm = (k, t) => {
+  if(me.role === "admin") return "";
+  if(!canRate(k, t)){
+    if(k === "vehicle"){
+      const booked = trips.some(x => x.user === me.username && x.vid == t && x.status === "Booked");
+      return `<p class="note lock">🔒 Only renters who have rented this vehicle can review it.${booked ? " Complete your trip to leave your review." : ""}</p>`;
+    }
+    if(k === "guide") return `<p class="note lock">🔒 You can rate this guide after you book this place's trip package.</p>`;
+    return `<p class="note lock">🔒 You can review a member after completing a trip together.</p>`;
+  }
+  const old = reviews.find(r => r.kind === k && r.target == t && r.by === me.username) || {rating:5, text:""};
+  return `<form id="reviewForm" data-kind="${k}" data-target="${safe(t)}"><h3>${old.id ? "Edit your review" : "Leave a review"}</h3><label>Rating <select name="rating">${[5,4,3,2,1].map(n => `<option value="${n}"${n === old.rating ? " selected" : ""}>${"★".repeat(n)} (${n})</option>`).join("")}</select></label><label>Comment <textarea name="text" rows="2" maxlength="300">${safe(old.text)}</textarea></label><button class="main">Save review</button></form>`;
+};
+const geo = (ok, fail) => navigator.geolocation ? navigator.geolocation.getCurrentPosition(p => ok(p.coords.latitude, p.coords.longitude), fail, {timeout:20000, maximumAge:300000}) : fail({code:2});
+const syncFav = id => document.querySelectorAll(`[data-act="fav|${id}"]`).forEach(b => { const on = isFav(id); b.setAttribute("aria-pressed", on); b.textContent = b.dataset.txt ? (on ? "♥ Saved to favourites" : "♡ Add to favourites") : (on ? "♥" : "♡"); });
+
+const TABS = {
+  guest: [],
+  renter: [["home","Vehicles"],["fav","Favourites"],["place","Place"],["guide","Guide"],["pack","Trip packages"],["sets","Vehicle packages"],["plan","Create trip"],["trips","My trips"]],
+  provider: [["home","Vehicles"],["fav","Favourites"],["place","Place"],["guide","Guide"],["pack","Trip packages"],["sets","Vehicle packages"],["plan","Create trip"],["trips","My trips"],["add","Add vehicle"],["mine","My vehicles"]],
+  admin: [["admin","Admin dashboard"],["home","Vehicles"],["fav","Favourites"],["place","Place"],["guide","Guide"],["pack","Trip packages"],["sets","Vehicle packages"],["plan","Create trip"],["trips","My trips"],["add","Add vehicle"],["mine","My vehicles"]]
+};
+
+
+/* ---------- terms and conditions ---------- */
+const TERMS_VERSION = "2026-12-18", TERMS_DATE = "18 December 2026";
+const TERMS = {
+  renter:{title:"Renter terms and conditions", intro:"By creating a Renter Account and booking a vehicle through our website, you agree to the following:", subs:[
+    ["Vehicle responsibility",["The renter is responsible for the rented vehicle throughout the agreed rental period.","The renter must use and maintain the vehicle responsibly.","Any damage, loss, or accident caused by the renter's negligence, misuse, or violation of the rental agreement will be the renter's responsibility, subject to applicable law and insurance coverage."]],
+    ["Damage compensation",["The renter must immediately inform the vehicle owner about any accident or damage.","The renter must compensate the vehicle owner for verified damages caused during the rental period.","The damage amount must be determined through appropriate evidence, inspection, and repair estimates."]],
+    ["Vehicle return",["The renter must return the vehicle at the agreed date, time, and location.","If the renter fails to return the vehicle on time without permission, additional charges may apply.","The vehicle owner reserves the right to pursue appropriate legal action for unauthorized retention or failure to return the vehicle."]],
+    ["Legal compliance",["The renter must possess a valid driving licence.","The renter must follow all traffic rules and applicable laws.","The renter must not use the vehicle for illegal or unauthorized activities."]]]},
+  provider:{title:"Vehicle owner and rental provider terms", intro:"By registering as a Vehicle Rental Provider and listing your vehicle on our website, you agree to the following:", subs:[
+    ["Permission to list vehicles",["You authorize Roamly to display your vehicle details, images, rental price, and availability on the platform.","You confirm that you are the vehicle's legal owner or have the necessary authorization to rent it.","You are responsible for ensuring that your vehicle has valid registration, insurance, permits, and other legally required documents."]],
+    ["Vehicle maintenance",["The vehicle owner is entirely responsible for vehicle maintenance, servicing, roadworthiness, and safety.","Our company does not maintain, repair, or physically manage vehicles listed on the platform.","The owner must ensure that the vehicle is in suitable condition before handing it over to a renter."]],
+    ["Vehicle damage",["If a renter causes damage to your vehicle, you may submit a complaint through our website.","The renter will be responsible for verified damages caused by their negligence or misuse, subject to applicable law and insurance conditions.","Our company may assist in complaint handling and communication between the renter and vehicle owner.","Our company does not guarantee damage recovery or compensation."]],
+    ["Company commission: 20%",["The vehicle owner agrees to pay the company a commission of 20% of the rental amount for every successful rental transaction through our platform.","The remaining 80% belongs to the vehicle owner, subject to applicable taxes and disclosed payment-related deductions.","The commission may be deducted from the rental payment before the owner's payment is processed."]],
+    ["Owner responsibilities",["The owner must provide accurate vehicle details.","The owner must disclose existing damage and mechanical issues.","The owner must provide the vehicle at the agreed time and location.","The owner must not publish misleading information or engage in fraudulent activities."]]]},
+  trip:{title:"Trip creator terms and conditions", intro:"By creating a trip and inviting other users to participate, you agree to the following:", subs:[
+    ["Trip management responsibility",["The trip creator is responsible for planning, organizing, and managing their trip.","The trip creator is responsible for communicating with the people they invite or bring to their trip.","The trip creator must provide accurate information about the destination, schedule, meeting point, expenses, and other trip details.","The trip creator must inform participants about important changes or cancellations."]],
+    ["Company responsibility",["Our company provides an online platform for creating, discovering, and joining trips.","Independently created trips are organized by their respective trip creators, not by our company.","The company does not directly supervise or manage independent trips.","Trip creators and participants are responsible for their own conduct, arrangements, and compliance with applicable laws.","Nothing in this agreement excludes liability that cannot legally be excluded."]],
+    ["Complaints against trip creators",["Any participant may submit a complaint against a trip creator through our website.","Complaints involving fraud, harassment, misconduct, misleading information, or inappropriate behaviour will be reviewed by our administration team.","Appropriate action may include warnings, temporary suspension, or permanent account blocking."]]]},
+  complaints:{title:"Complaint management and admin rights", intro:"This section applies to all registered users, including Renters, Vehicle Owners, and Trip Creators.", items:["Users can submit complaints against other users through the website.","The administration team has the authority to investigate complaints and request supporting evidence.","If a user violates our policies, engages in fraudulent activities, or receives substantiated complaints, the administration team may take appropriate action.","Actions may include warnings, account restrictions, temporary suspension, or permanent account blocking.","The administration team may remove fraudulent listings, misleading content, or inappropriate activities.","Account restrictions and blocking decisions will be made in accordance with applicable law and our complaint-handling procedures."]},
+  platform:{title:"Platform role and limitation of liability", items:["Roamly operates as an online platform connecting vehicle owners, renters, and trip creators.","Users are responsible for their own agreements, transactions, and activities.","Our company does not own, maintain, or physically operate vehicles listed by third-party owners.","Our company does not organize or directly manage independently created trips.","Users must independently verify relevant vehicle, trip, and user information before entering into an agreement.","Our company will address complaints in accordance with its policies and applicable laws.","Nothing in these Terms limits any statutory rights or obligations under applicable law."]},
+  privacy:{title:"Privacy and user information", items:["Users must provide accurate registration information.","Users must not misuse another person's personal information.","Personal information will be handled according to our Privacy Policy and applicable data protection laws.","Users must not use the website for fraudulent, illegal, or harmful activities."]}
+};
+const li = a => `<ul>${a.map(x => `<li>${safe(x)}</li>`).join("")}</ul>`;
+function termsHtml(role){
+  const secs = [TERMS[role === "provider" ? "provider" : "renter"], TERMS.trip, TERMS.complaints, TERMS.platform, TERMS.privacy];
+  const acc = ["You have read and understood these Terms and Conditions.","You agree to follow the responsibilities applicable to your account type.", ...(role === "provider" ? ["You accept the applicable 20% company commission when listing a vehicle for rental."] : []), "You understand the responsibilities associated with vehicle damage, vehicle return, and trip management.","You understand that complaints may result in account restrictions or blocking following appropriate review.","You agree to comply with all applicable laws and regulations."];
+  return `<p><strong>User Agreement: Vehicle Rental and Trip Booking Platform</strong><br>Effective date: ${TERMS_DATE}</p>
+    <p>Welcome to Roamly. Our platform connects vehicle owners, renters, and trip creators. By registering or using our website, you agree to the following Terms and Conditions.</p>`
+    + secs.map((sc, i) => `<h3>${i + 1}. ${safe(sc.title)}</h3>${sc.intro ? `<p>${safe(sc.intro)}</p>` : ""}${sc.subs ? sc.subs.map(([h, it], j) => `<h4>${i + 1}.${j + 1} ${safe(h)}</h4>${li(it)}`).join("") : li(sc.items)}`).join("")
+    + `<h3>${secs.length + 1}. Agreement acceptance</h3><p>By registering or using our website, you acknowledge that:</p><ol>${acc.map(x => `<li>${safe(x)}</li>`).join("")}</ol><p><strong>By clicking "I Agree" or "Create Account", you confirm your acceptance of these Terms and Conditions.</strong></p><p>Thank you for choosing Roamly.</p>`;
+}
+function showTerms(){
+  const {user, mode} = pendingAcct, prov = user.role === "provider";
+  $("#termsLead").textContent = `Hello ${user.username}. As a ${prov ? "Rental Provider" : "Renter"}, please read the agreement below and upload your Aadhaar card. When you click the button you accept the agreement, your account is created and you go straight in.`;
+  $("#termsBox").innerHTML = termsHtml(user.role);
+  $("#termsBtn").textContent = "I Agree and Create Account";
+  $("#termsMsg").textContent = ""; pendingAcct.aadhaar = null; $("#aadhaarIn").value = ""; $("#aadhaarPrev").hidden = true; $("#termsBtn").disabled = true;
+  showAuthPage("terms"); $("#termsBox").scrollTop = 0;
+}
+
+/* ---------- views ---------- */
+const card = v => `<div class="item vcard"><button class="vopen" data-open="${v.id}"><div class="imgwrap"><img class="thumb" src="${imgOf(v)}" alt="${safe(v.name)}"><span class="tag ${v.free ? "ok" : "no"}">${v.free ? "Available" : "Rented"}</span></div><div class="cbody"><div class="ctop"><h3>${safe(v.name)}</h3><span class="price">₹${v.price}<small> /day</small></span></div><p class="sub">${safe(v.type)} · ${safe(v.seats)} seats · ${safe(v.fuel)}</p><p class="meta"><span class="rate">${rtxt(rateOf("vehicle", v.id))}</span></p><p class="meta">📍 ${safe(v.place)}</p><p class="meta"><span class="dist">${distText(v)}</span></p></div></button><button type="button" class="fav" data-act="fav|${v.id}" aria-pressed="${isFav(v.id)}" aria-label="Favourite">${isFav(v.id) ? "♥" : "♡"}</button></div>`;
+const cell = c => (c && typeof c === "object") ? c.h : safe(c);
+const tbl = (h, rows) => `<div class="scroll"><table><thead><tr>${h.map(x => `<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${cell(c)}</td>`).join("")}</tr>`).join("") || `<tr><td colspan="${h.length}">Nothing yet.</td></tr>`}</tbody></table></div>`;
+const btn = (t, a, cls = "") => ({h:`<button type="button" class="sm ${cls}" data-act="${safe(a)}">${t}</button>`});
+const btns = (...b) => ({h:b.map(x => x.h).join(" ")});
+
+const planImgOf = pl => (pl.img && String(pl.img).startsWith("data:image/")) ? pl.img : svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#e11d48"/></linearGradient></defs><rect width="320" height="200" fill="url(#g)"/><text x="160" y="125" font-size="80" text-anchor="middle">🧭</text></svg>`);
+const planCard = pl => `<button class="item card pkgcard" data-act="trip|${safe(pl.id)}"><img class="thumb" src="${planImgOf(pl)}" alt=""><h3>${safe(pl.title)}</h3><p class="sub">Trip by ${safe(pl.by)}</p></button>`;
+const endOf = (start, d) => { const x = new Date(start + "T00:00:00"); x.setDate(x.getDate() + d - 1); return x.toLocaleDateString("en-CA"); };
+const seatsTaken = pl => pl.joined.reduce((a, j) => a + j.people, 0);
+const normUrl = t => { try { let x = String(t).trim(); if(!/^https?:\/\//i.test(x)) x = "https://" + x; const u = new URL(x); if(!["http:", "https:"].includes(u.protocol) || !u.hostname.includes(".")) return ""; return u.href; } catch { return ""; } };
+const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
+const dayCount = (a, b) => { if(!a || !b) return 0; const d = (new Date(b) - new Date(a)) / 864e5; return d < 0 ? 0 : d + 1; };
+const linkImg = l => svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfdbfe"/><stop offset="1" stop-color="#fbcfe8"/></linearGradient></defs><rect width="320" height="200" fill="url(#g)"/><text x="160" y="112" font-size="72" text-anchor="middle">🔗</text><rect y="148" width="320" height="52" fill="#0f1f3d" opacity=".55"/><text x="160" y="181" font-size="18" font-family="Arial,sans-serif" font-weight="bold" fill="#fff" text-anchor="middle">${safe(hostOf(l.url).slice(0, 30))}</text></svg>`);
+const linkSection = () => `<h2 class="sect">Packages from other websites</h2><p class="note">Trip packages and booking pages on official and partner websites. They open in a new tab, and prices, booking and payment happen on those sites.</p>${isAdmin() ? `<p><button type="button" class="main" data-act="newlink">+ Add a package from a website link</button></p>` : ""}<div class="grid">${linkPkgs.map(l => `<button class="item card pkgcard" data-act="link|${safe(l.id)}"><img class="thumb" src="${linkImg(l)}" alt=""><h3>${safe(l.title)}</h3><p class="sub">${safe(hostOf(l.url))}</p></button>`).join("")}</div>`;
+const paidHtml = () => { const p = paidInfo; return `<div class="paypage paid"><button type="button" class="x" data-view="trips" aria-label="Close">✕</button><div class="okmark" aria-hidden="true">✓</div><h2>Payment successful</h2><p>${safe(p.title)} has been added to your trips.</p>
+  <dl><dt>Amount paid</dt><dd><strong>₹${p.amount}</strong></dd><dt>Method</dt><dd>${safe(p.method)}</dd><dt>Reference</dt><dd>${safe(p.ref)}</dd><dt>Date</dt><dd>${fmt(p.date)}</dd></dl><button class="main" data-view="trips">View my trips</button></div>`; };
+const admOnly = f => () => isAdmin() ? f() : `<div class="item"><h3>Admin only</h3><p>This page is for the Roamly admin.</p></div>`;
+const backBar = (txt = "Back to dashboard", v = "admin") => `<p class="back"><button type="button" data-view="${v}">← ${txt}</button></p>`;
+const since = u => fmt(u.joined, "Before this update");
+const givenBy = u => vehicles.filter(v => v.owner === u.username);
+const tookN = u => trips.filter(t => t.user === u.username && t.kind !== "package").length;
+const activeTrip = v => trips.find(t => t.vid == v.id && t.status === "Booked");
+const vehRows = (list, rented) => tbl(["Vehicle","Type","Provider","Price/day","Pickup","Given on", ...(rented ? ["Rented by","Rental dates"] : []), "Actions"], list.map(v => { const t = activeTrip(v); return [v.name, v.type, ownerName(v), "₹" + v.price, v.place, fmt(v.added), ...(rented ? [v.free ? "-" : (v.renter || "-"), t ? t.start + " to " + t.end : "-"] : []), btns(btn("Details", "veh|" + v.id), btn("Edit", "editv|" + v.id), btn("Remove", "delv|" + v.id, "danger"))]; }));
+const acctTbl = (list, extra) => tbl(["Username","Gmail","Member since","Aadhaar", ...extra.map(e => e[0]), "Actions"], list.map(u => [u.username, u.email, since(u), u.aadhaar ? "Uploaded" : "Not uploaded", ...extra.map(e => e[1](u)), btns(btn("Full details", "account|" + u.username), btn("Aadhaar", "aadhaar|" + u.username), btn("Edit", "editu|" + u.username), btn("Remove", "delu|" + u.username, "danger"))]));
+const revSubject = r => {
+  if(r.kind === "vehicle"){ const v = vehicles.find(x => x.id == r.target); return v ? {t:v.name, tag:"Vehicle", b:`<button type="button" class="sm" data-open="${v.id}">View vehicle</button>`} : null; }
+  if(r.kind === "guide"){ const i = spots.findIndex(x => x.id === r.target); return i < 0 ? null : {t:`${spots[i].g[0]} (guide for ${spots[i].n})`, tag:"Guide", b:me ? `<button type="button" class="sm" data-act="guide|${i}">View guide</button>` : ""}; }
+  return {t:`Member ${r.target}`, tag:"Member", b:""};
+};
+function drawReviews(){
+  if(!$("#reviewList")) return;
+  const q = $("#rq").value.trim().toLowerCase(), k = $("#rkind").value, so = $("#rsort").value;
+  const list = reviews.map(r => ({r, s:revSubject(r)})).filter(x => x.s && (!k || x.r.kind === k) && (!q || [x.s.t, x.r.by, x.r.text].join(" ").toLowerCase().includes(q)));
+  list.sort(so === "high" ? (a, b) => b.r.rating - a.r.rating : so === "low" ? (a, b) => a.r.rating - b.r.rating : (a, b) => new Date(b.r.date) - new Date(a.r.date));
+  $("#reviewCount").textContent = `${list.length} review${list.length === 1 ? "" : "s"}`;
+  $("#reviewList").innerHTML = list.map(({r, s}) => `<article class="item" style="margin-bottom:12px"><div class="between"><h3>${safe(s.t)}</h3><span class="tag">${s.tag}</span></div><p><span class="rate">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</span> by <strong>${safe(r.by)}</strong> · ${fmt(r.date)}</p>${r.text ? `<p style="color:var(--ink)">${safe(r.text)}</p>` : ""}${s.b}</article>`).join("") || "<p>No reviews found.</p>";
+}
+const lockedView = () => `<div class="item"><h3>Sign in to see this</h3><p>Places, guides, trip packages, favourites and trip tracking are for account holders.</p><button class="main" data-auth="login">Sign in</button> <button data-auth="signup">Sign up</button></div>`;
+
+const views = {
+  home: () => `<section class="hero"><h1>Find the right ride for your next trip</h1><p>Rent cars, bikes and vans near you. Pick a vehicle, choose your dates and go.</p>
+    <div class="locbox"><label class="locfield">Your location<select id="locSel" aria-label="Your city"><option value="">Choose city</option>${cityOpts()}</select></label><button type="button" class="main" data-act="gps">📍 Use current location</button></div>
+    <p class="note" id="locNote" role="status"></p></section>
+    <div class="filters"><div class="seg" role="group" aria-label="Vehicle status"><button type="button" data-st="avail" aria-pressed="true">Available</button><button type="button" data-st="rent" aria-pressed="false">Rented</button></div><input id="vq" type="search" placeholder="Search vehicle, place or review words" aria-label="Search vehicles"><select id="filter" aria-label="Vehicle type"><option value="">All types</option>${VTYPES.map(t => `<option>${t}</option>`).join("")}</select><select id="fuelF" aria-label="Fuel type"><option value="">All fuel types</option><option>Petrol</option><option>Diesel</option><option>Electric</option><option>CNG</option></select><select id="rmin" aria-label="Rating filter"><option value="">Any rating</option><option value="4">4★ and above</option><option value="3">3★ and above</option><option value="2">2★ and above</option><option value="r">Has reviews</option><option value="none">No reviews yet</option></select><select id="sort" aria-label="Sort"><option value="">Sort: default</option><option value="near">Nearest first</option><option value="rated">Highest rated</option></select></div><div class="grid" id="vehicleList"></div>`,
+  fav: () => { const ids = favs[me.username] || [], l = vehicles.filter(v => ids.includes(v.id)); return `<h2>My favourites</h2><div class="grid">${l.map(card).join("") || "<p>No favourites yet. Tap the ♡ on a vehicle to save it here.</p>"}</div>`; },
+  place: () => `<h2>Tourist places in Tamil Nadu</h2><div class="row"><input id="pq" type="search" placeholder="Search a place, district or highlight, for example Ooty" aria-label="Search places"><select id="pdist" aria-label="District"><option value="">All districts</option>${distOpts()}</select><select id="pcat" aria-label="Place type"><option value="">All place types</option>${Object.entries(CATL).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></div><p class="note" id="placeCount"></p><div class="grid" id="placeList"></div><p class="credit">Photos load from Wikipedia and Wikimedia Commons when you are online. Otherwise a picture for the place type is shown.</p>`,
+  reviews: () => `<h2>Reviews</h2><p class="note">Everything travellers have said about vehicles, guides and members. Anyone can read these reviews.</p><div class="row"><input id="rq" type="search" placeholder="Search reviews, vehicles or people" aria-label="Search reviews"><select id="rkind" aria-label="Review type"><option value="">All reviews</option><option value="vehicle">Vehicles</option><option value="guide">Guides</option><option value="user">Members</option></select><select id="rsort" aria-label="Sort reviews"><option value="new">Newest first</option><option value="high">Highest rated</option><option value="low">Lowest rated</option></select></div><p class="note" id="reviewCount"></p><div id="reviewList"></div>`,
+  guide: () => `<h2>Local guides</h2><p class="note">Every guide is linked to a place. Ratings combine a starting rating with reviews from travellers who booked that place's trip package.</p><div class="row"><input id="gq" type="search" placeholder="Search a guide, place or district" aria-label="Search guides"><select id="gsort" aria-label="Sort guides"><option value="">Sort: place order</option><option value="rated">Highest rated</option><option value="exp">Most experienced</option></select></div><p class="note" id="guideCount"></p><div class="grid" id="guideList"></div>`,
+  pack: () => `<h2>Trip packages</h2><div class="grid">${spots.map((s, i) => !s.p ? "" : `<button class="item card pkgcard" data-act="pkg|${i}">${spotTag(s, i)}<h3>${safe(s.p[0])}</h3></button>`).join("")}</div>${plans.length ? `<h2 class="sect">Trips by our members</h2><div class="grid">${plans.map(planCard).join("")}</div>` : `<p class="note sect">Trips created by members will be listed here. <button type="button" class="link" data-view="plan">Create your own trip</button></p>`}${linkSection()}`,
+  sets: () => `<h2>Vehicle packages</h2><p class="note">Book a vehicle together with an experienced driver as one set. You pay one price per day for the vehicle and the driver, then continue to payment.</p>${isAdmin() ? `<p><button type="button" class="main" data-act="newset">+ Offer a vehicle with a driver</button></p>` : ""}<div class="row"><input id="sq" type="search" placeholder="Search by vehicle, driver, type or place" aria-label="Search vehicle packages"></div><p class="note" id="setCount"></p><div class="grid" id="setList"></div>`,
+  plan: () => { const today = new Date().toLocaleDateString("en-CA"); return `<h2>Create your own trip</h2><p class="note">Plan a trip and it is added to the Trip packages page, where other members can join and pay.</p>
+    <form id="planForm" class="planform">
+      <label>Trip name <input name="title" maxlength="60" required placeholder="Weekend ride to Yelagiri"></label>
+      <div class="two"><label>Destination <input name="place" maxlength="60" required placeholder="Yelagiri, Tamil Nadu"></label>
+      <label>Meeting point <input name="meet" maxlength="80" required placeholder="Koyambedu bus stand"></label></div>
+      <div class="two"><label>Start date <input name="start" type="date" min="${today}" required></label>
+      <label>Number of days <input name="days" type="number" min="1" max="30" value="2" required></label></div>
+      <div class="two"><label>Price per person (₹) <input name="price" type="number" min="1" max="500000" step="1" required placeholder="2500"></label>
+      <label>Seats for other members <input name="max" type="number" min="1" max="50" value="10" required></label></div>
+      <label>Schedule and details <textarea name="desc" rows="4" maxlength="800" required placeholder="Day-wise plan, route, what to bring"></textarea></label>
+      <label>What the price covers <input name="inc" maxlength="120" placeholder="Fuel share, stay, meals"></label>
+      <label>Cover photo (optional) <input id="planImg" type="file" accept="image/*"></label>
+      <label class="chk"><input type="checkbox" name="ok" required><span>I confirm these details are accurate and I will tell participants about important changes or cancellations. I understand this trip is organized by me, not by Roamly.</span></label>
+      <p class="msg err" id="planMsg" role="alert"></p>
+      <button class="main">Add trip to Trip packages</button>
+    </form>`; },
+  pay: () => {
+    if(paidInfo) return paidHtml();
+    if(!checkout) return `<div class="item"><h3>Nothing to pay for</h3><p>Choose a vehicle or a trip package first.</p><button class="main" data-view="home">Browse vehicles</button></div>`;
+    const c = checkout;
+    return `<div class="paypage"><button type="button" class="x" data-act="paycancel" aria-label="Close and go back">✕</button><h2>Secure checkout</h2>
+    <div class="paygrid">
+      <form id="payForm" novalidate>
+        <h3>Choose a payment method</h3>
+        <div class="pms">${[["card","💳","Credit card","Visa, Mastercard, RuPay"],["net","🏦","Net banking","Pay from your bank account"],["upi","📱","UPI","Google Pay, PhonePe, Paytm and more"]].map(([k, ic, t, d]) => `<label class="pm"><input type="radio" name="method" value="${k}"><span class="pmi" aria-hidden="true">${ic}</span><span><b>${t}</b><small>${d}</small></span></label>`).join("")}</div>
+        <div class="paypanel" data-m="card" hidden>
+          <label>Card number <input id="cardNo" name="cardno" inputmode="numeric" autocomplete="cc-number" maxlength="19" placeholder="1234 5678 9012 3456"></label>
+          <label>Name on card <input name="cardname" autocomplete="cc-name" placeholder="As printed on the card"></label>
+          <div class="two"><label>Expiry (MM/YY) <input id="cardExp" name="cardexp" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="08/29"></label>
+          <label>CVV <input name="cvv" type="password" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="123"></label></div>
+        </div>
+        <div class="paypanel" data-m="net" hidden>
+          <label>Select your bank <select name="bank"><option value="">Choose bank</option>${["State Bank of India","HDFC Bank","ICICI Bank","Axis Bank","Kotak Mahindra Bank","Indian Bank","Canara Bank","Bank of Baroda","Punjab National Bank"].map(x => `<option>${x}</option>`).join("")}</select></label>
+          <p class="note">You will be taken to your bank to approve this payment.</p>
+        </div>
+        <div class="paypanel" data-m="upi" hidden>
+          <label>UPI ID <input name="upi" autocomplete="off" placeholder="name@bank"></label>
+          <p class="note">A payment request is sent to your UPI app. Approve it to finish.</p>
+        </div>
+        <p class="msg err" id="payMsg" role="alert"></p>
+        <button class="main" id="payBtn">Pay ₹${c.amount}</button>
+        <p class="note">🔒 Demo checkout: no real money is charged and card details are not saved.</p>
+      </form>
+      <aside class="item sumbox"><h3>Order summary</h3><p><strong>${safe(c.title)}</strong><br>${safe(c.sub)}</p><div class="sumrow"><span>Total</span><strong>₹${c.amount}</strong></div></aside>
+    </div></div>`;
+  },
+  trips: () => {
+    const mine = trips.filter(t => t.user === me.username);
+    return `<div class="grid">${mine.map(t => `<article class="item"><div class="between"><h3>${safe(t.vname)}</h3><span class="tag st-${safe(t.status)}">${safe(t.status)}</span></div><p>📍 ${tripPlace(t)}<br>${t.start} to ${t.end}${t.driver ? `<br>Driver: ${safe(t.driver)}` : ""}<br>₹${t.total}${t.kind === "package" ? ` · ${t.people} traveller(s)` : t.status === "Completed" ? ` · ${t.kms || 0} km` : ""}${t.pay ? `<br>Paid via ${safe(t.pay.method)} · Ref ${safe(t.pay.ref)}` : ""}</p>${t.status === "Booked" ? `${t.kind === "package" ? "" : `<button class="good" data-act="finish|${t.id}">Complete trip</button> `}<button data-cancel="${t.id}">Cancel trip</button>` : ""}${t.status === "Completed" && t.kind !== "package" ? `<button data-open="${t.vid}">Review vehicle</button>${tripOwner(t) && tripOwner(t) !== "roamly" ? ` <button data-act="user|${safe(tripOwner(t))}">Review provider</button>` : ""}` : ""}</article>`).join("") || "<p>No trips yet. Book a vehicle to start one.</p>"}</div>`;
+  },
+  add: () => `<form id="addForm">
+    <label>Vehicle name <input name="name" required></label>
+    <label>Type <select name="type">${VTYPES.map(t => `<option>${t}</option>`).join("")}</select></label>
+    <label>Price per day (₹) <input name="price" type="number" min="1" required></label>
+    <label>Seats <input name="seats" type="number" min="1" max="60" value="4" required></label>
+    <label>Fuel <select name="fuel"><option>Petrol</option><option>Diesel</option><option>Electric</option><option>CNG</option></select></label>
+    <label>Pickup city <select name="city" required><option value="" disabled selected>Choose city</option>${cityOpts()}</select></label>
+    <label>Landmark or area (optional) <input name="landmark"></label>
+    <p><button type="button" data-act="vgps">Use my current GPS position</button> <span class="note" id="vlocNote">Only you, the provider, can set or change this location.</span></p>
+    <label>Description <textarea name="desc" rows="4" maxlength="600" placeholder="Describe the vehicle: condition, features, luggage space, fuel and kilometre rules, pickup details"></textarea></label>
+    <label>Vehicle photo <input id="imgIn" type="file" accept="image/*"></label>
+    <button class="main">Add vehicle</button></form>`,
+  mine: () => {
+    const mine = vehicles.filter(v => v.owner === me.username);
+    return `<div class="grid">${mine.map(v => `<article class="item"><img class="thumb" src="${imgOf(v)}" alt=""><h3>${safe(v.name)}</h3><p>₹${v.price} per day<br>📍 ${safe(v.place)}<br>${rtxt(rateOf("vehicle", v.id))} · ${kmsOf(t => t.vid === v.id)} km driven<br>Added: ${fmt(v.added)}</p><span class="tag ${v.free ? "ok" : "no"}">${v.free ? "Not on rent" : "On rent"}</span>${v.free ? "" : `<p>Rented by ${safe(v.renter)}</p>`}<p><button type="button" data-act="editv|${v.id}">Edit vehicle and location</button></p></article>`).join("") || "<p>You have not added any vehicles yet. Use Add vehicle to list one.</p>"}</div>`;
+  },
+  admin: admOnly(() => {
+    const rented = vehicles.filter(v => !v.free).length, rent = users.filter(u => u.role === "renter");
+    const st = [["Vehicles", vehicles.length, "home"], ["On rent", rented, "adm_rent"], ["Not on rent", vehicles.length - rented, "adm_free"], ["Rental providers", users.filter(u => u.role === "provider").length, "adm_prov"], ["Renters", rent.length, "adm_renters"], ["Renters who took a vehicle", rent.filter(u => tookN(u)).length, "adm_took"], ["Bookings", trips.length, "adm_book"]];
+    return `<h2>Admin dashboard</h2><p class="note">Click a box to open its page.</p><div class="stats">${st.map(([l, n, v]) => `<button type="button" class="stat" data-view="${v}"><b>${n}</b>${l}<small>Open page →</small></button>`).join("")}</div>`;
+  }),
+  adm_rent: admOnly(() => `${backBar()}<h2>Vehicles on rent</h2>${vehRows(vehicles.filter(v => !v.free), true)}`),
+  adm_free: admOnly(() => `${backBar()}<h2>Vehicles not on rent</h2>${vehRows(vehicles.filter(v => v.free), false)}`),
+  adm_prov: admOnly(() => `${backBar()}<h2>Rental providers</h2>${acctTbl(users.filter(u => u.role === "provider"), [["Vehicles given", u => givenBy(u).length], ["Last given", u => fmt(givenBy(u).map(v => v.added).filter(Boolean).sort().pop())]])}`),
+  adm_renters: admOnly(() => `${backBar()}<h2>Renters</h2>${acctTbl(users.filter(u => u.role === "renter"), [["Vehicles taken", tookN]])}`),
+  adm_took: admOnly(() => `${backBar()}<h2>Renters who took a vehicle</h2>${acctTbl(users.filter(u => u.role === "renter" && tookN(u)), [["Vehicles taken", tookN]])}`),
+  adm_book: admOnly(() => `${backBar()}<h2>Bookings</h2>${tbl(["Renter","Vehicle","Pickup","Dates","Total","Status","Actions"], trips.map(t => [t.user + (t.phone ? " (" + t.phone + ")" : ""), t.vname + (t.driver ? " + driver" : ""), t.from + (t.to ? " to " + t.to : ""), t.start + " to " + t.end, "₹" + t.total, t.status, {h:(t.status === "Booked" ? `<button class="sm good" data-act="finish|${t.id}">Complete</button> <button class="sm danger" data-cancel="${t.id}">Cancel</button> ` : "") + btn("Renter details", "account|" + t.user).h}]))}`),
+  adm_acct: admOnly(() => {
+    const u = users.find(x => x.username === acctSel);
+    if(!u) return `${backBar("Back", acctBack)}<div class="item"><h3>Account not found</h3><p>This account may have been removed.</p></div>`;
+    const me2 = u.username, mine = trips.filter(t => t.user === me2), given = givenBy(u), myPlans = plans.filter(p => p.by === me2);
+    const written = reviews.filter(r => r.by === me2), got = reviews.filter(r => (r.kind === "user" && r.target === me2) || (r.kind === "vehicle" && given.some(v => v.id == r.target)));
+    const onMine = trips.filter(t => given.some(v => v.id == t.vid) && t.user !== me2);
+    const spent = mine.filter(t => t.status !== "Cancelled").reduce((a, t) => a + (+t.total || 0), 0);
+    const when = t => t.pay ? t.pay.date : (t.id > 1e12 ? new Date(t.id).toISOString() : "");
+    const subj = r => { const x = revSubject(r); return x ? x.t : "a removed item"; };
+    const ev = [];
+    if(u.joined) ev.push({d:u.joined, t:`Joined Roamly as a ${ROLE[u.role]}`});
+    if(u.terms && u.terms.accepted) ev.push({d:u.terms.accepted, t:"Accepted the terms and conditions"});
+    if(u.aadhaar) ev.push({d:u.aadhaar.uploaded, t:"Uploaded an Aadhaar card"});
+    given.forEach(v => v.added && ev.push({d:v.added, t:`Listed the vehicle ${v.name} at ₹${v.price} per day`}));
+    mine.forEach(t => ev.push({d:when(t), t:`Booked ${t.vname}${t.driver ? " with driver " + t.driver : ""}${t.kind === "package" ? " (trip package)" : ""}, ${t.start} to ${t.end}, ₹${t.total}${t.pay ? ", paid by " + t.pay.method : ""}. Status now: ${t.status}`}));
+    onMine.forEach(t => ev.push({d:when(t), t:`${t.user} rented ${t.vname}, ${t.start} to ${t.end}, ₹${t.total}`}));
+    myPlans.forEach(p => ev.push({d:p.created, t:`Created the trip "${p.title}" to ${p.place}`}));
+    sets.filter(x => x.owner === me2).forEach(x => ev.push({d:x.created, t:`Offered a vehicle with a driver (${x.driver.name})`}));
+    linkPkgs.filter(l => l.by === me2).forEach(l => ev.push({d:l.created, t:`Added the package "${l.title}" from a website link`}));
+    written.forEach(r => ev.push({d:r.date, t:`Gave ${r.rating} star${r.rating > 1 ? "s" : ""} to ${subj(r)}${r.text ? ': "' + r.text + '"' : ""}`}));
+    got.forEach(r => ev.push({d:r.date, t:`Received ${r.rating} star${r.rating > 1 ? "s" : ""} from ${r.by} for ${subj(r)}`}));
+    const events = ev.filter(e => e.d && !isNaN(new Date(e.d))).sort((a, b) => new Date(a.d) - new Date(b.d));
+    const phone = (mine.find(t => t.phone) || {}).phone;
+    const tiles = [["Vehicles listed", given.length], ["Bookings made", mine.length], ["Total spent", "₹" + spent], ["Trips created", myPlans.length], ["Reviews given", written.length], ["Reviews received", got.length]];
+    return `${backBar("Back", acctBack)}<h2>${safe(me2)}</h2>
+    <div class="acts">${btn("Aadhaar card", "aadhaar|" + me2).h}${btn("Edit account", "editu|" + me2).h}${btn("Remove account", "delu|" + me2, "danger").h}</div>
+    <dl><dt>Account type</dt><dd>${ROLE[u.role]}</dd><dt>Gmail</dt><dd>${safe(u.email)}</dd>${phone ? `<dt>Phone</dt><dd>${safe(phone)}</dd>` : ""}<dt>Member since</dt><dd>${fmt(u.joined, "Before this update")}</dd><dt>Terms accepted</dt><dd>${u.terms && u.terms.accepted ? fmt(u.terms.accepted) : "Before this update"}</dd><dt>Aadhaar card</dt><dd>${u.aadhaar ? "Uploaded on " + fmt(u.aadhaar.uploaded) : "Not uploaded"}</dd></dl>
+    <div class="stats">${tiles.map(([l, n]) => `<div class="stat"><b>${n}</b>${l}</div>`).join("")}</div>
+    <h2>Activity from the start until now</h2>${events.length ? `<ul class="tline">${events.map(e => `<li><time>${fmt(e.d)}</time>${safe(e.t)}</li>`).join("")}</ul>` : `<p class="note">No dated activity yet.</p>`}
+    ${given.length ? `<h2>Vehicles given</h2>${vehRows(given, true)}` : ""}
+    <h2>Bookings made</h2>${tbl(["Vehicle or trip","Where","Dates","Total","Status"], mine.map(t => [t.vname + (t.driver ? " + driver" : ""), tripPlace(t).replace(/&amp;/g, "&"), t.start + " to " + t.end, "₹" + t.total, t.status]))}
+    ${myPlans.length ? `<h2>Trips created</h2>${tbl(["Trip","Destination","Start","Price per person","Travellers joined"], myPlans.map(p => [p.title, p.place, p.start, "₹" + p.price, seatsTaken(p)]))}` : ""}
+    <h2>Reviews given</h2>${tbl(["For","Rating","Review","Date"], written.map(r => [subj(r), "★".repeat(r.rating), r.text || "-", fmt(r.date)]))}
+    <h2>Reviews received</h2>${tbl(["For","From","Rating","Review","Date"], got.map(r => [subj(r), r.by, "★".repeat(r.rating), r.text || "-", fmt(r.date)]))}`;
+  })
+};
+
+function drawVehicles(){
+  if(!$("#vehicleList")) return;
+  const type = $("#filter").value, fuel = $("#fuelF").value, q = $("#vq").value.trim().toLowerCase(), m = $("#rmin").value, so = $("#sort").value;
+  const l = vehicles.filter(v => {
+    const r = rateOf("vehicle", v.id), txt = (v.name + " " + v.place + " " + reviews.filter(x => x.kind === "vehicle" && x.target == v.id).map(x => x.text).join(" ")).toLowerCase();
+    return (vStatus === "rent" ? !v.free : v.free) && (!type || v.type === type) && (!fuel || v.fuel === fuel) && (!q || txt.includes(q)) && (!m || (m === "none" ? !r.n : m === "r" ? r.n > 0 : r.n && r.avg >= +m));
+  });
+  if(so === "near") l.sort((a, b) => (distTo(a) ?? 1e9) - (distTo(b) ?? 1e9));
+  if(so === "rated") l.sort((a, b) => rateOf("vehicle", b.id).avg - rateOf("vehicle", a.id).avg);
+  const nA = vehicles.filter(v => v.free).length;
+  document.querySelectorAll("[data-st]").forEach(b => { b.setAttribute("aria-pressed", String(b.dataset.st === vStatus)); b.textContent = b.dataset.st === "avail" ? `Available (${nA})` : `Rented (${vehicles.length - nA})`; });
+  $("#vehicleList").innerHTML = l.map(card).join("") || (vStatus === "rent" ? "<p>No vehicle is on rent right now.</p>" : "<p>No available vehicles match your search.</p>");
+}
+const locLabel = l => !l ? "" : l.gps ? `${l.name} (${l.approx ? "approximate location" : "current location"})` : l.name;
+const getJSON = async url => { const ac = new AbortController(), id = setTimeout(() => ac.abort(), 7000); try { const r = await fetch(url, {signal:ac.signal}); return await r.json(); } finally { clearTimeout(id); } };
+const nameOf = j => [j.locality || j.city, j.principalSubdivision].filter(Boolean).join(", ");
+const nearName = (la, lo) => { const near = Object.keys(CITIES).map(c => [c, haversine([la, lo], CITIES[c])]).sort((a, b) => a[1] - b[1])[0]; return near[1] <= 60 ? near[0] : `Near ${near[0]} (${la.toFixed(3)}, ${lo.toFixed(3)})`; };
+const syncSel = () => { const t = $("#locSel"); if(t) t.value = (myLoc && !myLoc.gps && CITIES[myLoc.name]) ? myLoc.name : ""; };
+const locNote = () => { syncSel(); const n = $("#locNote"); if(n) n.textContent = myLoc ? `📍 ${locLabel(myLoc)}. Distances are straight-line estimates.` : "Choose your city or use your current location to see how far each vehicle is."; };
+function setLoc(l){ myLoc = l; store("rm_loc", l); locNote(); drawVehicles(); }
+function initHome(){ locNote(); drawVehicles(); }
+function drawPlaces(){
+  const q = $("#pq").value.trim().toLowerCase(), d = $("#pdist").value, c = $("#pcat").value;
+  const list = spots.map((x, i) => [x, i]).filter(([x]) => (!q || [x.n, x.s, x.dt, CATL[x.c], x.hl].join(" ").toLowerCase().includes(q)) && (!d || x.dt === d) && (!c || x.c === c));
+  $("#placeCount").textContent = `${list.length} place${list.length === 1 ? "" : "s"} found`;
+  $("#placeList").innerHTML = list.map(([x, i]) => `<button class="item card" data-act="place|${i}">${spotTag(x, i)}<h3>${safe(x.n)}</h3><p>${safe(x.dt)} · ${CATL[x.c]}</p></button>`).join("") || "<p>No place found. Try another name.</p>";
+  hydrateImgs();
+}
+function drawSets(){
+  if(!$("#setList")) return;
+  const q = $("#sq").value.trim().toLowerCase();
+  const list = sets.map(st => [st, vehicles.find(v => v.id == st.vid)]).filter(([st, v]) => v && (!q || [v.name, v.type, v.place, v.fuel, st.driver.name, st.driver.langs].join(" ").toLowerCase().includes(q)));
+  $("#setCount").textContent = `${list.length} package${list.length === 1 ? "" : "s"} found`;
+  $("#setList").innerHTML = list.map(([st, v]) => `<button class="item card pkgcard" data-act="set|${safe(st.id)}"><div class="imgwrap"><img class="thumb" src="${imgOf(v)}" alt=""><span class="tag ${v.free ? "ok" : "no"}">${v.free ? "Available" : "On rent"}</span></div><div class="ctop"><h3>${safe(v.name)} with driver</h3></div><p class="sub">Driver: ${safe(st.driver.name)} · ${st.driver.yrs} yrs</p><p class="meta"><span class="price">₹${v.price + st.fee}<small> /day, vehicle and driver</small></span></p></button>`).join("") || "<p>No vehicle package matches your search.</p>";
+}
+function drawGuides(){
+  const q = $("#gq").value.trim().toLowerCase(), so = $("#gsort").value;
+  const list = spots.map((x, i) => [x, i]).filter(([x]) => !q || [x.g[0], x.n, x.dt, x.g[2]].join(" ").toLowerCase().includes(q));
+  if(so === "rated") list.sort((a, b) => guideRate(b[0]).avg - guideRate(a[0]).avg);
+  if(so === "exp") list.sort((a, b) => b[0].gr.yrs - a[0].gr.yrs);
+  $("#guideCount").textContent = `${list.length} guide${list.length === 1 ? "" : "s"} found`;
+  $("#guideList").innerHTML = list.map(([x, i]) => `<button class="item card" data-act="guide|${i}"><img class="gthumb" src="${guideImg(x, i)}" alt=""><h3>${safe(x.g[0])}</h3><p>Guide for ${safe(x.n)}</p><p class="rate">${gtxt(guideRate(x))}</p></button>`).join("") || "<p>No guide found.</p>";
+}
+
+function show(v){
+  cur = v;
+  if(v !== "pay"){ checkout = null; paidInfo = null; } else window.scrollTo(0, 0);
+  $("#nav").hidden = !me;
+  $("#nav").innerHTML = (me ? TABS[me.role] : TABS.guest).map(([id, l]) => `<button data-view="${id}" aria-pressed="${id === v || (id === "admin" && v.startsWith("adm_"))}">${l}</button>`).join("");
+  const locked = !me && !["home", "reviews"].includes(v);
+  $("#view").innerHTML = (notice ? `<p class="msg good" role="status">${safe(notice)}</p>` : "") + (locked ? lockedView() : views[v]());
+  notice = "";
+  if(!locked){ if(v === "home") initHome(); if(v === "place") drawPlaces(); if(v === "guide") drawGuides(); if(v === "sets") drawSets(); if(v === "reviews") drawReviews(); if(v === "add") pendingLoc = null; if(v === "plan") pendingPlanImg = ""; }
+  hydrateImgs();
+}
+function showDlg(html){
+  $("#vBody").innerHTML = `<button type="button" class="x" data-close="1" aria-label="Close">✕</button>` + html;
+  if(!$("#vDialog").open) $("#vDialog").showModal();
+  hydrateImgs();
+}
+
+/* ---------- session and pages ---------- */
+function renderTop(){
+  $("#guestBtns").hidden = !!me; $("#userBtns").hidden = !me;
+  const n = unread(); $("#bellBtn").hidden = !(me && me.role !== "renter"); $("#bellN").textContent = n; $("#bellN").hidden = !n;
+  if(me){ $("#topAv").src = avatar(me); $("#whoText").textContent = me.username + " (" + ROLE[me.role] + ")"; }
+}
+function showAuthPage(w){
+  $("#vDialog").open && $("#vDialog").close();
+  $("#auth").hidden = false; $("#app").hidden = true;
+  $("#loginForm").hidden = w !== "login"; $("#signupForm").hidden = w !== "signup"; $("#codeForm").hidden = w !== "code"; $("#termsForm").hidden = w !== "terms";
+}
+function goPublic(){ $("#auth").hidden = true; $("#app").hidden = false; show(cur); }
+function enter(user){
+  me = user;
+  sessionStorage.setItem("rm_me", user.username);
+  renderTop(); goPublic();
+  const n = unread(); if(n && user.role !== "renter") notice = `You have ${n} new notification${n > 1 ? "s" : ""} about your vehicles. Tap the bell to read.`;
+  show(user.role === "admin" ? "admin" : "home");
+  if(pendingOpen){ const id = pendingOpen; pendingOpen = null; openVehicle(id); }
+}
+function leave(){
+  me = null; sessionStorage.removeItem("rm_me");
+  $("#vDialog").open && $("#vDialog").close();
+  renderTop(); cur = "home"; goPublic();
+}
+
+/* ---------- vehicle details and booking ---------- */
+function days(){
+  const f = $("#bookForm");
+  if(!f || !f.start.value || !f.end.value) return 0;
+  const d = (new Date(f.end.value) - new Date(f.start.value)) / 864e5;
+  return d < 0 ? 0 : d + 1;
+}
+function openVehicle(id){
+  const v = vehicles.find(x => x.id == id); if(!v) return;
+  if(!me){ pendingOpen = id; return gate("Please sign in or sign up to view and book vehicles."); }
+  selected = v;
+  const own = v.owner === me.username, km = kmsOf(t => t.vid === v.id), pr = users.find(u => u.username === v.owner);
+  const action = own ? `<p class="note">This is your own vehicle.</p>` : !v.free ? `<p class="note">This vehicle is on rent right now. Check back later.</p>` : `<form id="bookForm" class="bookbox"><h3>Rent this vehicle</h3>
+    <div class="two"><label>Start date <input name="start" type="date" min="${new Date().toLocaleDateString("en-CA")}" required></label>
+    <label>End date <input name="end" type="date" required></label></div>
+    <strong id="total" aria-live="polite">Choose dates to see the price.</strong>
+    <button class="main">Proceed to pay</button></form>`;
+  const adm = isAdmin() ? `<p><button type="button" data-act="editv|${v.id}">Edit vehicle</button> <button type="button" class="danger" data-act="delv|${v.id}">Remove vehicle</button></p>` : "";
+  const mine = own ? `<p><button type="button" data-act="editv|${v.id}">Edit vehicle and location</button></p>` : "";
+  const rv = rateOf("vehicle", v.id);
+  showDlg(`<img class="thumb" src="${imgOf(v)}" alt="${safe(v.name)}"><div class="vtitle"><h2>${safe(v.name)}</h2><span class="tag ${v.free ? "ok" : "no"}">${v.free ? "Available" : "Rented"}</span></div><p class="vprice">₹${v.price}<small> per day</small></p><p><button type="button" class="sm" data-txt="1" data-act="fav|${v.id}" aria-pressed="${isFav(v.id)}">${isFav(v.id) ? "♥ Saved to favourites" : "♡ Add to favourites"}</button></p>
+    <dl><dt>Type</dt><dd>${safe(v.type)}</dd><dt>Seats</dt><dd>${safe(v.seats)}</dd><dt>Fuel</dt><dd>${safe(v.fuel)}</dd><dt>Location</dt><dd>${safe(v.place)}</dd><dt>Distance</dt><dd class="dist">${distText(v)}</dd><dt>Kms driven</dt><dd>${km} km on rentals so far</dd><dt>Rating</dt><dd class="rate">${rtxt(rv)}</dd><dt>Provider</dt><dd>${pr ? `<button type="button" class="link" data-act="user|${safe(v.owner)}">${safe(v.owner)}</button>` : safe(ownerName(v))}</dd></dl>
+    ${v.desc ? `<p>${safe(v.desc)}</p>` : ""}<div class="about"><h3>About this ${safe(String(v.type).toLowerCase())}</h3><p>${safe(TYPE_INFO[v.type] || "")}</p></div>${action}${mine}${adm}<h3>Reviews${rv.n ? " (" + rv.n + ")" : ""}</h3>${revList("vehicle", v.id)}${revForm("vehicle", v.id)}`);
+}
+function openUser(u){
+  if(!me) return gate("Please sign in or sign up to view members.");
+  const p = users.find(x => x.username === u); if(!p) return;
+  const list = vehicles.filter(v => v.owner === u);
+  showDlg(`<img class="avatar big" src="${avatar(p)}" alt=""><h2>${safe(u)}</h2><dl><dt>Type</dt><dd>${ROLE[p.role]}</dd><dt>Member since</dt><dd>${fmt(p.joined, "Before this update")}</dd><dt>Kms</dt><dd>${userKms(p)}</dd><dt>Rating</dt><dd class="rate">${rtxt(rateOf("user", u))}</dd>${list.length ? `<dt>Vehicles</dt><dd>${list.map(v => safe(v.name)).join(", ")}</dd>` : ""}</dl>
+    <h3>Reviews</h3>${revList("user", u)}${revForm("user", u)}`);
+}
+function openFinish(id){
+  const t = trips.find(x => x.id == id);
+  if(!t || t.status !== "Booked" || !me || (t.user !== me.username && !isAdmin())) return;
+  showDlg(`<h2>Complete trip</h2><form id="doneForm" data-tid="${t.id}"><p>${safe(t.vname)}: ${tripPlace(t)}</p><label>Kms driven on this trip <input name="kms" type="number" min="0" step="1" required></label><button class="main">Complete trip</button></form>`);
+}
+function openNotes(){
+  const mine = notes.filter(n => n.to === me.username);
+  showDlg(`<h2>Notifications</h2>${mine.map(n => `<div class="rev">${n.read ? "" : "<strong>New</strong> "}<span class="tag ${n.kind === "rented" ? "no" : "ok"}">${n.kind === "rented" ? "Rented" : "Free"}</span> <span class="note">${fmt(n.date)}</span><p>${safe(n.text)}</p></div>`).join("") || "<p>No notifications yet. You will be told here when one of your vehicles is rented or becomes free.</p>"}<p>${mine.length ? `<button type="button" data-act="clrnotes">Clear all</button> ` : ""}</p>`);
+  mine.forEach(n => n.read = true); saveAll(); renderTop();
+}
+
+function completePayment(m){
+  if(!checkout || !me || cur !== "pay") return;
+  const c = checkout, ref = "RMY" + Date.now().toString().slice(-8) + (10 + Math.floor(Math.random() * 90));
+  const pay = {method:METHOD[m], ref, date:new Date().toISOString()};
+  if(c.kind === "vehicle" || c.kind === "set"){
+    const v = vehicles.find(x => x.id == c.vid);
+    if(!v || !v.free){ notice = "Sorry, this vehicle was just rented by someone else. You were not charged."; return show("home"); }
+    trips.push({id:Date.now(), user:me.username, vid:v.id, owner:v.owner, vname:v.name, from:v.place, to:"", start:c.start, end:c.end, total:c.amount, status:"Booked", pay, driver:c.driver || ""});
+    v.free = false; v.renter = me.username;
+    notify(v.owner, `${v.name} was rented ${c.driver ? "with driver " + c.driver + " " : ""}by ${me.username} from ${c.start} to ${c.end}.`, "rented");
+  } else if(c.kind === "plan"){
+    const pl = plans.find(x => x.id === c.planId);
+    if(!pl || pl.max - seatsTaken(pl) < c.people){ notice = "Sorry, this trip no longer has enough seats. You were not charged."; return show("pack"); }
+    const tid = Date.now();
+    trips.push({id:tid, kind:"package", planId:pl.id, user:me.username, vid:null, owner:pl.by, vname:pl.title, from:pl.place, to:"", start:c.start, end:c.end, total:c.amount, status:"Booked", people:c.people, pay});
+    pl.joined.push({user:me.username, people:c.people, tid});
+  } else {
+    trips.push({id:Date.now(), kind:"package", user:me.username, vid:null, owner:"roamly", vname:c.title, from:c.place, to:"", start:c.start, end:c.end, total:c.amount, status:"Booked", people:c.people, pay});
+  }
+  saveAll();
+  paidInfo = {title:c.title, amount:c.amount, method:pay.method, ref, date:pay.date};
+  show("pay");
+}
+function openSet(id){
+  const st = sets.find(x => x.id === id), v = st && vehicles.find(x => x.id == st.vid); if(!st || !v || !me) return;
+  const own = v.owner === me.username, today = new Date().toLocaleDateString("en-CA");
+  const form = own ? `<p class="note">This is your own vehicle.</p>` : !v.free ? `<p class="note">This vehicle is on rent right now. Check back later.</p>`
+    : `<form id="setForm" class="bookbox" data-id="${safe(st.id)}"><h3>Book this vehicle with driver</h3><div class="two"><label>Start date <input name="start" type="date" min="${today}" required></label><label>End date <input name="end" type="date" required></label></div><strong id="setTotal" aria-live="polite">Choose dates to see the price.</strong><button class="main">Proceed to pay</button></form>`;
+  showDlg(`<img class="thumb" src="${imgOf(v)}" alt="${safe(v.name)}"><div class="vtitle"><h2>${safe(v.name)} with driver</h2><span class="tag ${v.free ? "ok" : "no"}">${v.free ? "Available" : "On rent"}</span></div><p class="vprice">₹${v.price + st.fee}<small> per day, vehicle and driver</small></p>
+    <dl><dt>Vehicle</dt><dd>${safe(v.type)}, ${safe(v.seats)} seats, ${safe(v.fuel)}</dd><dt>Pickup</dt><dd>${safe(v.place)}</dd><dt>Driver</dt><dd>${safe(st.driver.name)}</dd><dt>Experience</dt><dd>${st.driver.yrs} years of driving</dd><dt>Languages</dt><dd>${safe(st.driver.langs)}</dd><dt>Vehicle rent</dt><dd>₹${v.price} per day</dd><dt>Driver fee</dt><dd>₹${st.fee} per day</dd><dt>Offered by</dt><dd>${safe(st.owner === "roamly" ? "Roamly" : st.owner)}</dd></dl>
+    ${st.note ? `<div class="about"><h3>What is included</h3><p>${safe(st.note)}</p></div>` : ""}${v.desc ? `<p>${safe(v.desc)}</p>` : ""}${form}${(st.owner === me.username || isAdmin()) ? `<p><button type="button" class="danger" data-act="delset|${safe(st.id)}">Remove this package</button></p>` : ""}`);
+}
+function openNewSet(){
+  if(!isAdmin()) return;
+  const mine = vehicles.filter(v => isAdmin() || v.owner === me.username);
+  if(!mine.length) return showDlg(`<h2>Offer a vehicle with a driver</h2><p>You have not added a vehicle yet. Use the Add vehicle tab first, then come back to offer it with a driver.</p>`);
+  showDlg(`<form id="setNewForm"><h2>Offer a vehicle with a driver</h2>
+    <label>Vehicle <select name="vid">${mine.map(v => `<option value="${v.id}">${safe(v.name)} (${safe(v.type)}, ${safe(v.place)})</option>`).join("")}</select></label>
+    <label>Driver name <input name="dname" maxlength="40" required></label>
+    <div class="two"><label>Driving experience (years) <input name="yrs" type="number" min="0" max="60" value="5" required></label><label>Driver fee per day (₹) <input name="fee" type="number" min="100" max="20000" value="800" required></label></div>
+    <label>Languages the driver speaks <input name="langs" maxlength="60" placeholder="Tamil, English" required></label>
+    <label>What is included <textarea name="note" rows="3" maxlength="300" placeholder="Kilometre limit, driver food and stay, night halt rules"></textarea></label>
+    <p class="msg err" id="setMsg" role="alert"></p><button class="main">Publish package</button></form>`);
+}
+function openNewLink(){
+  if(!isAdmin()) return;
+  showDlg(`<form id="linkForm"><h2>Add a package from a website link</h2><p class="note">Paste the address of a trip package page on another website. Everyone can open it from the Trip packages page.</p>
+    <label>Package name <input name="title" maxlength="70" required placeholder="Kodaikanal 3 day package"></label>
+    <label>Website link <input name="url" maxlength="300" required placeholder="https://example.com/package"></label>
+    <label>Short description <textarea name="desc" rows="3" maxlength="300" placeholder="What the package includes, dates and price range"></textarea></label>
+    <p class="msg err" id="linkMsg" role="alert"></p><button class="main">Add to Trip packages</button></form>`);
+}
+function openLinkPkg(id){
+  const l = linkPkgs.find(x => x.id === id); if(!l) return; const u = normUrl(l.url);
+  showDlg(`<img class="thumb" src="${linkImg(l)}" alt=""><h2>${safe(l.title)}</h2><p>${safe(l.desc || "A trip package on another website.")}</p>
+    <dl><dt>Website</dt><dd>${safe(hostOf(l.url))}</dd><dt>Listed by</dt><dd>${safe(l.by === "roamly" ? "Roamly" : l.by)}</dd></dl>
+    ${u ? `<p><a class="btnlink" href="${safe(u)}" target="_blank" rel="noopener noreferrer">Open website ↗</a></p>` : `<p class="note">This link is not valid.</p>`}
+    <p class="note">This opens another website in a new tab. Prices, booking and payment happen on that site, and Roamly does not control it. Check that the site is trustworthy before you pay.</p>
+    ${me && (l.by === me.username || isAdmin()) ? `<p><button type="button" class="danger" data-act="dellink|${safe(l.id)}">Remove this package</button></p>` : ""}`);
+}
+function openAadhaar(u){
+  if(!isAdmin()) return; const p = users.find(x => x.username === u); if(!p) return;
+  showDlg(`<h2>${safe(u)}: Aadhaar card</h2>${p.aadhaar ? `<img class="thumb" style="aspect-ratio:auto;object-fit:contain" src="${p.aadhaar.img}" alt="Aadhaar card of ${safe(u)}"><p class="note">Uploaded on ${fmt(p.aadhaar.uploaded)}. This is confidential. Use it only to verify the identity of this member.</p>` : `<p>No Aadhaar card on file. This account was created before the upload was required.</p>`}`);
+}
+function openPlan(id){
+  const pl = plans.find(x => x.id === id); if(!pl || !me) return;
+  const left = pl.max - seatsTaken(pl), mine = pl.by === me.username;
+  const join = mine ? `<p class="note">This is your trip.</p>` : left <= 0 ? `<p class="note">This trip is full.</p>`
+    : `<form id="joinForm" class="bookbox" data-id="${safe(pl.id)}"><h3>Join this trip</h3><label>Travellers <input name="people" type="number" min="1" max="${Math.min(10, left)}" value="1" required></label><strong id="joinTotal" aria-live="polite">Total: ₹${pl.price}</strong><button class="main">Proceed to pay</button></form>`;
+  const owner = (mine || isAdmin()) ? `<h3>Travellers who joined</h3>${pl.joined.length ? pl.joined.map(j => `<p>${safe(j.user)}: ${j.people} traveller(s)</p>`).join("") : `<p class="note">No one has joined yet.</p>`}<p><button type="button" class="danger" data-act="delplan|${safe(pl.id)}">Remove this trip</button></p>` : "";
+  showDlg(`<img class="thumb" src="${planImgOf(pl)}" alt="${safe(pl.title)}"><h2>${safe(pl.title)}</h2><p style="white-space:pre-line">${safe(pl.desc)}</p>
+    <dl><dt>Trip creator</dt><dd>${safe(pl.by)} <span class="tag">Member trip</span></dd><dt>Destination</dt><dd>${safe(pl.place)}</dd><dt>Meeting point</dt><dd>${safe(pl.meet)}</dd><dt>Dates</dt><dd>${pl.start} to ${endOf(pl.start, pl.days)} (${pl.days} day(s))</dd>${pl.inc ? `<dt>Price covers</dt><dd>${safe(pl.inc)}</dd>` : ""}<dt>Trip price</dt><dd><strong class="price">₹${pl.price}</strong> per person</dd><dt>Seats left</dt><dd>${Math.max(left, 0)} of ${pl.max}</dd></dl>
+    <p class="note">This trip is organized by its creator, not by Roamly.</p>${join}${owner}`);
+}
+function openPackage(i){
+  const sp = spots[i]; if(!sp) return;
+  showDlg(`${spotTag(sp, i)}<h2>${safe(sp.p[0])}</h2><p>${safe(sp.d)}</p>
+    <dl><dt>Place</dt><dd>${safe(sp.n)}, ${safe(sp.s)}</dd><dt>Duration</dt><dd>${sp.p[1]} day(s)</dd><dt>Includes</dt><dd>${safe(sp.p[3])}</dd><dt>Guide</dt><dd>${safe(sp.g[0])}</dd><dt>Best time</dt><dd>${safe(sp.best)}</dd><dt>Trip price</dt><dd><strong class="price">₹${sp.p[2]}</strong> per person</dd></dl>
+    <form id="pkgForm" class="bookbox" data-i="${i}"><h3>Book this package</h3>
+      <div class="two"><label>Travel date <input name="start" type="date" min="${new Date().toLocaleDateString("en-CA")}" required></label>
+      <label>Travellers <input name="people" type="number" min="1" max="10" value="1" required></label></div>
+      <strong id="pkgTotal" aria-live="polite">Total: ₹${sp.p[2]}</strong>
+      <button class="main">Proceed to pay</button></form>`);
+}
+
+/* ---------- place and guide details ---------- */
+function openPlace(i){
+  const sp = spots[i]; if(!sp) return; const gr = guideRate(sp);
+  showDlg(`${spotTag(sp, i)}<div class="vtitle"><h2>${safe(sp.n)}</h2><span class="tag">${CATL[sp.c]}</span></div><p>${safe(sp.d)}</p>
+    <dl><dt>Location</dt><dd>${safe(sp.s)}</dd><dt>Best time</dt><dd>${safe(sp.best)}</dd><dt>Suggested visit</dt><dd>${safe(sp.time)}</dd><dt>Highlights</dt><dd>${safe(sp.hl)}</dd><dt>Guide</dt><dd>${safe(sp.g[0])} <span class="rate">${gtxt(gr)}</span></dd>${sp.p ? `<dt>Package</dt><dd>${safe(sp.p[0])}, ${sp.p[1]} day(s), ₹${sp.p[2]} per person</dd><dt>Includes</dt><dd>${safe(sp.p[3])}</dd>` : ""}</dl>
+    <p><button type="button" data-act="guide|${i}">View guide</button>${sp.p ? ` <button type="button" class="main" data-act="pkg|${i}">View trip package</button>` : ""}</p>
+    <p class="credit">Check opening days, entry rules and dress codes before you travel.</p>`);
+}
+function openGuide(i){
+  const sp = spots[i]; if(!sp) return; const r = guideRate(sp);
+  showDlg(`<img class="gthumb big" src="${guideImg(sp, i)}" alt="${safe(sp.g[0])}"><h2 style="text-align:center;padding:0">${safe(sp.g[0])}</h2><p class="rate" style="text-align:center;font-size:1.1rem">${gtxt(r)}</p>
+    <dl><dt>Phone</dt><dd><a href="tel:${sp.g[1].replace(/\s/g, "")}">${safe(sp.g[1])}</a></dd><dt>Languages</dt><dd>${safe(sp.g[2])}</dd><dt>Experience</dt><dd>${sp.gr.yrs} years guiding visitors</dd><dt>Guide for</dt><dd>${safe(sp.n)}, ${safe(sp.s)}</dd><dt>Best time</dt><dd>${safe(sp.best)}</dd>${sp.p ? `<dt>Package</dt><dd>${safe(sp.p[0])}, ₹${sp.p[2]} per person</dd>` : ""}</dl>
+    <p><button type="button" data-act="place|${i}">View place</button></p>
+    <h3>Ratings and reviews</h3>${revList("guide", sp.id)}${revForm("guide", sp.id)}`);
+}
+
+/* ---------- profile ---------- */
+function openProfile(){
+  pendingAv = "";
+  showDlg(`<h2>My profile</h2><img class="avatar big" id="avPrev" src="${avatar(me)}" alt="Profile photo">
+    <dl><dt>Username</dt><dd>${safe(me.username)}</dd><dt>Gmail</dt><dd>${safe(me.email)}</dd><dt>Account type</dt><dd>${ROLE[me.role]}</dd><dt>Member since</dt><dd>${me.role === "admin" ? "Permanent account" : fmt(me.joined, "Before this update")}</dd>${me.terms ? `<dt>Terms accepted</dt><dd>${fmt(me.terms.accepted)}</dd>` : ""}${me.aadhaar ? `<dt>Identity</dt><dd>Aadhaar uploaded on ${fmt(me.aadhaar.uploaded)}</dd>` : ""}</dl>
+    <form id="photoForm"><p class="msg" id="photoMsg" role="status"></p><label>Change profile photo <input id="avIn" type="file" accept="image/*"></label><button class="main">Save photo</button></form>
+    <p class="note">Your name and other details can only be changed by the admin.</p>`);
+}
+
+/* ---------- admin tools ---------- */
+function openProvider(u){
+  const p = users.find(x => x.username === u); if(!p) return;
+  const list = vehicles.filter(v => v.owner === u);
+  showDlg(`<h2>${safe(u)}</h2><dl><dt>Gmail</dt><dd>${safe(p.email)}</dd><dt>Member since</dt><dd>${fmt(p.joined, "Before this update")}</dd><dt>Vehicles given</dt><dd>${list.length}</dd></dl>
+    <h3>Vehicles given for rent</h3>
+    ${list.map(v => `<div class="item"><h3>${safe(v.name)}</h3><p>${safe(v.type)}, ₹${v.price} per day, ${safe(v.seats)} seats, ${safe(v.fuel)}<br>Pickup: ${safe(v.place)}<br>Given on: ${fmt(v.added)}<br>Status: ${v.free ? "Not on rent" : "On rent to " + safe(v.renter)}</p></div>`).join("") || "<p>This provider has not given any vehicle yet.</p>"}
+    `);
+}
+function openRenter(u){
+  const p = users.find(x => x.username === u); if(!p) return;
+  const list = trips.filter(t => t.user === u && t.kind !== "package");
+  showDlg(`<h2>${safe(u)}</h2><dl><dt>Gmail</dt><dd>${safe(p.email)}</dd><dt>Account type</dt><dd>${ROLE[p.role]}</dd><dt>Member since</dt><dd>${fmt(p.joined, "Before this update")}</dd><dt>Vehicles taken</dt><dd>${list.length}</dd></dl>
+    <h3>Rentals</h3>
+    ${list.map(t => `<div class="item"><h3>${safe(t.vname)}</h3><p>${tripPlace(t)}<br>${t.start} to ${t.end}<br>₹${t.total}. Status: ${safe(t.status)}</p></div>`).join("") || "<p>This member has not taken a vehicle yet.</p>"}
+    `);
+}
+function openEditUser(u){
+  const x = users.find(a => a.username === u); if(!x) return;
+  showDlg(`<h2>Edit account</h2><form id="editUserForm" data-orig="${safe(u)}"><p class="msg err" id="euMsg" role="alert"></p>
+    <label>Username <input name="username" value="${safe(x.username)}" required></label>
+    <label>Gmail <input name="email" type="email" value="${safe(x.email)}" required></label>
+    <label>Account type <select name="role"><option value="renter"${x.role === "renter" ? " selected" : ""}>Renter</option><option value="provider"${x.role === "provider" ? " selected" : ""}>Rental Provider</option></select></label>
+    <label>New password (leave empty to keep the old one) <input name="password" minlength="6"></label>
+    <button class="main">Save changes</button></form>`);
+}
+function openEditVehicle(id){
+  const v = vehicles.find(a => a.id == id); if(!v || !me) return;
+  const own = v.owner === me.username; if(!own && !isAdmin()) return;
+  pendingLoc = null;
+  const city = cityOf(v), lm = v.landmark ?? (city && String(v.place).toLowerCase() === city.toLowerCase() ? "" : v.place || "");
+  const opt = (list, cur) => list.map(o => `<option${o === cur ? " selected" : ""}>${o}</option>`).join("");
+  showDlg(`<h2>Edit vehicle</h2><form id="editVehForm" data-vid="${v.id}">
+    <label>Vehicle name <input name="name" value="${safe(v.name)}" required></label>
+    <label>Type <select name="type">${opt(VTYPES.includes(v.type) ? VTYPES : [...VTYPES, v.type], v.type)}</select></label>
+    <label>Price per day (₹) <input name="price" type="number" min="1" value="${safe(v.price)}" required></label>
+    <label>Seats <input name="seats" type="number" min="1" max="60" value="${safe(v.seats)}" required></label>
+    <label>Fuel <select name="fuel">${opt(["Petrol","Diesel","Electric","CNG"], v.fuel)}</select></label>
+    ${own ? `<label>Pickup city <select name="city" required><option value="" disabled${city ? "" : " selected"}>Choose city</option>${cityOpts(city)}</select></label><label>Landmark or area (optional) <input name="landmark" value="${safe(lm)}"></label><p><button type="button" data-act="vgps">Use my current GPS position</button> <span class="note" id="vlocNote"></span></p>` : `<p class="note">Only the provider can change this vehicle's location (${safe(v.place)}).</p>`}
+    <label>Description <textarea name="desc" rows="3">${safe(v.desc)}</textarea></label>
+    <button class="main">Save changes</button></form>`);
+}
+function refresh(){ $("#vDialog").open && $("#vDialog").close(); show(cur); }
+
+const acts = {
+  profile: () => openProfile(),
+  user: openUser, finish: openFinish, notes: () => openNotes(),
+  clrnotes: () => { notes = notes.filter(n => n.to !== me.username); saveAll(); renderTop(); openNotes(); },
+  fav: id => {
+    id = +id; if(!me) return gate("Sign in or sign up to save favourites.");
+    const l = favs[me.username] || []; favs[me.username] = l.includes(id) ? l.filter(x => x !== id) : [...l, id];
+    saveAll(); syncFav(id); if(cur === "fav") show("fav");
+  },
+  gps: () => {
+    const n = $("#locNote"); n.textContent = "Finding your location... Choose Allow if your browser asks.";
+    geo(async (la, lo) => {
+      let name = "";
+      try { name = nameOf(await getJSON(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${la}&longitude=${lo}&localityLanguage=en`)); } catch {}
+      setLoc({name:name || nearName(la, lo), lat:la, lng:lo, gps:true});
+    }, async err => {
+      if(err && err.code === 1){ const n1 = $("#locNote"); if(n1) n1.textContent = "Location access is blocked. Click the location icon in the address bar, choose Allow, then tap the button again. Or choose your city."; return; }
+      try { // the device could not find you: use an approximate place from your internet connection
+        const j = await getJSON("https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=en");
+        if(!Number.isFinite(j.latitude) || !Number.isFinite(j.longitude)) throw 0;
+        setLoc({name:nameOf(j) || nearName(j.latitude, j.longitude), lat:j.latitude, lng:j.longitude, gps:true, approx:true});
+      } catch { const n2 = $("#locNote"); if(n2) n2.textContent = "Could not find your location. Please choose your city instead."; }
+    });
+  },
+  vgps: () => { const n = $("#vlocNote"); n.textContent = "Finding you..."; geo((la, lo) => { pendingLoc = {lat:la, lng:lo}; n.textContent = "Using your current GPS position for this vehicle."; }, () => { n.textContent = "Could not get your location. Pick a city instead."; }); },
+  place: a => openPlace(+a), guide: a => openGuide(+a), pkg: a => openPackage(+a),
+  set: id => openSet(id), newset: () => openNewSet(), delset: id => {
+    const st = sets.find(x => x.id === id); if(!st || !me || (st.owner !== me.username && !isAdmin()) || !confirm("Remove this vehicle package?")) return;
+    sets = sets.filter(x => x.id !== id); saveAll(); notice = "Vehicle package removed."; $("#vDialog").close(); show("sets");
+  },
+  link: id => openLinkPkg(id), newlink: () => openNewLink(), dellink: id => {
+    const l = linkPkgs.find(x => x.id === id); if(!l || !me || (l.by !== me.username && !isAdmin()) || !confirm("Remove this package?")) return;
+    linkPkgs = linkPkgs.filter(x => x.id !== id); saveAll(); notice = "Package removed."; $("#vDialog").close(); show("pack");
+  },
+  aadhaarclear: () => { if(pendingAcct) pendingAcct.aadhaar = null; $("#aadhaarIn").value = ""; $("#aadhaarPrev").hidden = true; $("#termsBtn").disabled = true; },
+  aadhaar: u => openAadhaar(u),
+  veh: id => openVehicle(id),
+  account: u => { if(!isAdmin()) return; acctSel = u; acctBack = cur.startsWith("adm_") && cur !== "adm_acct" ? cur : "admin"; show("adm_acct"); },
+  reviews: () => { pendingOpen = null; pendingAcct = null; goPublic(); show("reviews"); },
+  trip: id => openPlan(id),
+  delplan: id => {
+    const pl = plans.find(x => x.id === id);
+    if(!pl || !me || (pl.by !== me.username && !isAdmin()) || !confirm("Remove this trip? Members who joined will have their booking cancelled.")) return;
+    trips.forEach(t => { if(t.planId === id && t.status === "Booked") t.status = "Cancelled"; });
+    plans = plans.filter(x => x.id !== id); saveAll(); notice = "Trip removed."; $("#vDialog").close(); show("pack");
+  },
+  paycancel: () => { const b = checkout ? checkout.back : "home"; show(b); },
+  provider: openProvider, renter: openRenter,
+  editu: openEditUser, editv: openEditVehicle,
+  delu: u => {
+    if(!isAdmin() || !confirm(`Remove the account "${u}"? Their vehicles and trip records are removed too.`)) return;
+    const gone = vehicles.filter(v => v.owner === u).map(v => v.id);
+    const gp = plans.filter(p => p.by === u).map(p => p.id);
+    trips.forEach(t => { if(gp.includes(t.planId) && t.status === "Booked") t.status = "Cancelled"; });
+    plans = plans.filter(p => p.by !== u); plans.forEach(p => { p.joined = p.joined.filter(j => j.user !== u); });
+    vehicles = vehicles.filter(v => v.owner !== u); sets = sets.filter(x => x.owner !== u && !gone.includes(x.vid)); linkPkgs = linkPkgs.filter(l => l.by !== u);
+    trips = trips.filter(t => t.user !== u && !gone.includes(t.vid));
+    vehicles.forEach(v => { if(v.renter === u){ v.free = true; v.renter = ""; notify(v.owner, `${v.name} is free again: the renter account was removed.`, "free"); } });
+    users = users.filter(x => x.username !== u);
+    reviews = reviews.filter(r => r.by !== u && !(r.kind === "user" && r.target === u) && !(r.kind === "vehicle" && gone.includes(r.target)));
+    notes = notes.filter(n => n.to !== u); delete favs[u];
+    saveAll(); refresh();
+  },
+  delv: id => {
+    if(!isAdmin() || !confirm("Remove this vehicle? Active bookings on it will be cancelled.")) return;
+    trips.forEach(t => { if(t.vid == id && t.status === "Booked") t.status = "Cancelled"; });
+    vehicles = vehicles.filter(v => v.id != id); sets = sets.filter(x => x.vid != id);
+    reviews = reviews.filter(r => !(r.kind === "vehicle" && r.target == id));
+    saveAll(); refresh();
+  }
+};
+
+/* ---------- events ---------- */
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if(!b) return;
+  const {view, open, auth, done, cancel, close, act, back} = b.dataset;
+  if(auth) showAuthPage(auth);
+  if(back){ pendingOpen = null; pendingAcct = null; $("#loginMsg").textContent = ""; goPublic(); }
+  if(view) show(view);
+  if(open) openVehicle(open);
+  if(close) $("#vDialog").close();
+  if(act){ const i = act.indexOf("|"); const fn = acts[i < 0 ? act : act.slice(0, i)]; if(fn) fn(i < 0 ? "" : act.slice(i + 1)); }
+  if(cancel !== undefined){
+    const t = trips.find(x => x.id == cancel);
+    if(!t || t.status !== "Booked") return;
+    t.status = "Cancelled"; release(t, "cancelled");
+    saveAll(); show(cur);
+  }
+});
+$("#logoutBtn").addEventListener("click", leave);
+$("#vDialog").addEventListener("click", e => { if(e.target === $("#vDialog")) $("#vDialog").close(); });
+
+document.addEventListener("click", e => { const b = e.target.closest("[data-st]"); if(b){ vStatus = b.dataset.st; drawVehicles(); } });
+document.addEventListener("input", e => {
+  if(e.target.id === "sq") drawSets();
+  if(["rq", "rkind", "rsort"].includes(e.target.id)) drawReviews();
+  if(e.target.id === "vq") drawVehicles();
+  if(["pq", "pdist", "pcat"].includes(e.target.id)) drawPlaces();
+  if(["gq", "gsort"].includes(e.target.id)) drawGuides();
+  if(e.target.id === "cardNo") e.target.value = e.target.value.replace(/\D/g, "").slice(0, 16).replace(/(.{4})/g, "$1 ").trim();
+  if(e.target.id === "cardExp"){ const d = e.target.value.replace(/\D/g, "").slice(0, 4); e.target.value = d.length > 2 ? d.slice(0, 2) + "/" + d.slice(2) : d; }
+  const f = e.target.form;
+  if(f && f.id === "setForm"){ const st = sets.find(x => x.id === f.dataset.id), v = st && vehicles.find(x => x.id == st.vid), n = dayCount(f.start.value, f.end.value); $("#setTotal").textContent = v && n ? `Total: ₹${n * (v.price + st.fee)} for ${n} day(s)` : "Choose dates to see the price."; }
+  if(f && f.id === "joinForm"){ const pl = plans.find(x => x.id === f.dataset.id), n = Math.floor(+f.people.value), mx = +f.people.max; if(pl) $("#joinTotal").textContent = n >= 1 && n <= mx ? `Total: ₹${n * pl.price}` : `Travellers must be between 1 and ${mx}.`; }
+  if(f && f.id === "pkgForm"){ const sp = spots[+f.dataset.i], n = Math.floor(+f.people.value); $("#pkgTotal").textContent = n >= 1 && n <= 10 ? `Total: ₹${n * sp.p[2]}` : "Travellers must be between 1 and 10."; }
+  if(f && f.id === "bookForm"){
+    f.end.min = f.start.value;
+    $("#total").textContent = days() ? `Total: ₹${days() * selected.price} for ${days()} day(s)` : "End date must be on or after start date.";
+  }
+});
+document.addEventListener("change", async e => {
+  if(["filter","fuelF","rmin","sort"].includes(e.target.id)) drawVehicles();
+  if(e.target.name === "method" && e.target.form && e.target.form.id === "payForm"){
+    e.target.form.querySelectorAll(".paypanel").forEach(p => p.hidden = p.dataset.m !== e.target.value);
+    $("#payMsg").textContent = "";
+  }
+  if(e.target.id === "aadhaarIn"){
+    const file = e.target.files[0], msg = $("#termsMsg"), btn = $("#termsBtn");
+    if(!pendingAcct) return;
+    pendingAcct.aadhaar = null; btn.disabled = true; $("#aadhaarPrev").hidden = true;
+    if(!file) return;
+    if(!file.type.startsWith("image/") || file.size > 15e6){ msg.textContent = "Please upload a photo or scan of your Aadhaar card as an image (JPG or PNG, up to 15 MB)."; e.target.value = ""; return; }
+    msg.textContent = "Reading your file...";
+    const img = await shrink(file, 1000);
+    if(!pendingAcct) return;
+    if(!img){ msg.textContent = "We could not read that file. Please upload a clear JPG or PNG image."; e.target.value = ""; return; }
+    pendingAcct.aadhaar = {img, uploaded:new Date().toISOString()};
+    $("#aadhaarPrev img").src = img; $("#aadhaarPrev").hidden = false; msg.textContent = ""; btn.disabled = false;
+  }
+  if(e.target.id === "planImg"){
+    pendingPlanImg = "";
+    const file = e.target.files[0];
+    if(file) pendingPlanImg = await shrink(file, 480);
+  }
+  if(e.target.id === "locSel"){ const c = e.target.value; setLoc(c ? {name:c, lat:CITIES[c][0], lng:CITIES[c][1]} : null); }
+  if(e.target.id === "imgIn"){
+    pendingImg = "";
+    const file = e.target.files[0];
+    if(file) pendingImg = await shrink(file, 480);
+  }
+  if(e.target.id === "avIn"){
+    pendingAv = "";
+    const file = e.target.files[0];
+    if(file){ pendingAv = await shrink(file, 240); if(pendingAv) $("#avPrev").src = pendingAv; }
+  }
+});
+
+document.addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, el = f.elements;
+  if(f.id === "loginForm"){
+    const u = el.username.value.trim(), p = el.password.value, msg = $("#loginMsg");
+    if(u.toLowerCase() === ADMIN_USER){
+      if(p !== ADMIN_PASS){ msg.className = "msg err"; msg.textContent = "Wrong username or password."; return; }
+      f.reset(); msg.textContent = ""; $("#codeMsg").textContent = ""; return showAuthPage("code");
+    }
+    const found = users.find(x => x.username.toLowerCase() === u.toLowerCase() && x.password === p);
+    if(!found){ msg.className = "msg err"; msg.textContent = "Wrong username or password."; return; }
+    f.reset(); msg.textContent = ""; enter(found);
+  }
+  if(f.id === "codeForm"){
+    if(el.code.value.trim() !== ADMIN_CODE){ $("#codeMsg").textContent = "Wrong secret code."; return; }
+    f.reset(); $("#codeMsg").textContent = ""; enter(ADMIN);
+  }
+  if(f.id === "signupForm"){
+    const u = el.username.value.trim(), msg = $("#signupMsg"), low = u.toLowerCase();
+    const bad = (users.some(x => x.username.toLowerCase() === low) || [ADMIN_USER, "admin123", "roamly"].includes(low)) ? "That username is taken. Choose another."
+      : el.password.value !== el.confirm.value ? "Passwords do not match."
+      : !el.role.value ? "Choose Renter or Rental Provider." : "";
+    if(bad){ msg.textContent = bad; return; }
+    pendingAcct = {mode:"signup", user:{username:u, email:el.email.value.trim(), password:el.password.value, role:el.role.value, joined:new Date().toISOString(), photo:""}};
+    f.reset(); msg.textContent = "";
+    showTerms();
+  }
+  if(f.id === "termsForm"){
+    if(!pendingAcct) return;
+    if(!pendingAcct.aadhaar){ $("#termsMsg").textContent = "Please upload your Aadhaar card to create your account."; return; }
+    const {user, mode, aadhaar} = pendingAcct; pendingAcct = null;
+    user.aadhaar = aadhaar;
+    user.terms = {version:TERMS_VERSION, role:user.role, accepted:new Date().toISOString()};
+    users.push(user);
+    saveAll(); enter(user);
+  }
+  if(f.id === "bookForm"){
+    if(!me || !days() || !selected.free) return;
+    const d = Object.fromEntries(new FormData(f)), n = days();
+    checkout = {kind:"vehicle", vid:selected.id, start:d.start, end:d.end, amount:n * selected.price, title:selected.name, sub:`${n} day(s) · ${d.start} to ${d.end}`, back:"home"};
+    $("#vDialog").close(); show("pay");
+  }
+  if(f.id === "pkgForm"){
+    const sp = spots[+f.dataset.i]; if(!me || !sp) return;
+    const n = Math.floor(+el.people.value);
+    if(!el.start.value || !(n >= 1 && n <= 10)) return;
+    const e2 = new Date(el.start.value + "T00:00:00"); e2.setDate(e2.getDate() + sp.p[1] - 1);
+    checkout = {kind:"package", place:sp.n, start:el.start.value, end:e2.toLocaleDateString("en-CA"), people:n, amount:n * sp.p[2], title:sp.p[0], sub:`${sp.n} · ${sp.p[1]} day(s) · ${n} traveller(s) · from ${el.start.value}`, back:"pack"};
+    $("#vDialog").close(); show("pay");
+  }
+  if(f.id === "setForm"){
+    const st = sets.find(x => x.id === f.dataset.id), v = st && vehicles.find(x => x.id == st.vid), n = dayCount(el.start.value, el.end.value);
+    if(!me || !st || !v || !v.free || !n || v.owner === me.username) return;
+    checkout = {kind:"set", vid:v.id, driver:st.driver.name, start:el.start.value, end:el.end.value, amount:n * (v.price + st.fee), title:`${v.name} with driver`, sub:`${n} day(s) · ${el.start.value} to ${el.end.value} · driver ${st.driver.name}`, back:"sets"};
+    $("#vDialog").close(); show("pay");
+  }
+  if(f.id === "setNewForm"){
+    const v = vehicles.find(x => x.id == el.vid.value), msg = $("#setMsg");
+    if(!isAdmin() || !v) return;
+    const yrs = Math.floor(+el.yrs.value), fee = Math.floor(+el.fee.value);
+    const bad = !el.dname.value.trim() || !el.langs.value.trim() ? "Please fill in the driver name and languages." : !(yrs >= 0 && yrs <= 60) ? "Experience must be between 0 and 60 years." : !(fee >= 100 && fee <= 20000) ? "Driver fee must be between ₹100 and ₹20000 per day." : "";
+    if(bad){ msg.textContent = bad; return; }
+    sets = sets.filter(x => x.vid != v.id);
+    sets.unshift({id:"s" + Date.now(), vid:v.id, owner:me.username, driver:{name:el.dname.value.trim(), yrs, langs:el.langs.value.trim()}, fee, note:el.note.value.trim(), created:new Date().toISOString()});
+    saveAll(); $("#vDialog").close(); notice = "Your vehicle package is now listed."; show("sets");
+  }
+  if(f.id === "linkForm"){
+    const u = normUrl(el.url.value), msg = $("#linkMsg");
+    if(!isAdmin()) return;
+    if(!el.title.value.trim()){ msg.textContent = "Please enter a package name."; return; }
+    if(!u){ msg.textContent = "Enter a valid website address, for example https://example.com/package."; return; }
+    linkPkgs.push({id:"l" + Date.now(), title:el.title.value.trim(), url:u, desc:el.desc.value.trim(), by:me.username, created:new Date().toISOString()});
+    saveAll(); $("#vDialog").close(); notice = "Your package was added to Trip packages."; show("pack");
+  }
+  if(f.id === "planForm"){
+    if(!me) return;
+    const msg = $("#planMsg"), today = new Date().toLocaleDateString("en-CA");
+    const dy = Math.floor(+el.days.value), pr = Math.floor(+el.price.value), mx = Math.floor(+el.max.value);
+    const bad = !el.title.value.trim() || !el.place.value.trim() || !el.meet.value.trim() || !el.desc.value.trim() ? "Please fill in every required detail."
+      : !el.start.value || el.start.value < today ? "Choose a start date from today onwards."
+      : !(dy >= 1 && dy <= 30) ? "Days must be between 1 and 30."
+      : !(pr >= 1) ? "Enter the price per person (at least ₹1)."
+      : !(mx >= 1 && mx <= 50) ? "Seats must be between 1 and 50."
+      : !el.ok.checked ? "Please confirm the trip details." : "";
+    if(bad){ msg.textContent = bad; return; }
+    plans.unshift({id:"p" + Date.now(), by:me.username, title:el.title.value.trim(), place:el.place.value.trim(), meet:el.meet.value.trim(), start:el.start.value, days:dy, price:pr, max:mx, desc:el.desc.value.trim(), inc:el.inc.value.trim(), img:pendingPlanImg, created:new Date().toISOString(), joined:[]});
+    pendingPlanImg = ""; saveAll(); notice = "Your trip is now listed on the Trip packages page."; show("pack");
+  }
+  if(f.id === "joinForm"){
+    const pl = plans.find(x => x.id === f.dataset.id); if(!me || !pl || pl.by === me.username) return;
+    const n = Math.floor(+el.people.value), left = pl.max - seatsTaken(pl);
+    if(!(n >= 1 && n <= left)) return;
+    checkout = {kind:"plan", planId:pl.id, place:pl.place, start:pl.start, end:endOf(pl.start, pl.days), people:n, amount:n * pl.price, title:pl.title, sub:`${pl.place} · ${pl.days} day(s) · ${n} traveller(s) · from ${pl.start}`, back:"pack"};
+    $("#vDialog").close(); show("pay");
+  }
+  if(f.id === "payForm"){
+    if(!me || !checkout) return;
+    const msg = $("#payMsg"), m = el.method.value;
+    const exp = el.cardexp.value, em = +exp.slice(0, 2), ey = 2000 + +exp.slice(3), nw = new Date();
+    const err = !m ? "Choose a payment method."
+      : m === "card" ? (!/^\d{16}$/.test(el.cardno.value.replace(/\s/g, "")) ? "Enter your 16-digit card number."
+        : !el.cardname.value.trim() ? "Enter the name on the card."
+        : !/^(0[1-9]|1[0-2])\/\d{2}$/.test(exp) || ey < nw.getFullYear() || (ey === nw.getFullYear() && em < nw.getMonth() + 1) ? "Enter a valid expiry date (MM/YY)."
+        : !/^\d{3,4}$/.test(el.cvv.value) ? "Enter the 3 or 4 digit CVV." : "")
+      : m === "net" ? (!el.bank.value ? "Choose your bank." : "")
+      : (/^[\w.\-]{2,}@[a-zA-Z]{2,}$/.test(el.upi.value.trim()) ? "" : "Enter a valid UPI ID, for example name@bank.");
+    if(err){ msg.textContent = err; return; }
+    msg.textContent = "";
+    const bt = $("#payBtn"); bt.disabled = true; bt.textContent = m === "net" ? "Connecting to your bank..." : m === "upi" ? "Waiting for UPI approval..." : "Processing payment...";
+    setTimeout(() => completePayment(m), 1600);
+  }
+  if(f.id === "addForm"){
+    if(!me || me.role === "renter") return;
+    const city = el.city.value, lm = el.landmark.value.trim(), c = pendingLoc || {lat:CITIES[city][0], lng:CITIES[city][1]};
+    vehicles.push({id:Date.now(), name:el.name.value.trim(), type:el.type.value, price:Number(el.price.value), seats:Number(el.seats.value), fuel:el.fuel.value, city, landmark:lm, place:composePlace(lm, city), lat:c.lat, lng:c.lng, desc:el.desc.value.trim(), img:pendingImg, owner:me.username, free:true, added:new Date().toISOString()});
+    pendingImg = ""; pendingLoc = null; saveAll(); show("mine");
+  }
+  if(f.id === "photoForm"){
+    const msg = $("#photoMsg");
+    if(!pendingAv){ msg.className = "msg err"; msg.textContent = "Choose a photo first."; return; }
+    if(me.role === "admin") store("rm_admin_photo", pendingAv);
+    me.photo = pendingAv; saveAll();
+    pendingAv = ""; renderTop(); msg.className = "msg good"; msg.textContent = "Photo updated.";
+  }
+  if(f.id === "editUserForm"){
+    if(!isAdmin()) return;
+    const old = f.dataset.orig, nu = el.username.value.trim(), low = nu.toLowerCase();
+    const x = users.find(a => a.username === old);
+    if(users.some(a => a !== x && a.username.toLowerCase() === low) || [ADMIN_USER, "admin123", "roamly"].includes(low)){ $("#euMsg").textContent = "That username is taken."; return; }
+    x.username = nu; x.email = el.email.value.trim(); x.role = el.role.value;
+    if(el.password.value) x.password = el.password.value;
+    if(nu !== old){
+      sets.forEach(x => { if(x.owner === old) x.owner = nu; }); linkPkgs.forEach(l => { if(l.by === old) l.by = nu; });
+      plans.forEach(p => { if(p.by === old) p.by = nu; p.joined.forEach(j => { if(j.user === old) j.user = nu; }); });
+      trips.forEach(t => { if(t.user === old) t.user = nu; if(t.owner === old) t.owner = nu; });
+      reviews.forEach(r => { if(r.by === old) r.by = nu; if(r.kind === "user" && r.target === old) r.target = nu; });
+      notes.forEach(n => { if(n.to === old) n.to = nu; });
+      if(favs[old]){ favs[nu] = favs[old]; delete favs[old]; }
+      vehicles.forEach(v => { if(v.owner === old) v.owner = nu; if(v.renter === old) v.renter = nu; });
+    }
+    saveAll(); refresh();
+  }
+  if(f.id === "editVehForm"){
+    const v = vehicles.find(a => a.id == f.dataset.vid); if(!v || !me) return;
+    const own = v.owner === me.username; if(!own && !isAdmin()) return;
+    v.name = el.name.value.trim(); v.type = el.type.value; v.price = Number(el.price.value); v.seats = Number(el.seats.value);
+    v.fuel = el.fuel.value; v.desc = el.desc.value.trim();
+    if(own){ // only the provider who owns the vehicle can allocate or change its location
+      const city = el.city.value, lm = el.landmark.value.trim(), oc = coordOf(v);
+      const c = pendingLoc || (city !== cityOf(v) || !oc ? {lat:CITIES[city][0], lng:CITIES[city][1]} : {lat:oc[0], lng:oc[1]});
+      v.city = city; v.landmark = lm; v.place = composePlace(lm, city); v.lat = c.lat; v.lng = c.lng;
+    }
+    pendingLoc = null;
+    trips.forEach(t => { if(t.vid === v.id) t.vname = v.name; });
+    saveAll(); refresh();
+  }
+  if(f.id === "reviewForm"){
+    const k = f.dataset.kind, t = k === "vehicle" ? +f.dataset.target : f.dataset.target;
+    if(!canRate(k, t)) return;
+    reviews = reviews.filter(r => !(r.kind === k && r.target == t && r.by === me.username));
+    reviews.push({id:Date.now(), kind:k, target:t, by:me.username, rating:+el.rating.value, text:el.text.value.trim(), date:new Date().toISOString()});
+    saveAll(); k === "vehicle" ? openVehicle(t) : k === "guide" ? openGuide(spots.findIndex(x => x.id === t)) : openUser(t);
+    if(cur === "home") drawVehicles(); if(cur === "guide") drawGuides();
+  }
+  if(f.id === "doneForm"){
+    const t = trips.find(x => x.id == f.dataset.tid); if(!t || t.status !== "Booked") return;
+    t.status = "Completed"; t.kms = Math.max(0, Number(el.kms.value) || 0); release(t, "completed");
+    saveAll(); $("#vDialog").close(); notice = "Trip completed. You can now review the vehicle and the provider."; show(cur);
+  }
+});
+
+// Restore the session after a refresh, then show the common page.
+if(load("rm_seedver", 0) < SEED_VER){
+  seed.forEach(sv => { const cur = vehicles.find(v => v.id === sv.id); if(!cur) vehicles.push({...sv}); else if(cur.owner === "roamly") Object.assign(cur, {name:sv.name, type:sv.type, price:sv.price, seats:sv.seats, fuel:sv.fuel, desc:sv.desc}); });
+  store("rm_vehicles", vehicles); store("rm_seedver", SEED_VER);
+}
+const s = sessionStorage.getItem("rm_me");
+const back = s === ADMIN_USER ? ADMIN : users.find(u => u.username === s);
+renderTop();
+if(back) enter(back); else show("home");
+</script>
+</body>
+</html>
